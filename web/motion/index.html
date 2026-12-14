@@ -87,7 +87,11 @@
   #ui { position: fixed; right: 16px; bottom: 16px; display: flex; gap: 8px; z-index: 10; font: 14px system-ui; }
   #ui a, #ui button { color: #fff; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.25); border-radius: 8px; padding: 6px 12px; text-decoration: none; cursor: pointer; }
   #ui a.on { background: var(--gold); color: #061440; }
-  body.render #ui, body.render #progress { display: none; }
+  body.render #ui, body.render #progress, body.render #sound-hint { display: none; }
+  #sound-hint { position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 20px); z-index: 11; padding: 10px 20px; border-radius: 999px;
+    background: rgba(6,20,64,.9); border: 1px solid rgba(220,184,102,.6); color: #fff; font: 15px "Anuphan", system-ui, sans-serif;
+    opacity: 0; pointer-events: none; transition: opacity .3s, transform .3s; }
+  #sound-hint.show { opacity: 1; transform: translate(-50%, 0); }
 </style>
 </head>
 <body>
@@ -161,10 +165,11 @@
   <div id="progress"></div>
 </div>
 
+<div id="sound-hint">🔊 คลิกที่ใดก็ได้เพื่อเปิดเสียง · Click anywhere for sound</div>
 <div id="ui">
   <a href="../index.html">← WTC 2027</a>
   <a href="?lang=th" data-l="th">ไทย</a><a href="?lang=en" data-l="en">EN</a><a href="?lang=zh" data-l="zh">中文</a>
-  <button id="sound" aria-pressed="false">🔇 Sound</button>
+  <button id="sound" aria-pressed="true">🔊 Sound</button>
   <button id="replay">↻ Replay</button>
   <a id="dl-mp4" href="#" download>⬇ MP4</a>
 </div>
@@ -372,10 +377,23 @@ if (!document.body.classList.contains("render")) {
   // เสียงประกอบ: เบราว์เซอร์ไม่ให้เล่นเสียงอัตโนมัติ จึงต้องให้ผู้ใช้กดเปิดเอง แล้ว sync กับเวลาแอนิเมชัน
   const audio = new Audio("wtc2027-motion-audio.m4a");
   audio.preload = "auto";
-  let soundOn = false, cycle = -1;
+  window.wtcAudio = audio;
+  let soundOn = true, cycle = -1;
   const now = () => ((performance.now() - start) / 1000) % (DUR + 1.5);
   const syncAudio = () => { const t = now(); if (t < DUR) { audio.currentTime = t; audio.play().catch(() => {}); } };
+  // พยายามเล่นทันที ถ้าเบราว์เซอร์บล็อก ให้รอการคลิก/กดปุ่มครั้งแรกบนหน้า
+  const hint = $("#sound-hint");
+  const tryPlay = () => { const t = now(); if (t >= DUR) return; audio.currentTime = t;
+    audio.play().then(() => hint.classList.remove("show")).catch(() => hint.classList.add("show")); };
+  const unlock = (e) => {
+    if (e.target.closest && e.target.closest("#sound, #ui a")) return;
+    removeEventListener("pointerdown", unlock); removeEventListener("keydown", unlock);
+    if (soundOn && audio.paused) tryPlay();
+  };
+  addEventListener("pointerdown", unlock); addEventListener("keydown", unlock);
   $("#sound").onclick = () => {
+    removeEventListener("pointerdown", unlock); removeEventListener("keydown", unlock);
+    hint.classList.remove("show");
     soundOn = !soundOn;
     $("#sound").textContent = soundOn ? "🔊 Sound" : "🔇 Sound";
     $("#sound").setAttribute("aria-pressed", soundOn);
@@ -387,7 +405,7 @@ if (!document.body.classList.contains("render")) {
     if (c !== cycle) { cycle = c; if (soundOn) { audio.currentTime = 0; audio.play().catch(() => {}); } }
     render(Math.min(t, DUR)); requestAnimationFrame(loop);
   };
-  document.fonts.ready.then(() => { start = performance.now(); requestAnimationFrame(loop); });
+  document.fonts.ready.then(() => { start = performance.now(); cycle = 0; requestAnimationFrame(loop); if (soundOn) tryPlay(); });
 } else render(0);
 </script>
 </body>
