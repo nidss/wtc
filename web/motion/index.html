@@ -164,7 +164,9 @@
 <div id="ui">
   <a href="../index.html">← WTC 2027</a>
   <a href="?lang=th" data-l="th">ไทย</a><a href="?lang=en" data-l="en">EN</a><a href="?lang=zh" data-l="zh">中文</a>
+  <button id="sound" aria-pressed="false">🔇 Sound</button>
   <button id="replay">↻ Replay</button>
+  <a id="dl-mp4" href="#" download>⬇ MP4</a>
 </div>
 
 <script>
@@ -224,7 +226,8 @@ document.documentElement.lang = LANG;
 document.body.classList.add(LANG);
 if (params.has("render")) document.body.classList.add("render");
 document.querySelectorAll("[data-k]").forEach((el) => (el.innerHTML = S[el.dataset.k]));
-document.querySelectorAll("#ui a").forEach((a) => a.classList.toggle("on", a.dataset.l === LANG));
+document.querySelectorAll("#ui a[data-l]").forEach((a) => a.classList.toggle("on", a.dataset.l === LANG));
+document.getElementById("dl-mp4").href = `wtc2027-motion-${LANG}.mp4`;
 
 // ===== สร้างเนื้อหาฉาก 4, 5 =====
 const dayLabel = (d) => (LANG === "zh" ? `第 ${d} 天` : `${S.day} ${d}`);
@@ -366,8 +369,24 @@ window.seek = (t) => render(t);
 window.DUR = DUR;
 if (!document.body.classList.contains("render")) {
   let start = performance.now();
-  $("#replay").onclick = () => (start = performance.now());
-  const loop = (now) => { const t = ((now - start) / 1000) % (DUR + 1.5); render(Math.min(t, DUR)); requestAnimationFrame(loop); };
+  // เสียงประกอบ: เบราว์เซอร์ไม่ให้เล่นเสียงอัตโนมัติ จึงต้องให้ผู้ใช้กดเปิดเอง แล้ว sync กับเวลาแอนิเมชัน
+  const audio = new Audio("wtc2027-motion-audio.m4a");
+  audio.preload = "auto";
+  let soundOn = false, cycle = -1;
+  const now = () => ((performance.now() - start) / 1000) % (DUR + 1.5);
+  const syncAudio = () => { const t = now(); if (t < DUR) { audio.currentTime = t; audio.play().catch(() => {}); } };
+  $("#sound").onclick = () => {
+    soundOn = !soundOn;
+    $("#sound").textContent = soundOn ? "🔊 Sound" : "🔇 Sound";
+    $("#sound").setAttribute("aria-pressed", soundOn);
+    if (soundOn) syncAudio(); else audio.pause();
+  };
+  $("#replay").onclick = () => { start = performance.now(); cycle = 0; if (soundOn) syncAudio(); };
+  const loop = (ts) => {
+    const el = (ts - start) / 1000, t = el % (DUR + 1.5), c = Math.floor(el / (DUR + 1.5));
+    if (c !== cycle) { cycle = c; if (soundOn) { audio.currentTime = 0; audio.play().catch(() => {}); } }
+    render(Math.min(t, DUR)); requestAnimationFrame(loop);
+  };
   document.fonts.ready.then(() => { start = performance.now(); requestAnimationFrame(loop); });
 } else render(0);
 </script>
