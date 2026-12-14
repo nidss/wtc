@@ -244,7 +244,7 @@ function renderFooter() {
       </div>
     </div>
     <div class="foot-bottom">
-      <span>© 2027 World Tapioca Conference · <span data-i18n="foot.rights">สงวนลิขสิทธิ์</span></span>
+      <span>© 2027 NidSs · <span data-i18n="foot.rights">สงวนลิขสิทธิ์</span></span>
       <span data-i18n="foot.proto">เว็บไซต์ต้นแบบ (Prototype) เพื่อการนำเสนอ</span>
     </div>
   </div>`;
