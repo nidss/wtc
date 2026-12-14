@@ -100,8 +100,7 @@ function leafLogo(size = 42) {
 
 // ภาพใบมันสำหรับ hero (ไฟล์ภาพ) พร้อมเอฟเฟกต์แสงลอย และเส้นแสงเหมือนลมพัดผ่าน
 /* ใบไม้ใน hero + เอฟเฟกต์เทคโนโลยี:
-   - เส้นวงจร (circuit) แตกออกจากลูกโลกไปตามแฉกใบ มีแสงวิ่งไปตามเส้นวนซ้ำ
-   - แถบสแกนลายตารางกวาดผ่านใบไม้ (ตัดตามรูปใบด้วย mask จากภาพ) */
+   เส้นวงจร (circuit) แตกออกจากลูกโลกไปตามแฉกใบ มีแสงวิ่งไปตามเส้นวนซ้ำ */
 const LEAF_TRACES = [
   /* [path, ระยะเวลา (วินาที), หน่วงเริ่ม, สี] จุดศูนย์กลางลูกโลกประมาณ (-6,-26) */
   ["M-6,-92 V-200 L20,-226 V-300", 3.4, 0, "c"],
@@ -150,32 +149,10 @@ function heroLeaf() {
       <linearGradient id="pulseGold" gradientUnits="userSpaceOnUse" x1="-300" y1="-300" x2="300" y2="300">
         <stop offset="0" stop-color="#fff3c4"/><stop offset="1" stop-color="#f1d98f"/>
       </linearGradient>
-      <linearGradient id="scanFadeGrad" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".8" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
-      </linearGradient>
-      <linearGradient id="scanGlow" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#5fd3ff" stop-opacity="0"/><stop offset=".85" stop-color="#5fd3ff" stop-opacity=".45"/><stop offset="1" stop-color="#5fd3ff" stop-opacity="0"/>
-      </linearGradient>
-      <pattern id="scanGrid" width="12" height="12" patternUnits="userSpaceOnUse">
-        <path d="M12 0H0V12" fill="none" stroke="#bff1ff" stroke-width=".8"/>
-      </pattern>
-      <mask id="leafMask" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="-290" y="-345" width="580" height="580">
-        <image href="assets/img/hero-leaf.webp" x="-290" y="-345" width="580" height="580"/>
-      </mask>
-      <mask id="scanFade" maskUnits="userSpaceOnUse" x="-300" y="-140" width="600" height="140">
-        <rect x="-300" y="-140" width="600" height="140" fill="url(#scanFadeGrad)"/>
-      </mask>
     </defs>
     <circle cx="0" cy="-60" r="300" fill="url(#halo)"/>
     <g class="float">
       <image href="assets/img/hero-leaf.webp" x="-290" y="-345" width="580" height="580" filter="url(#leafShadow)"/>
-      <g class="leaf-scan" mask="url(#leafMask)" aria-hidden="true">
-        <g class="scan-band">
-          <rect x="-300" y="-140" width="600" height="140" fill="url(#scanGlow)"/>
-          <rect x="-300" y="-140" width="600" height="140" fill="url(#scanGrid)" mask="url(#scanFade)" opacity=".8"/>
-          <rect x="-300" y="-2" width="600" height="2" fill="#e6fbff" opacity=".9"/>
-        </g>
-      </g>
       <g class="circuit" aria-hidden="true">
         ${traces}
         <circle class="core-ring" cx="-6" cy="-26" r="70"/>
