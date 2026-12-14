@@ -37,6 +37,7 @@ function buildOptions() {
   document.getElementById("f-title").innerHTML = optionHTML(TITLES);
   document.getElementById("f-country").innerHTML = optionHTML(COUNTRIES.map((c) => ({ id: c, th: c })));
   document.getElementById("f-app").innerHTML = `<option value="">-</option>` + CONTACT_APPS.map((a) => `<option>${a}</option>`).join("");
+  document.getElementById("f-app").addEventListener("change", toggleAppId);
   document.getElementById("f-diet").innerHTML = optionHTML(DIETS, false);
   document.getElementById("f-source").innerHTML = optionHTML(SOURCES);
   document.getElementById("c-type").innerHTML = chipHTML("type", PARTICIPANT_TYPES, "radio");
@@ -53,22 +54,31 @@ function buildOptions() {
   fill(snap);
 }
 
+/* ช่อง ID แสดงเฉพาะเมื่อเลือกช่องทางติดต่ออื่นแล้ว ถ้าเลือก "-" จะซ่อนและล้างค่า */
+function toggleAppId() {
+  const on = !!document.getElementById("f-app").value;
+  const box = document.getElementById("appid-field");
+  box.hidden = !on;
+  if (!on) document.getElementById("f-appid").value = "";
+}
+
 /* ---------- อ่าน / เติมค่า ---------- */
 function collect() {
   const fd = new FormData(form);
   const v = (k) => (fd.get(k) || "").toString().trim();
   return {
-    title: v("title"), first: v("first"), last: v("last"), position: v("position"), org: v("org"),
-    country: v("country"), phone: v("phone"), email: v("email"), app: v("app"), appid: v("appid"),
+    title: v("title"), first: v("first"), middle: v("middle"), last: v("last"), position: v("position"), org: v("org"),
+    country: v("country"), phone: v("phone"), email: v("email"), app: v("app"), appid: v("app") ? v("appid") : "",
     type: v("type"), role: fd.getAll("role"), products: fd.getAll("products"), downstream: fd.getAll("downstream"),
     acts: fd.getAll("acts"), diet: v("diet") || "none", source: v("source"), pdpa: !!fd.get("pdpa"),
   };
 }
 function fill(d) {
   if (!d) return;
-  ["title", "first", "last", "position", "org", "country", "phone", "email", "app", "appid", "diet", "source"].forEach((k) => {
+  ["title", "first", "middle", "last", "position", "org", "country", "phone", "email", "app", "appid", "diet", "source"].forEach((k) => {
     if (form.elements[k] && d[k]) form.elements[k].value = d[k];
   });
+  toggleAppId();
   form.querySelectorAll('input[type="radio"], input[type="checkbox"]').forEach((i) => {
     const val = d[i.name];
     if (i.name === "pdpa") i.checked = !!d.pdpa;
@@ -135,7 +145,7 @@ const labelsOf = (list, ids) => (ids && ids.length ? ids.map((i) => labelOf(list
 function renderReview() {
   const d = collect();
   const rows = [
-    [t("rv.name", "ชื่อ - นามสกุล"), `${labelOf(TITLES, d.title)} ${d.first} ${d.last}`],
+    [t("rv.name", "ชื่อ - นามสกุล"), `${labelOf(TITLES, d.title)} ${fullName(d)}`],
     [t("f.position", "ตำแหน่ง"), d.position],
     [t("f.org", "บริษัท / หน่วยงาน"), d.org],
     [t("f.country", "ประเทศ"), d.country],
@@ -170,7 +180,7 @@ function submit(e) {
     const changed = Object.keys(d).filter((k) => JSON.stringify(d[k]) !== JSON.stringify(editing[k]));
     rec = { ...editing, ...d, updatedAt: new Date().toISOString() };
     list[i] = rec;
-    Store.log(`[EDIT] ${rec.id} ${rec.first} ${rec.last} - changed: ${changed.join(", ") || "none"}`);
+    Store.log(`[EDIT] ${rec.id} ${fullName(rec)} - changed: ${changed.join(", ") || "none"}`);
   } else {
     if (list.some((r) => r.email.toLowerCase() === d.email.toLowerCase())) {
       alert(t("err.dup", "อีเมลนี้ลงทะเบียนแล้ว กรุณาใช้ลิงก์แก้ไขข้อมูลในอีเมลยืนยัน"));
@@ -178,7 +188,7 @@ function submit(e) {
     }
     rec = { ...d, id: uid("WTC27"), token: token(), createdAt: new Date().toISOString(), checkedIn: false };
     list.push(rec);
-    Store.log(`[NEW] ${rec.id} ${rec.first} ${rec.last} (${rec.country})`);
+    Store.log(`[NEW] ${rec.id} ${fullName(rec)} (${rec.country})`);
   }
   Store.saveRegs(list);
   showDone(rec, !!editing);
@@ -193,7 +203,7 @@ function showDone(rec, wasEdit) {
   document.getElementById("done-msg").innerHTML = wasEdit
     ? t("done.edit", "บันทึกการแก้ไขเรียบร้อยแล้ว ระบบได้แจ้งเจ้าหน้าที่และส่งอีเมลยืนยันฉบับปรับปรุงให้ท่าน")
     : t("done.new", "ลงทะเบียนสำเร็จ! ระบบได้ส่งอีเมลยืนยันพร้อม E-Ticket ไปยังอีเมลของท่านแล้ว");
-  document.getElementById("tk-name").textContent = `${labelOf(TITLES, rec.title)} ${rec.first} ${rec.last}`;
+  document.getElementById("tk-name").textContent = `${labelOf(TITLES, rec.title)} ${fullName(rec)}`;
   document.getElementById("tk-meta").innerHTML = [
     [t("f.org", "บริษัท / หน่วยงาน"), rec.org],
     [t("f.country", "ประเทศ"), rec.country],
@@ -206,7 +216,7 @@ function showDone(rec, wasEdit) {
   document.getElementById("bn-link").href = `networking.html?reg=${rec.id}#join`;
   document.getElementById("mail-to").textContent = rec.email;
   document.getElementById("mail-body").innerHTML = `
-    <p>${esc(t("mail.dear", "เรียน"))} ${esc(labelOf(TITLES, rec.title))} ${esc(rec.first)} ${esc(rec.last)},</p>
+    <p>${esc(t("mail.dear", "เรียน"))} ${esc(labelOf(TITLES, rec.title))} ${esc(fullName(rec))},</p>
     <p>${esc(t("mail.p1", "ขอบคุณที่ลงทะเบียนเข้าร่วมงาน World Tapioca Conference 2027 รายละเอียดของท่าน:"))}</p>
     <p><b>1) ${esc(t("mail.info", "ข้อมูลการลงทะเบียน"))}:</b> ${esc(rec.id)} · ${esc(rec.org)} · ${esc(labelsOf(ACTIVITIES, rec.acts))}</p>
     <p><b>2) E-Ticket / QR Code:</b> ${esc(t("mail.qr", "แสดง QR Code ที่จุดลงทะเบียนหน้างาน"))}</p>

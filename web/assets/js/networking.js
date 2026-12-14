@@ -114,7 +114,7 @@ function loadReg(silent) {
   Store.set("wtc27_lastReg", id);
   const role = (r.role || []).map((x) => tr(BIZ_ROLES.find((o) => o.id === x))).join(", ") || "-";
   const prod = (r.products || []).map((x) => tr(PRODUCTS.find((o) => o.id === x))).join(", ") || "-";
-  document.getElementById("b-summary").innerHTML = `<b>${esc(r.first)} ${esc(r.last)}</b> · ${esc(r.position)}<br>${esc(r.org)} · ${esc(r.country)}<br>${esc(role)} · ${esc(prod)}`;
+  document.getElementById("b-summary").innerHTML = `<b>${esc(fullName(r))}</b> · ${esc(r.position)}<br>${esc(r.org)} · ${esc(r.country)}<br>${esc(role)} · ${esc(prod)}`;
   const existing = Store.bn().find((p) => p.reg === id);
   if (existing) {
     editingBn = existing;
@@ -163,7 +163,7 @@ function saveBn(e) {
     : t("bnp.done", "สร้างโปรไฟล์ Business Networking สำเร็จ! ระบบส่งอีเมลยืนยันไปยังท่านแล้ว");
   const editUrl = `networking.html?reg=${r.id}#join`;
   document.getElementById("bn-mail-to").textContent = r.email;
-  document.getElementById("bn-mail").innerHTML = `<p>${esc(t("mail.dear", "เรียน"))} ${esc(r.first)} ${esc(r.last)},</p>
+  document.getElementById("bn-mail").innerHTML = `<p>${esc(t("mail.dear", "เรียน"))} ${esc(fullName(r))},</p>
     <p><b>1)</b> ${esc(t("bnp.mail1", "ข้อมูลการเข้าร่วมกิจกรรม Business Networking"))}: ${esc(rec.id)} · ${esc(r.org)}</p>
     <p><b>2)</b> ${esc(t("mail.edit", "ลิงก์แก้ไขข้อมูลเฉพาะของท่าน"))}: <a href="${editUrl}">${editUrl}</a></p>`;
   document.getElementById("bn-edit").href = editUrl;

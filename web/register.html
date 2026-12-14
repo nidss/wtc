@@ -39,7 +39,8 @@
       <!-- STEP 1 -->
       <fieldset class="fs on" data-step="1" style="border:0;padding:0;margin:0">
         <h2 data-i18n="st1">ข้อมูลส่วนตัว</h2>
-        <div class="grid-3" style="margin-top:18px">
+        <h3 class="form-sub" data-i18n="fs.name">ชื่อ - นามสกุล</h3>
+        <div class="grid-name">
           <div class="field">
             <label for="f-title" class="req" data-i18n="f.title">คำนำหน้า</label>
             <select id="f-title" name="title" required></select>
@@ -51,12 +52,18 @@
             <span class="err" data-i18n="err.req">กรุณากรอกข้อมูล</span>
           </div>
           <div class="field">
+            <label for="f-middle" data-i18n="f.middle">ชื่อกลาง (ถ้ามี)</label>
+            <input id="f-middle" name="middle" autocomplete="additional-name">
+          </div>
+          <div class="field">
             <label for="f-last" class="req" data-i18n="f.last">นามสกุล</label>
             <input id="f-last" name="last" required autocomplete="family-name">
             <span class="err" data-i18n="err.req">กรุณากรอกข้อมูล</span>
           </div>
         </div>
-        <div class="grid-2" style="margin-top:16px">
+
+        <h3 class="form-sub" data-i18n="fs.work">ข้อมูลการทำงาน</h3>
+        <div class="grid-3">
           <div class="field">
             <label for="f-position" class="req" data-i18n="f.position">ตำแหน่ง</label>
             <input id="f-position" name="position" required autocomplete="organization-title">
@@ -72,22 +79,27 @@
             <select id="f-country" name="country" required></select>
             <span class="err" data-i18n="err.req">กรุณากรอกข้อมูล</span>
           </div>
+        </div>
+
+        <h3 class="form-sub" data-i18n="fs.contact">ช่องทางติดต่อ</h3>
+        <div class="grid-2">
           <div class="field">
-            <label for="f-phone" class="req" data-i18n="f.phone">หมายเลขโทรศัพท์</label>
-            <input id="f-phone" name="phone" type="tel" required autocomplete="tel" placeholder="+66 8x xxx xxxx">
-            <span class="err" data-i18n="err.phone">กรุณากรอกหมายเลขโทรศัพท์ให้ถูกต้อง</span>
-          </div>
-          <div class="field span-2">
             <label for="f-email" class="req" data-i18n="f.email">อีเมล</label>
             <input id="f-email" name="email" type="email" required autocomplete="email" placeholder="name@company.com">
             <span class="err" data-i18n="err.email">กรุณากรอกอีเมลให้ถูกต้อง</span>
             <span class="hint" data-i18n="f.emailHint">ระบบจะส่งอีเมลยืนยันและ E-Ticket ไปยังอีเมลนี้</span>
           </div>
           <div class="field">
+            <label for="f-phone" class="req" data-i18n="f.phone">หมายเลขโทรศัพท์</label>
+            <input id="f-phone" name="phone" type="tel" required autocomplete="tel" placeholder="+66 8x xxx xxxx">
+            <span class="err" data-i18n="err.phone">กรุณากรอกหมายเลขโทรศัพท์ให้ถูกต้อง</span>
+          </div>
+          <div class="field">
             <label for="f-app" data-i18n="f.app">ช่องทางติดต่ออื่น</label>
             <select id="f-app" name="app"><option value="">-</option></select>
           </div>
-          <div class="field">
+          <!-- แสดงเฉพาะเมื่อเลือกช่องทางติดต่ออื่นแล้ว (ไม่ใช่ "-") -->
+          <div class="field" id="appid-field" hidden>
             <label for="f-appid" data-i18n="f.appid">ID สำหรับช่องทางติดต่อ</label>
             <input id="f-appid" name="appid" placeholder="LINE / WhatsApp / WeChat ID">
           </div>

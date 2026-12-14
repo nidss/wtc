@@ -59,7 +59,7 @@ function filteredRegs() {
   const ty = document.getElementById("t-type").value;
   const ac = document.getElementById("t-act").value;
   return Store.regs().filter((r) => (!ty || r.type === ty) && (!ac || r.acts.includes(ac)) &&
-    (!q || [r.id, r.first, r.last, r.email, r.org, r.country, r.phone].join(" ").toLowerCase().includes(q)))
+    (!q || [r.id, r.first, r.middle, r.last, r.email, r.org, r.country, r.phone].join(" ").toLowerCase().includes(q)))
     .sort((a, b) => b.createdAt.localeCompare(a.createdAt));
 }
 function renderRegs() {
@@ -67,7 +67,7 @@ function renderRegs() {
   document.getElementById("t-count").textContent = `${list.length} รายการ`;
   document.getElementById("t-body").innerHTML = list.map((r) => `<tr>
     <td><b>${esc(r.id)}</b>${r.updatedAt ? '<br><span class="badge g">แก้ไขแล้ว</span>' : ""}</td>
-    <td>${esc(r.first)} ${esc(r.last)}<br><small class="hint">${esc(r.position)}</small></td>
+    <td>${esc(fullName(r))}<br><small class="hint">${esc(r.position)}</small></td>
     <td>${esc(r.org)}</td><td>${esc(r.country)}</td>
     <td><span class="badge">${esc(L(PARTICIPANT_TYPES, r.type))}</span></td>
     <td>${r.acts.map((a) => `<span class="badge g">${esc(L(ACTIVITIES, a).replace(/\s*\(.*\)/, ""))}</span>`).join(" ")}</td>
@@ -80,7 +80,7 @@ function renderRegs() {
     const r = list2.find((x) => x.id === b.dataset.ci);
     r.checkedIn = !r.checkedIn;
     Store.saveRegs(list2);
-    Store.log(`[CHECK-IN] ${r.id} ${r.first} ${r.last} = ${r.checkedIn ? "YES" : "NO"}`);
+    Store.log(`[CHECK-IN] ${r.id} ${fullName(r)} = ${r.checkedIn ? "YES" : "NO"}`);
     renderRegs();
   }));
 }
@@ -126,8 +126,8 @@ function exportExcel() {
     rows = bnRows().map((p) => [p.id, p.reg, p.r.org, p.r.country, LS(BIZ_ROLES, p.r.role), LS(PRODUCTS, p.r.products), LS(LANGS_SPOKEN, p.langs), L(INTERPRETER, p.interp), p.desc, p.file, p.updatedAt]);
   } else {
     name = "WTC2027_Registrations";
-    head = ["รหัส", "คำนำหน้า", "ชื่อ", "นามสกุล", "ตำแหน่ง", "หน่วยงาน", "ประเทศ", "โทรศัพท์", "อีเมล", "ช่องทางอื่น", "ID", "ประเภท", "บทบาท", "สินค้า", "ธุรกิจปลายน้ำ", "กิจกรรม", "อาหาร", "ทราบข่าวจาก", "PDPA", "ลงทะเบียน", "แก้ไขล่าสุด", "เช็กอิน"];
-    rows = (view === "regs" ? filteredRegs() : Store.regs()).map((r) => [r.id, r.title, r.first, r.last, r.position, r.org, r.country, r.phone, r.email, r.app, r.appid,
+    head = ["รหัส", "คำนำหน้า", "ชื่อ", "ชื่อกลาง", "นามสกุล", "ตำแหน่ง", "หน่วยงาน", "ประเทศ", "โทรศัพท์", "อีเมล", "ช่องทางอื่น", "ID", "ประเภท", "บทบาท", "สินค้า", "ธุรกิจปลายน้ำ", "กิจกรรม", "อาหาร", "ทราบข่าวจาก", "PDPA", "ลงทะเบียน", "แก้ไขล่าสุด", "เช็กอิน"];
+    rows = (view === "regs" ? filteredRegs() : Store.regs()).map((r) => [r.id, r.title, r.first, r.middle || "", r.last, r.position, r.org, r.country, r.phone, r.email, r.app, r.appid,
       L(PARTICIPANT_TYPES, r.type), LS(BIZ_ROLES, r.role), LS(PRODUCTS, r.products), LS(DOWNSTREAM, r.downstream), LS(ACTIVITIES, r.acts), r.diet, L(SOURCES, r.source),
       r.pdpa ? "ยินยอม" : "-", r.createdAt, r.updatedAt || "", r.checkedIn ? "Y" : ""]);
   }

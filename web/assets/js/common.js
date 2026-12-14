@@ -251,6 +251,11 @@ function renderFooter() {
 }
 
 /* ---------------- Utilities ---------------- */
+/* ชื่อเต็ม: ชื่อ ชื่อกลาง (ถ้ามี) นามสกุล */
+function fullName(r) {
+  return [r.first, r.middle, r.last].filter(Boolean).join(" ");
+}
+
 function revealOnScroll() {
   const els = document.querySelectorAll(".reveal");
   if (!("IntersectionObserver" in window)) { els.forEach((e) => e.classList.add("in")); return; }
