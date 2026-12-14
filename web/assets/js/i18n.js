@@ -6,6 +6,7 @@ window.I18N = {
   en: {
     "nav.about": "About", "nav.agenda": "Agenda", "nav.exhibition": "Exhibition", "nav.bn": "Business Networking",
     "nav.news": "News", "nav.travel": "Travel", "nav.register": "Register",
+    "md.title": "Media Kit", "md.info": "Event summary in 3 languages", "md.motion": "30-second event video", "md.deck": "10-slide deck (Thai)",
     "foot.about": "The 8th World Tapioca Conference, organized by the Department of Foreign Trade, Ministry of Commerce, Thailand, together with public, private and farming sectors.",
     "foot.links": "Quick Links", "foot.staff": "Staff Dashboard", "foot.contact": "Contact Us",
     "foot.org": "General Commodities Trade Administration Division, Department of Foreign Trade",
@@ -104,6 +105,7 @@ window.I18N = {
   },
 
   zh: {
+    "md.title": "宣传资料", "md.info": "三语活动信息图", "md.motion": "30 秒活动视频", "md.deck": "10 页演示文稿（泰语）",
     "nav.about": "关于大会", "nav.agenda": "日程", "nav.exhibition": "展览", "nav.bn": "商务对接",
     "nav.news": "新闻", "nav.travel": "交通", "nav.register": "注册",
     "foot.about": "第八届世界木薯大会，由泰国商务部对外贸易厅联合政府、企业及农业界共同举办。",

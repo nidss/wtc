@@ -180,6 +180,48 @@ function icon(name) {
   return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICONS[name] || ""}</svg>`;
 }
 
+/* ---------------- ปุ่มลอย: สื่อประชาสัมพันธ์ (Infographic / Motion / PowerPoint) ---------------- */
+const MEDIA_ICONS = {
+  media: '<rect x="3" y="4" width="18" height="14" rx="2"/><path d="M10 8.5v5l4.5-2.5z"/><path d="M8 21h8"/>',
+  info: '<rect x="5" y="2" width="14" height="20" rx="2"/><path d="M9 7h6M9 11h6M9 15h3"/>',
+  play: '<circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l6-3.5z"/>',
+  deck: '<rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M12 16v4M8 20h8M7 12l3-3 2 2 4-4"/>',
+  close: '<path d="M6 6l12 12M18 6L6 18"/>',
+};
+const mIcon = (k) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${MEDIA_ICONS[k]}</svg>`;
+function renderMediaDock() {
+  if (document.getElementById("media-dock")) return;
+  const items = [
+    { k: "info", href: () => `infographic/?lang=${LANG}`, t: "Infographic", d: ["md.info", "ภาพสรุปข้อมูลงาน 3 ภาษา"] },
+    { k: "play", href: () => `motion/?lang=${LANG}`, t: "Motion Graphics", d: ["md.motion", "วิดีโอแนะนำงาน 30 วินาที"] },
+    { k: "deck", href: () => "presentation/wtc2027-presentation-th.pptx", t: "PowerPoint", d: ["md.deck", "สไลด์นำเสนอ 10 หน้า (ภาษาไทย)"], dl: true },
+  ];
+  const el = document.createElement("div");
+  el.id = "media-dock";
+  el.className = "media-dock no-print";
+  el.innerHTML = `
+    <div class="md-panel" id="md-panel" role="menu" aria-labelledby="md-toggle">
+      <div class="md-head" data-i18n="md.title">สื่อประชาสัมพันธ์</div>
+      ${items.map((i, n) => `
+        <a class="md-item" role="menuitem" data-n="${n}" href="${i.href()}" ${i.dl ? "download" : 'target="_blank" rel="noopener"'}>
+          <span class="md-ic">${mIcon(i.k)}</span>
+          <span class="md-txt"><b>${i.t}</b><small data-i18n="${i.d[0]}">${i.d[1]}</small></span>
+        </a>`).join("")}
+    </div>
+    <button class="md-toggle" id="md-toggle" type="button" aria-expanded="false" aria-controls="md-panel">
+      <span class="md-open">${mIcon("media")}</span><span class="md-x">${mIcon("close")}</span>
+      <span class="md-label" data-i18n="md.title">สื่อประชาสัมพันธ์</span>
+    </button>`;
+  document.body.appendChild(el);
+  const btn = el.querySelector(".md-toggle");
+  const set = (open) => { el.classList.toggle("open", open); btn.setAttribute("aria-expanded", open); };
+  btn.addEventListener("click", (e) => { e.stopPropagation(); set(!el.classList.contains("open")); });
+  document.addEventListener("click", (e) => { if (!el.contains(e.target)) set(false); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") set(false); });
+  // ลิงก์ infographic / motion เปิดตามภาษาที่เลือกอยู่
+  onLang(() => el.querySelectorAll(".md-item").forEach((a) => (a.href = items[a.dataset.n].href())));
+}
+
 /* ---------------- Header & Footer ---------------- */
 function renderHeader(active, solid) {
   const el = document.getElementById("site-header");
@@ -300,6 +342,7 @@ function fmtDate(iso) {
 function initPage({ active = "", solid = false } = {}) {
   renderHeader(active, solid);
   renderFooter();
+  renderMediaDock();
   document.documentElement.lang = LANG;
   applyI18n();
   document.querySelectorAll(".lang-switch button").forEach((b) => b.classList.toggle("on", b.dataset.lang === LANG));
