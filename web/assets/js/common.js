@@ -190,8 +190,7 @@ function renderHeader(active, solid) {
   if (!el) return;
   const home = active === "home" ? "" : "index.html";
   el.className = "site-header" + (solid ? " solid" : "");
-  el.innerHTML = `<div class="proto-bar" data-i18n="proto.bar">เว็บไซต์ต้นแบบ (Prototype) เพื่อการนำเสนอโครงการเท่านั้น ไม่ใช่เว็บไซต์ทางการของกรมการค้าต่างประเทศ · ข้อมูลที่กรอกเก็บไว้ในเบราว์เซอร์ของท่านเท่านั้น</div>
-  <div class="container nav">
+  el.innerHTML = `<div class="container nav">
     <a class="brand" href="index.html" aria-label="WTC 2027 home">${leafLogo()}
       <span class="brand-text"><b>WTC 2027</b><small>WORLD TAPIOCA CONFERENCE</small></span></a>
     <ul class="nav-links">

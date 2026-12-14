@@ -631,11 +631,12 @@ table.data tr:hover td { background: #f8f9fe; }
   .lang-switch button { padding: 6px 8px; }
 }
 
-/* แถบแจ้งว่าเป็นเว็บไซต์ต้นแบบ */
-.proto-bar {
-  background: var(--gold-grad); color: var(--navy-900); text-align: center;
-  font-family: var(--font-th); font-size: .8rem; font-weight: 500; padding: 4px 12px; line-height: 1.4;
+/* โลโก้หน่วยงานใน hero */
+.hero-logos {
+  display: inline-flex; align-items: center; gap: 18px; margin-bottom: 22px;
+  background: #fff; padding: 10px 22px; border-radius: 16px;
+  box-shadow: 0 12px 30px -14px rgba(0, 0, 0, .55);
 }
-.site-header { padding-top: 0; }
-.site-header .nav { padding-top: 14px; }
-.site-header.scrolled .nav, .site-header.solid .nav { padding-top: 8px; }
+.hero-logos img { height: 64px; width: auto; }
+.hero-logos-sep { width: 1px; align-self: stretch; background: #d7dcee; }
+@media (max-width: 520px) { .hero-logos img { height: 48px; } .hero-logos { gap: 12px; padding: 8px 16px; } }

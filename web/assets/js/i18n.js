@@ -4,7 +4,6 @@
    ========================================================= */
 window.I18N = {
   en: {
-    "proto.bar": "Prototype website for proposal presentation only, not the official website of the Department of Foreign Trade · Data you enter stays in your browser only",
     "nav.about": "About", "nav.agenda": "Agenda", "nav.exhibition": "Exhibition", "nav.bn": "Business Networking",
     "nav.news": "News", "nav.travel": "Travel", "nav.register": "Register",
     "foot.about": "The 8th World Tapioca Conference, organized by the Department of Foreign Trade, Ministry of Commerce, Thailand, together with public, private and farming sectors.",
@@ -13,7 +12,6 @@ window.I18N = {
     "foot.addr": "563 Nonthaburi Road, Bang Kraso, Mueang Nonthaburi, Nonthaburi 11000, Thailand",
     "foot.tel": "Tel.", "foot.fax": "Fax", "foot.rights": "All rights reserved", "foot.proto": "Prototype website for presentation purposes",
 
-    "hero.eyebrow": "8th Edition · Department of Foreign Trade, Ministry of Commerce",
     "hero.sub": "Thai tapioca, driven by innovation, creating value for the world",
     "hero.date": "February – April 2027 · 3 Days",
     "hero.venue": "BANGKOK, THAILAND",
@@ -108,7 +106,6 @@ window.I18N = {
   },
 
   zh: {
-    "proto.bar": "本网站仅为项目提案演示用原型，并非泰国对外贸易厅官方网站 · 您填写的信息仅保存在您的浏览器中",
     "nav.about": "关于大会", "nav.agenda": "日程", "nav.exhibition": "展览", "nav.bn": "商务对接",
     "nav.news": "新闻", "nav.travel": "交通", "nav.register": "注册",
     "foot.about": "第八届世界木薯大会，由泰国商务部对外贸易厅联合政府、企业及农业界共同举办。",
@@ -117,7 +114,6 @@ window.I18N = {
     "foot.addr": "泰国暖武里府 暖武里县 邦卡梭区 暖武里路 563 号 11000",
     "foot.tel": "电话", "foot.fax": "传真", "foot.rights": "版权所有", "foot.proto": "演示用原型网站",
 
-    "hero.eyebrow": "第八届 · 泰国商务部对外贸易厅",
     "hero.sub": "泰国木薯 以创新驱动 为世界创造价值",
     "hero.date": "2027 年 2 月至 4 月 · 为期 3 天",
     "hero.venue": "泰国 · 曼谷",
