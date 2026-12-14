@@ -79,6 +79,8 @@
   #s6 .url { margin-top: 22px; font-family: "Oswald", sans-serif; font-size: 30px; letter-spacing: .08em; color: #c9d4f5; }
   #s6 .logos { position: absolute; left: 0; right: 0; bottom: 60px; display: flex; justify-content: center; align-items: center; gap: 40px; }
   #s6 .logos img { height: 92px; }
+  #s6 .logos .logo-dft { filter: brightness(0) invert(1); }
+  #s6 .logos .logo-moc { filter: drop-shadow(0 0 1px rgba(255,255,255,.9)) drop-shadow(0 0 10px rgba(255,255,255,.35)); }
   #s6 .logos i { width: 1px; height: 70px; background: rgba(255,255,255,.35); }
 
   #progress { position: absolute; left: 0; bottom: 0; height: 5px; background: var(--gold); }
@@ -153,7 +155,7 @@
     <div class="when"><span data-k="date"></span><span data-k="venue"></span></div>
     <div class="cta" data-k="cta"></div>
     <div class="url">nidss.github.io/wtc</div>
-    <div class="logos"><img src="../assets/img/logo-dft.png" alt=""><i></i><img src="../assets/img/logo-moc.png" alt=""></div>
+    <div class="logos"><img class="logo-moc" src="../assets/img/logo-moc.png" alt=""><i></i><img class="logo-dft" src="../assets/img/logo-dft.png" alt=""></div>
   </div>
 
   <div id="progress"></div>
