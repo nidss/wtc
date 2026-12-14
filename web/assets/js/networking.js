@@ -4,23 +4,23 @@
 
 // โปรไฟล์ตัวอย่าง (บริษัทสมมติ เพื่อสาธิตระบบค้นหา)
 const SAMPLE_BN = [
-  { id: "S1", org: "Golden Root Starch Co., Ltd.", country: "Thailand", roles: ["producer", "exporter"], products: ["native", "modified"], langs: ["th", "en", "zh"], interp: "none",
+  { id: "S1", logo: "golden-root.svg", org: "Golden Root Starch Co., Ltd.", country: "Thailand", roles: ["producer", "exporter"], products: ["native", "modified"], langs: ["th", "en", "zh"], interp: "none",
     desc: "Native and modified tapioca starch producer, 1,200 t/day capacity. FSSC 22000, Halal, Kosher certified." },
-  { id: "S2", org: "Isan Tapioca Export Co., Ltd.", country: "Thailand", roles: ["exporter"], products: ["chips", "pellets"], langs: ["th", "en"], interp: "th-zh",
+  { id: "S2", logo: "isan-tapioca.svg", org: "Isan Tapioca Export Co., Ltd.", country: "Thailand", roles: ["exporter"], products: ["chips", "pellets"], langs: ["th", "en"], interp: "th-zh",
     desc: "Tapioca chips and pellets exporter from Nakhon Ratchasima, shipping bulk and container to Asia and Europe." },
-  { id: "S3", org: "Chao Phraya Sago Industry", country: "Thailand", roles: ["producer", "exporter"], products: ["sago", "native"], langs: ["th", "en"], interp: "none",
+  { id: "S3", logo: "chao-phraya.svg", org: "Chao Phraya Sago Industry", country: "Thailand", roles: ["producer", "exporter"], products: ["sago", "native"], langs: ["th", "en"], interp: "none",
     desc: "Tapioca pearl and sago manufacturer for bubble tea and dessert brands worldwide." },
-  { id: "S4", org: "Anatolia Food Ingredients", country: "Türkiye", roles: ["importer"], products: ["native", "modified"], langs: ["en"], interp: "th-en",
+  { id: "S4", logo: "anatolia.svg", org: "Anatolia Food Ingredients", country: "Türkiye", roles: ["importer"], products: ["native", "modified"], langs: ["en"], interp: "th-en",
     desc: "Food ingredient distributor seeking modified starch for confectionery and dairy applications." },
-  { id: "S5", org: "Guangxi Feed Trading", country: "China", roles: ["importer"], products: ["chips", "pellets", "pulp"], langs: ["zh"], interp: "th-zh",
+  { id: "S5", logo: "guangxi-feed.svg", org: "Guangxi Feed Trading", country: "China", roles: ["importer"], products: ["chips", "pellets", "pulp"], langs: ["zh"], interp: "th-zh",
     desc: "Animal feed and ethanol raw material buyer, 30,000 t/month import volume." },
-  { id: "S6", org: "Seoul Bio Materials", country: "Korea", roles: ["importer"], products: ["modified"], langs: ["en"], interp: "th-en",
+  { id: "S6", logo: "seoul-bio.svg", org: "Seoul Bio Materials", country: "Korea", roles: ["importer"], products: ["modified"], langs: ["en"], interp: "th-en",
     desc: "Bioplastic and packaging company looking for long-term starch supply partners." },
-  { id: "S7", org: "Rio Paper Solutions", country: "Brazil", roles: ["importer"], products: ["modified"], langs: ["en", "other"], interp: "th-en",
+  { id: "S7", logo: "rio-paper.svg", org: "Rio Paper Solutions", country: "Brazil", roles: ["importer"], products: ["modified"], langs: ["en", "other"], interp: "th-en",
     desc: "Paper mill group sourcing cationic and oxidized tapioca starch." },
-  { id: "S8", org: "Gulf Dessert Trading LLC", country: "United Arab Emirates", roles: ["importer"], products: ["sago", "native"], langs: ["en"], interp: "th-en",
+  { id: "S8", logo: "gulf-dessert.svg", org: "Gulf Dessert Trading LLC", country: "United Arab Emirates", roles: ["importer"], products: ["sago", "native"], langs: ["en"], interp: "th-en",
     desc: "Importer of tapioca pearls and starch for the Middle East food service market." },
-  { id: "S9", org: "Mumbai Textile Sizing", country: "India", roles: ["importer"], products: ["modified", "native"], langs: ["en"], interp: "th-en",
+  { id: "S9", logo: "mumbai-textile.svg", org: "Mumbai Textile Sizing", country: "India", roles: ["importer"], products: ["modified", "native"], langs: ["en"], interp: "th-en",
     desc: "Textile sizing agent manufacturer seeking consistent quality starch supply." },
 ];
 
@@ -49,6 +49,28 @@ function buildFilters() {
   ["fl-country", "fl-role", "fl-product", "fl-lang"].forEach((id, i) => (document.getElementById(id).value = keep[i]));
 }
 
+// บริษัทตัวอย่างที่ Dashboard สุ่มเพิ่ม ใช้ชื่อเป็นตัวกำหนดสีและรูปทรงให้คงเดิม
+function sampleMark(org) {
+  let seed = 0;
+  for (const c of org) seed = (Math.imul(seed, 31) + c.charCodeAt(0)) >>> 0;
+  const hue = seed % 360;
+  const count = 4 + ((seed >>> 10) % 4);
+  const shapes = ["M2 -6Q-8 -14 2 -23Q12 -14 2 -6", "M0 -6L-6 -16L0 -24L6 -16Z", "M0 -6Q-9 -21 6 -23Q10 -13 0 -6"];
+  const shape = shapes[(seed >>> 16) % shapes.length];
+  const petals = Array.from({ length: count }, (_, i) =>
+    `<path d="${shape}" transform="rotate(${360 * i / count})" fill="hsl(${hue + i * 9} 75% ${33 + i * 3}%)"/>`);
+  return `<svg class="company-logo" viewBox="-26 -26 52 52" aria-hidden="true">${petals.join("")}<circle r="4" fill="hsl(${hue + 150} 80% 46%)"/></svg>`;
+}
+
+function companyLogo(p) {
+  if (!p.mine && p.logo) {
+    return `<img class="company-logo" src="assets/img/companies/${esc(p.logo)}" width="52" height="52" alt="">`;
+  }
+  if (p.org.endsWith(" (Sample)")) return sampleMark(p.org);
+  const initials = p.org.replace(/[^A-Za-z0-9฀-๿]/g, "").slice(0, 2).toUpperCase();
+  return `<div class="avatar">${esc(initials)}</div>`;
+}
+
 function renderDir() {
   const q = document.getElementById("q").value.trim().toLowerCase();
   const fc = document.getElementById("fl-country").value;
@@ -64,7 +86,7 @@ function renderDir() {
   document.getElementById("dir").innerHTML = list.length ? list.map((p) => {
     const isImp = p.roles.includes("importer");
     return `<article class="biz ${isImp ? "imp" : ""}">
-      <div class="biz-head"><div class="avatar">${esc(p.org.replace(/[^A-Za-z0-9฀-๿]/g, "").slice(0, 2).toUpperCase())}</div>
+      <div class="biz-head">${companyLogo(p)}
         <div><h4>${esc(p.org)} ${p.mine ? `<span class="badge ok">${esc(t("bnp.you", "โปรไฟล์ของคุณ"))}</span>` : ""}</h4><div class="country">${esc(p.country)}</div></div></div>
       <div class="tags">${p.roles.map((r) => `<span class="tag g">${esc(tr(BIZ_ROLES.find((o) => o.id === r)))}</span>`).join("")}${lbl(PRODUCTS, p.products)}</div>
       <p>${esc(p.desc)}</p>
@@ -79,7 +101,7 @@ function renderDir() {
 /* ---------- นัดหมาย ---------- */
 function openMeet(id) {
   meetTarget = allProfiles().find((p) => p.id === id);
-  document.getElementById("meet-with").textContent = `${meetTarget.org} · ${meetTarget.country}`;
+  document.getElementById("meet-with").innerHTML = `${companyLogo(meetTarget)}<span>${esc(meetTarget.org)} · ${esc(meetTarget.country)}</span>`;
   const last = Store.get("wtc27_lastReg", "");
   document.getElementById("m-reg").value = last;
   document.getElementById("meet-modal").classList.add("on");

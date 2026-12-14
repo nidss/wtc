@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="33 453 370 370">
+  <title>Anatolia Food Ingredients</title>
+  <g fill="#dc0720">
+    <path d="M218 464Q246 494 257 524Q240 553 239 587L218 543L197 587Q196 551 179 524Q190 494 218 464M218 606L239 652H197ZM188 673H248L266 714Q227 726 218 783Q209 726 170 714Z"/>
+    <path id="petal" d="M99 496Q192 498 193 597L141 701C60 640 166 563 99 496"/>
+    <use href="#petal" transform="translate(436 0) scale(-1 1)"/>
+  </g>
+  <path fill="#800027" d="M63 670C114 731 200 685 212 812C177 767 64 821 63 670M373 670C322 731 236 685 224 812C259 767 372 821 373 670"/>
+</svg>
