@@ -162,19 +162,20 @@ document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("map-pdf").addEventListener("click", () => printSection("print-map"));
 });
 
-/* เอฟเฟกต์ตารางเส้นสีทองตามเมาส์ในส่วน hero */
+/* เอฟเฟกต์ตารางเส้นตามเมาส์ ใช้กับทุก section ใต้ hero
+   section พื้นเข้มใช้เส้นสีทอง ส่วนพื้นสว่างใช้เส้นสีน้ำเงิน */
 (function () {
-  var hero = document.querySelector('.hero');
-  if (!hero || !window.CursorGrid) return;
-  window.CursorGrid(hero, {
-    cellSize: 56,
-    color: '#ecd290',
-    gridColor: '#dcb866',
-    radius: 150,
-    gridOpacity: 0.05,
-    fillOpacity: 0.05,
-    maxOpacity: 0.75,
-    spotlight: 0.5,
-    edgeFade: 0.15
+  if (!window.CursorGrid) return;
+  var base = { cellSize: 56, radius: 150, fillOpacity: 0.05, spotlight: 0.5, edgeFade: 0.12, intro: false };
+  var themes = {
+    dark: { color: '#ecd290', gridColor: '#dcb866', gridOpacity: 0.05, maxOpacity: 0.7 },
+    light: { color: '#1b3fae', gridColor: '#0c2268', gridOpacity: 0.05, maxOpacity: 0.45 },
+    gold: { color: '#061440', gridColor: '#061440', gridOpacity: 0.06, maxOpacity: 0.4 }
+  };
+  document.querySelectorAll('main .section, main .cta-band').forEach(function (sec) {
+    var theme = sec.classList.contains('section-dark') ? themes.dark
+      : sec.classList.contains('cta-band') ? themes.gold : themes.light;
+    sec.classList.add('has-cursor-grid');
+    window.CursorGrid(sec, Object.assign({}, base, theme));
   });
 })();
