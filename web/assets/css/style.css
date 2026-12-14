@@ -740,16 +740,23 @@ table.data tr:hover td { background: #f8f9fe; }
 
 /* ---------- ปุ่มลอยสื่อประชาสัมพันธ์ (มุมขวาล่าง) ---------- */
 .media-dock { position: fixed; right: 22px; bottom: 22px; z-index: 60; display: flex; flex-direction: column; align-items: flex-end; gap: 12px; font-family: var(--font-body); }
-.md-toggle { display: flex; align-items: center; gap: 10px; height: 52px; padding: 0 20px 0 16px; border: 0; border-radius: 999px; cursor: pointer;
-  background: var(--gold-grad); color: var(--navy-900); font: 600 15px var(--font-body); box-shadow: 0 12px 30px -8px rgba(6, 20, 64, .55), 0 0 0 1px rgba(255,255,255,.35) inset;
-  transition: transform .2s ease, box-shadow .2s ease; }
-.md-toggle:hover { transform: translateY(-2px); box-shadow: 0 16px 36px -8px rgba(6, 20, 64, .6), 0 0 0 1px rgba(255,255,255,.35) inset; }
-.md-toggle:focus-visible, .md-item:focus-visible { outline: 3px solid var(--cyan-400); outline-offset: 3px; }
-.md-toggle svg { width: 22px; height: 22px; display: block; }
+/* ปุ่มวงกลมไอคอนอย่างเดียว พร้อม tooltip ด้านซ้ายเมื่อชี้เมาส์ */
+.md-fab { position: relative; width: 52px; height: 52px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%; cursor: pointer; text-decoration: none;
+  box-shadow: 0 12px 30px -8px rgba(6, 20, 64, .55), 0 0 0 1px rgba(255,255,255,.35) inset; transition: transform .2s ease, box-shadow .2s ease; }
+.md-fab:hover { transform: translateY(-2px); box-shadow: 0 16px 36px -8px rgba(6, 20, 64, .6), 0 0 0 1px rgba(255,255,255,.35) inset; }
+.md-fab:focus-visible, .md-item:focus-visible { outline: 3px solid var(--cyan-400); outline-offset: 3px; }
+.md-fab svg { width: 22px; height: 22px; display: block; }
+.md-toggle { background: var(--gold-grad); color: var(--navy-900); }
+.md-admin { background: var(--navy-800); color: var(--gold-300); box-shadow: 0 12px 30px -8px rgba(6, 20, 64, .55), 0 0 0 1px rgba(220, 184, 102, .45) inset; }
+.md-tip { position: absolute; right: calc(100% + 12px); top: 50%; transform: translate(6px, -50%); white-space: nowrap; pointer-events: none;
+  padding: 6px 12px; border-radius: 8px; background: rgba(6, 20, 64, .94); color: #fff; font: 500 13px var(--font-body);
+  opacity: 0; visibility: hidden; transition: opacity .15s ease, transform .15s ease, visibility .15s; }
+.md-fab:hover .md-tip, .md-fab:focus-visible .md-tip { opacity: 1; visibility: visible; transform: translate(0, -50%); }
+.media-dock.open .md-toggle .md-tip { opacity: 0; visibility: hidden; }
 .md-x { display: none; }
 .media-dock.open .md-open { display: none; }
 .media-dock.open .md-x { display: block; }
-.md-panel { width: 290px; padding: 10px; border-radius: 18px; background: rgba(6, 20, 64, .96); border: 1px solid rgba(220, 184, 102, .35);
+.md-panel { position: absolute; right: 0; bottom: calc(100% + 12px); width: 290px; padding: 10px; border-radius: 18px; background: rgba(6, 20, 64, .96); border: 1px solid rgba(220, 184, 102, .35);
   box-shadow: 0 24px 60px -18px rgba(3, 10, 36, .8); backdrop-filter: blur(10px);
   opacity: 0; visibility: hidden; transform: translateY(10px) scale(.97); transform-origin: bottom right; transition: opacity .2s ease, transform .2s ease, visibility .2s; }
 .media-dock.open .md-panel { opacity: 1; visibility: visible; transform: none; }
@@ -762,11 +769,11 @@ table.data tr:hover td { background: #f8f9fe; }
 .md-txt b { font-size: 15px; font-weight: 600; }
 .md-txt small { font-size: 12.5px; color: #aebbe3; }
 @media (max-width: 640px) {
-  .media-dock { right: 14px; bottom: 14px; }
-  .md-toggle { width: 52px; padding: 0; justify-content: center; }
-  .md-label { display: none; }
+  .media-dock { right: 14px; bottom: 14px; gap: 10px; }
+  .md-fab { width: 48px; height: 48px; }
 }
-@media (prefers-reduced-motion: reduce) { .md-panel, .md-toggle { transition: none; } }
+@media (hover: none) { .md-tip { display: none; } }
+@media (prefers-reduced-motion: reduce) { .md-panel, .md-fab, .md-tip { transition: none; } }
 @media print { .media-dock { display: none; } }
 
 /* หมายเหตุขอบเขตการลงทะเบียน (ผู้สนใจทั่วไป ไม่ใช่คณะผู้แทน VIP) */

@@ -220,6 +220,7 @@ const MEDIA_ICONS = {
   play: '<circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l6-3.5z"/>',
   deck: '<rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M12 16v4M8 20h8M7 12l3-3 2 2 4-4"/>',
   close: '<path d="M6 6l12 12M18 6L6 18"/>',
+  admin: '<path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z"/><circle cx="12" cy="10" r="2.5"/><path d="M8.5 16c.8-1.6 2-2.4 3.5-2.4s2.7.8 3.5 2.4"/>',
 };
 const mIcon = (k) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${MEDIA_ICONS[k]}</svg>`;
 function renderMediaDock() {
@@ -241,9 +242,12 @@ function renderMediaDock() {
           <span class="md-txt"><b>${i.t}</b><small data-i18n="${i.d[0]}">${i.d[1]}</small></span>
         </a>`).join("")}
     </div>
-    <button class="md-toggle" id="md-toggle" type="button" aria-expanded="false" aria-controls="md-panel">
+    <a class="md-fab md-admin" href="admin.html" aria-label="Admin">
+      ${mIcon("admin")}<span class="md-tip" data-i18n="md.admin">สำหรับเจ้าหน้าที่ (Admin)</span>
+    </a>
+    <button class="md-fab md-toggle" id="md-toggle" type="button" aria-expanded="false" aria-controls="md-panel" aria-label="สื่อประชาสัมพันธ์">
       <span class="md-open">${mIcon("media")}</span><span class="md-x">${mIcon("close")}</span>
-      <span class="md-label" data-i18n="md.title">สื่อประชาสัมพันธ์</span>
+      <span class="md-tip" data-i18n="md.title">สื่อประชาสัมพันธ์</span>
     </button>`;
   document.body.appendChild(el);
   const btn = el.querySelector(".md-toggle");
@@ -253,6 +257,9 @@ function renderMediaDock() {
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") set(false); });
   // ลิงก์ infographic / motion เปิดตามภาษาที่เลือกอยู่
   onLang(() => el.querySelectorAll(".md-item").forEach((a) => (a.href = items[a.dataset.n].href())));
+  // ปุ่มเป็นไอคอนอย่างเดียว ใช้ข้อความ tooltip เป็นชื่อสำหรับโปรแกรมอ่านหน้าจอ
+  const lbl = () => el.querySelectorAll(".md-fab").forEach((b) => b.setAttribute("aria-label", b.querySelector(".md-tip").textContent));
+  lbl(); onLang(lbl);
 }
 
 /* ---------------- Header & Footer ---------------- */
