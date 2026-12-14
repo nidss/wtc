@@ -105,7 +105,10 @@ function renderExhibitors() {
 function renderNews() {
   document.getElementById("news-list").innerHTML = NEWS.map((n) => `
     <article class="news-card reveal in">
-      <div class="news-thumb"><span class="cat">${tr(n.cat)}</span>${leafLogo(120)}</div>
+      <div class="news-thumb">
+        <img src="assets/img/news/${n.cover}" alt="" width="1280" height="720" loading="lazy">
+        <span class="cat">${tr(n.cat)}</span>
+      </div>
       <div class="news-body">
         <time>${new Date(n.date).toLocaleDateString(LANG === "th" ? "th-TH" : LANG === "zh" ? "zh-CN" : "en-GB", { dateStyle: "long" })}</time>
         <h4>${tr(n.t)}</h4>

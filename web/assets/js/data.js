@@ -264,16 +264,19 @@ const EXHIBITORS = [
 /* ---------------- ข่าวสาร (ตัวอย่าง) ---------------- */
 const NEWS = [
   {
+    cover: "registration.webp",
     cat: { th: "ประกาศ", en: "Announcement", zh: "公告" }, date: "2027-01-15",
     t: { th: "เปิดลงทะเบียน World Tapioca Conference 2027 อย่างเป็นทางการ", en: "Registration for World Tapioca Conference 2027 is now open", zh: "2027 世界木薯大会正式开放注册" },
     d: { th: "ผู้สนใจทั้งชาวไทยและต่างชาติสามารถลงทะเบียนออนไลน์และรับ E-Ticket ผ่านอีเมลได้ทันที", en: "Thai and international participants can register online and receive their E-Ticket instantly by email.", zh: "泰国及外国参会者可在线注册，并立即通过邮件获取电子门票。" },
   },
   {
+    cover: "networking.webp",
     cat: { th: "Business Networking", en: "Business Networking", zh: "商务对接" }, date: "2027-01-28",
     t: { th: "เปิดระบบจับคู่ธุรกิจ ผู้ส่งออกไทย - ผู้นำเข้าต่างประเทศ", en: "Business matchmaking system now live", zh: "商务对接系统正式上线" },
     d: { th: "สร้างโปรไฟล์ธุรกิจ ค้นหาคู่ค้า และนัดหมายเจรจาล่วงหน้าพร้อมล่ามประจำโต๊ะ", en: "Create a business profile, search partners and book meetings with table interpreters.", zh: "创建企业档案、搜索合作伙伴并提前预约洽谈，配备翻译。" },
   },
   {
+    cover: "exhibition.webp",
     cat: { th: "นิทรรศการ", en: "Exhibition", zh: "展览" }, date: "2027-02-10",
     t: { th: "เปิดผังนิทรรศการ 3 โซน ต้นน้ำ - กลางน้ำ - ปลายน้ำ", en: "Exhibition map revealed: Upstream, Midstream, Downstream", zh: "展览平面图公布：上游、中游、下游三大展区" },
     d: { th: "ชมนวัตกรรมมันสำปะหลังไทยครบวงจร พร้อมดาวน์โหลดผังนิทรรศการเป็นไฟล์ PDF", en: "Explore Thailand's full tapioca value chain and download the map as PDF.", zh: "全面了解泰国木薯产业链，并可下载 PDF 版展区图。" },
