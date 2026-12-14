@@ -97,6 +97,10 @@ p { margin: 0 0 1em; }
 .brand-wordmark img { height: 44px; width: auto; display: block; transition: height .3s; }
 .site-header.scrolled .brand-wordmark img, .site-header.solid .brand-wordmark img { height: 38px; }
 @media (max-width: 520px) { .brand-wordmark img, .site-header.scrolled .brand-wordmark img, .site-header.solid .brand-wordmark img { height: 32px; } }
+/* โลโก้ที่ footer */
+.site-footer .foot-wordmark { display: inline-flex; }
+.site-footer .foot-wordmark img { height: 56px; }
+@media (max-width: 520px) { .site-footer .foot-wordmark img { height: 46px; } }
 .brand-text { font-family: var(--font-display); letter-spacing: .08em; line-height: 1.05; }
 .brand-text b { display: block; font-size: 1.15rem; }
 .brand-text small { font-size: .7rem; color: var(--gold-300); letter-spacing: .14em; }

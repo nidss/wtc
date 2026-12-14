@@ -220,7 +220,7 @@ function renderFooter() {
   el.innerHTML = `<div class="container">
     <div class="foot-grid">
       <div>
-        <a class="brand" href="index.html">${leafLogo(48)}<span class="brand-text" style="color:#fff"><b>WTC 2027</b><small>WORLD TAPIOCA CONFERENCE</small></span></a>
+        <a class="brand brand-wordmark foot-wordmark" href="index.html" aria-label="World Tapioca Conference 2027 home"><img src="assets/img/wordmark.svg" alt="World Tapioca Conference 2027" width="647" height="194"></a>
         <p style="margin-top:16px" data-i18n="foot.about">การประชุมสัมมนามันสำปะหลังโลก ครั้งที่ 8 จัดโดยกรมการค้าต่างประเทศ กระทรวงพาณิชย์ ร่วมกับภาครัฐ ภาคเอกชน และภาคเกษตรกร</p>
       </div>
       <div>
