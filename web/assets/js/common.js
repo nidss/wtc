@@ -98,38 +98,8 @@ function leafLogo(size = 42) {
   </svg>`;
 }
 
-// ใบมันขนาดใหญ่สำหรับ hero - 7 แฉก ไล่สีน้ำเงิน ขอบทอง พร้อมเส้นแสงพาดผ่าน
+// ภาพใบมันสำหรับ hero (ไฟล์ภาพ) พร้อมเอฟเฟกต์แสงลอย และเส้นแสงเหมือนลมพัดผ่าน
 function heroLeaf() {
-  const cfg = [
-    { a: -78, len: 150, w: 44, c: ["#1b5fd8", "#0a2a7a"] },
-    { a: -52, len: 205, w: 56, c: ["#2b7be8", "#0c2f8a"] },
-    { a: -26, len: 250, w: 64, c: ["#3c8ff0", "#0f3596"] },
-    { a: 0, len: 290, w: 70, c: ["#1fb5ff", "#0b2f8f"] },
-    { a: 26, len: 250, w: 64, c: ["#3c8ff0", "#0f3596"] },
-    { a: 52, len: 205, w: 56, c: ["#2b7be8", "#0c2f8a"] },
-    { a: 78, len: 150, w: 44, c: ["#1b5fd8", "#0a2a7a"] },
-  ];
-  // ไอคอนเส้นในแต่ละแฉก: ราก, โดรน, ต้นกล้า, โรงงาน, หลอดทดลอง, มือจับ, เมล็ด
-  const icons = [
-    `<path d="M-10,-30 q10,-14 20,0 q-4,22 -10,30 q-6,-8 -10,-30z" />`,
-    `<path d="M-16,-6 h32 M-12,-6 v-6 M12,-6 v-6 M-20,-12 h16 M4,-12 h16 M-4,-6 v8 h8 v-8" />`,
-    `<path d="M0,10 v-26 M0,-6 q-14,-2 -16,-16 q14,0 16,16 M0,-12 q14,-2 16,-16 q-14,0 -16,16" />`,
-    `<path d="M-18,10 v-16 l10,-6 v6 l10,-6 v6 l10,-6 v22z M10,-14 v-12 h5 v12" />`,
-    `<path d="M-5,-22 h10 M-3,-22 v16 l-10,18 h26 l-10,-18 v-16 M-8,4 h16" />`,
-    `<path d="M-20,0 l10,-10 l8,4 l8,-4 l14,10 l-10,8 l-12,-6 l-8,6z" />`,
-    `<circle cx="0" cy="-8" r="6"/><circle cx="-10" cy="4" r="5"/><circle cx="10" cy="4" r="5"/>`,
-  ];
-  const defs = cfg
-    .map((c, i) => `<linearGradient id="lobe${i}" x1="0" y1="1" x2="0" y2="0">
-      <stop offset="0" stop-color="${c.c[1]}"/><stop offset="1" stop-color="${c.c[0]}"/></linearGradient>`)
-    .join("");
-  const lobes = cfg
-    .map((c, i) => `<g class="leaf-lobe" transform="rotate(${c.a})">
-        <path d="${lobePath(c.len, c.w)}" fill="url(#lobe${i})" stroke="url(#goldStroke)" stroke-width="2.2"/>
-        <path d="M0,0 L0,${-c.len * 0.92}" stroke="rgba(255,255,255,.25)" stroke-width="1.4"/>
-        <g transform="translate(0,${-c.len * 0.6}) rotate(${-c.a})" fill="none" stroke="rgba(246,231,184,.85)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${icons[i]}</g>
-      </g>`)
-    .join("");
   const sparks = Array.from({ length: 16 }, (_, i) => {
     const x = Math.round(Math.cos(i * 1.7) * (120 + (i * 13) % 140));
     const y = Math.round(-150 + Math.sin(i * 2.3) * 140);
@@ -138,10 +108,6 @@ function heroLeaf() {
   }).join("");
   return `<svg viewBox="-330 -360 660 660" role="img" aria-label="Cassava leaf - World Tapioca Conference 2027">
     <defs>
-      ${defs}
-      <linearGradient id="goldStroke" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0" stop-color="#f8e9b6"/><stop offset=".5" stop-color="#dcb866"/><stop offset="1" stop-color="#a8802f"/>
-      </linearGradient>
       <linearGradient id="swirlGrad" x1="0" y1="0" x2="1" y2="0">
         <stop offset="0" stop-color="#5fd3ff" stop-opacity="0"/><stop offset=".3" stop-color="#9fe6ff"/>
         <stop offset=".7" stop-color="#ffffff"/><stop offset="1" stop-color="#5fd3ff" stop-opacity="0"/>
@@ -149,14 +115,14 @@ function heroLeaf() {
       <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
         <feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
       </filter>
-      <radialGradient id="halo"><stop offset="0" stop-color="#2a63e6" stop-opacity=".55"/><stop offset="1" stop-color="#2a63e6" stop-opacity="0"/></radialGradient>
+      <filter id="leafShadow" x="-20%" y="-20%" width="140%" height="140%">
+        <feDropShadow dx="0" dy="0" stdDeviation="14" flood-color="#5fd3ff" flood-opacity=".35"/>
+      </filter>
+      <radialGradient id="halo"><stop offset="0" stop-color="#2a63e6" stop-opacity=".4"/><stop offset="1" stop-color="#2a63e6" stop-opacity="0"/></radialGradient>
     </defs>
-    <circle cx="0" cy="-110" r="300" fill="url(#halo)"/>
+    <circle cx="0" cy="-60" r="300" fill="url(#halo)"/>
     <g class="float">
-      <g transform="translate(0,90)">
-        ${lobes}
-        <path d="M0,0 C-6,60 -30,110 -70,170" stroke="url(#goldStroke)" stroke-width="5" fill="none" stroke-linecap="round"/>
-      </g>
+      <image href="assets/img/hero-leaf.webp" x="-290" y="-345" width="580" height="580" filter="url(#leafShadow)"/>
       <path class="swirl" filter="url(#glow)" d="M-300,40 C-180,-40 -40,140 80,40 S260,-120 310,-40"
         stroke="url(#swirlGrad)" stroke-width="5" fill="none" stroke-linecap="round"/>
       <path class="swirl" d="M-280,80 C-160,10 -20,170 100,70 S250,-80 300,-10"

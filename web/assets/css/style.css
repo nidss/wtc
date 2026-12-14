@@ -124,14 +124,18 @@ p { margin: 0 0 1em; }
 /* ---------- Hero ---------- */
 .hero {
   position: relative; overflow: hidden; color: #fff;
-  background: var(--navy-grad);
+  /* พื้นหลังภาพแผนที่เอเชีย + เมืองกรุงเทพฯ ทับด้วยไล่สีเพื่อให้ตัวหนังสือฝั่งขวาอ่านง่าย */
+  background:
+    linear-gradient(90deg, rgba(4, 22, 96, 0) 0%, rgba(4, 22, 96, 0) 42%, rgba(4, 22, 96, .72) 62%, rgba(4, 22, 96, .85) 100%),
+    url("../img/hero-bg.webp") left bottom / cover no-repeat,
+    #031a63;
   padding: 150px 0 110px;
   min-height: 100vh; display: flex; align-items: center;
 }
-.hero::before { /* ลายใบมันจาง ๆ ด้านหลัง */
+.hero::before { /* แสงฟุ้งจาง ๆ ด้านขวาบน */
   content: ""; position: absolute; right: -12vw; top: -10vw; width: 70vw; height: 70vw;
-  background: radial-gradient(circle, rgba(42, 99, 230, .35), transparent 60%);
-  filter: blur(10px);
+  background: radial-gradient(circle, rgba(42, 99, 230, .18), transparent 60%);
+  filter: blur(10px); pointer-events: none;
 }
 .hero::after {
   content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 8px; background: var(--gold-grad);
@@ -187,7 +191,6 @@ html[lang="th"] .hero-venue, html[lang="zh"] .hero-venue { font-family: var(--fo
 }
 
 /* เอฟเฟกต์ใบมัน */
-.leaf-lobe { transition: transform .6s cubic-bezier(.2, .8, .2, 1); transform-box: view-box; }
 .swirl { stroke-dasharray: 1400; stroke-dashoffset: 1400; animation: draw 3.2s ease forwards .4s; }
 @keyframes draw { to { stroke-dashoffset: 0; } }
 .float { animation: float 7s ease-in-out infinite; }
@@ -658,3 +661,13 @@ table.data tr:hover td { background: #f8f9fe; }
 .btn-glow::after { filter: blur(6px); opacity: .9; } /* แสงฟุ้งรอบเส้น */
 @keyframes glow-spin { to { --glow-angle: 360deg; } }
 @media (prefers-reduced-motion: reduce) { .btn-glow::before, .btn-glow::after { animation: none; } }
+
+@media (max-width: 900px) {
+  /* มือถือ: ตัวหนังสืออยู่ใต้ภาพใบไม้ ไล่สีจากบนลงล่างแทน */
+  .hero {
+    background:
+      linear-gradient(180deg, rgba(4, 22, 96, 0) 0%, rgba(4, 22, 96, .15) 40%, rgba(4, 22, 96, .8) 62%, rgba(4, 22, 96, .9) 100%),
+      url("../img/hero-bg.webp") 30% bottom / cover no-repeat,
+      #031a63;
+  }
+}
