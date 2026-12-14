@@ -203,7 +203,7 @@ html[lang="th"] .hero-venue, html[lang="zh"] .hero-venue { font-family: var(--fo
 /* เอฟเฟกต์ใบมัน */
 .swirl { stroke-dasharray: 1400; stroke-dashoffset: 1400; animation: draw 3.2s ease forwards .4s; }
 /* เอฟเฟกต์วงจรบนใบไม้ (ดู heroLeaf() ใน common.js) */
-.circuit .trace { fill: none; stroke: #7fdcff; stroke-width: 1.5; opacity: .5; stroke-linecap: round; stroke-linejoin: round; }
+.circuit .trace { fill: none; stroke: #7fdcff; stroke-width: 1; opacity: .22; stroke-linecap: round; stroke-linejoin: round; }
 .circuit .trace-pulse {
   fill: none; stroke-width: 3; stroke-linecap: round; filter: url(#glow);
   stroke-dasharray: 16 184; stroke-dashoffset: 16;
@@ -214,6 +214,8 @@ html[lang="th"] .hero-venue, html[lang="zh"] .hero-venue { font-family: var(--fo
 @keyframes viaBlink { 0%, 100% { fill: #061440; filter: none; } 8% { fill: #e6fbff; filter: url(#glow); } 25% { fill: #061440; filter: none; } }
 .circuit .core-ring { fill: none; stroke: #9fe9ff; stroke-width: 1.2; stroke-dasharray: 4 10; opacity: .55; transform-box: fill-box; transform-origin: center; animation: spin 24s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
+.circuit .core-dot { fill: #fff3c4; filter: url(#glow); transform-box: fill-box; transform-origin: center; animation: corePulse 2.4s ease-in-out infinite; }
+@keyframes corePulse { 50% { transform: scale(1.6); opacity: .6; } }
 @keyframes draw { to { stroke-dashoffset: 0; } }
 .float { animation: float 7s ease-in-out infinite; }
 @keyframes float { 50% { transform: translateY(-12px); } }
@@ -660,6 +662,7 @@ table.data tr:hover td { background: #f8f9fe; }
   [data-rv]:not([data-rv-stagger]), [data-rv-stagger] > * { opacity: 1; transform: none; filter: none; transition: none; }
   .swirl, .float, .spark { animation: none; stroke-dashoffset: 0; }
   .trace-pulse, .core-ring { animation: none; display: none; }
+  .core-dot { animation: none; }
   .via { animation: none; }
   html { scroll-behavior: auto; }
 }
