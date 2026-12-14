@@ -448,16 +448,16 @@ html[lang="th"] .hero-venue, html[lang="zh"] .hero-venue { font-family: var(--fo
 .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px 20px; }
 .span-2 { grid-column: span 2; }
 .field[hidden] { display: none; }
-/* แถวชื่อ: คำนำหน้า (แคบ) | ชื่อ | ชื่อกลาง | นามสกุล */
-.grid-name { display: grid; grid-template-columns: 150px repeat(3, 1fr); gap: 16px 20px; }
+/* ชื่อ: 2 แถว แถวละ 2 ช่อง (คำนำหน้า | ชื่อ) และ (ชื่อกลาง | นามสกุล) */
+.grid-name { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 20px; }
 /* หัวข้อย่อยในฟอร์ม */
-.form-sub {
+.card .form-sub {
   display: flex; letter-spacing: 0; align-items: center; gap: 12px; margin: 36px 0 16px;
   font-size: 1rem; color: var(--navy-800); font-weight: 600;
 }
 .form-sub::before { content: ""; width: 4px; height: 18px; border-radius: 2px; background: var(--gold-grad); }
 .form-sub::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, rgba(201, 162, 74, .45), transparent); }
-.fs > h2 + .form-sub { margin-top: 18px; }
+.card .fs > h2 + .form-sub { margin-top: 20px; }
 .field { display: flex; flex-direction: column; gap: 6px; }
 .field label, .field .lbl { font-family: var(--font-th); font-size: .92rem; color: var(--navy-800); font-weight: 500; }
 .req::after { content: " *"; color: #d03a3a; }
@@ -503,8 +503,7 @@ html[lang="th"] .hero-venue, html[lang="zh"] .hero-venue { font-family: var(--fo
   .stepper .help { display: none; }
 }
 @media (max-width: 640px) {
-  .grid-2, .grid-3 { grid-template-columns: 1fr; }
-  .grid-name { grid-template-columns: 1fr 1fr; }
+  .grid-2, .grid-3, .grid-name { grid-template-columns: 1fr; }
   .span-2 { grid-column: auto; }
   .review dl { grid-template-columns: 1fr; }
   .card { padding: 22px; }
