@@ -167,6 +167,10 @@ function heroLeaf() {
       <filter id="cardShadow" x="-30%" y="-30%" width="160%" height="160%">
         <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#020818" flood-opacity=".55"/>
       </filter>
+      <radialGradient id="coreFadeG" gradientUnits="userSpaceOnUse" cx="-17.8" cy="10.2" r="90">
+        <stop offset=".25" stop-color="#000"/><stop offset=".75" stop-color="#fff"/>
+      </radialGradient>
+      <mask id="coreFade" maskUnits="userSpaceOnUse" x="-400" y="-400" width="800" height="800"><rect x="-400" y="-400" width="800" height="800" fill="url(#coreFadeG)"/></mask>
       <radialGradient id="halo"><stop offset="0" stop-color="#2a63e6" stop-opacity=".4"/><stop offset="1" stop-color="#2a63e6" stop-opacity="0"/></radialGradient>
       <linearGradient id="pulseCyan" gradientUnits="userSpaceOnUse" x1="-300" y1="-300" x2="300" y2="300">
         <stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#7fe3ff"/>
@@ -181,10 +185,9 @@ function heroLeaf() {
     </g>
     <g class="float">
       <image href="assets/img/hero-leaf-th.webp" x="-290" y="-345" width="580" height="580" filter="url(#leafShadow)"/>
-      <g class="circuit" aria-hidden="true">
+      <g class="circuit" aria-hidden="true" mask="url(#coreFade)">
         ${traces}
         <circle class="core-ring" cx="-17.8" cy="10.2" r="30"/>
-        <circle class="core-dot" cx="-17.8" cy="10.2" r="5"/>
       </g>
     </g>
     ${sparks}

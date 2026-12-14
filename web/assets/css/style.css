@@ -222,8 +222,6 @@ html[lang="th"] .hero-venue, html[lang="zh"] .hero-venue { font-family: var(--fo
 .pcard:hover image { transform: scale(1.12); }
 @keyframes cardIn { from { opacity: 0; scale: .6; } to { opacity: 1; scale: 1; } }
 @keyframes cardFloat { 50% { translate: 0 -8px; } }
-.circuit .core-dot { fill: #fff3c4; filter: url(#glow); transform-box: fill-box; transform-origin: center; animation: corePulse 2.4s ease-in-out infinite; }
-@keyframes corePulse { 50% { transform: scale(1.6); opacity: .6; } }
 @keyframes draw { to { stroke-dashoffset: 0; } }
 .float { animation: float 7s ease-in-out infinite; }
 @keyframes float { 50% { transform: translateY(-12px); } }
@@ -670,7 +668,6 @@ table.data tr:hover td { background: #f8f9fe; }
   [data-rv]:not([data-rv-stagger]), [data-rv-stagger] > * { opacity: 1; transform: none; filter: none; transition: none; }
   .swirl, .float, .spark { animation: none; stroke-dashoffset: 0; }
   .trace-pulse, .core-ring { animation: none; display: none; }
-  .core-dot { animation: none; }
   .pcard { animation: none; opacity: 1; }
   .orbits circle { animation: none; }
   .via { animation: none; }
