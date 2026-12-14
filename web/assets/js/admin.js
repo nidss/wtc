@@ -18,6 +18,7 @@ function login(e) {
 function openDash() {
   document.getElementById("login").style.display = "none";
   document.getElementById("dash").style.display = "grid";
+  autoSeed();
   render();
 }
 
@@ -46,7 +47,7 @@ function renderOverview() {
   const byType = countBy(regs, (r) => r.type);
   bars("ch-type", PARTICIPANT_TYPES.map((o) => [o.th, byType[o.id] || 0]));
   const byAct = countBy(regs, (r) => r.acts);
-  bars("ch-acts", ACTIVITIES.map((a) => [a.th.replace(/\s*\(.*\)/, ""), byAct[a.id] || 0, a.pax]));
+  bars("ch-acts", PUBLIC_ACTS.map((a) => [a.th.replace(/\s*\(.*\)/, ""), byAct[a.id] || 0, a.pax]));
   const byC = Object.entries(countBy(regs, (r) => r.country)).sort((a, b) => b[1] - a[1]).slice(0, 10);
   bars("ch-country", byC);
   const byP = countBy(regs, (r) => r.products || []);
@@ -145,34 +146,106 @@ function exportExcel() {
   setTimeout(() => URL.revokeObjectURL(a.href), 2000);
 }
 
-/* ---------- ข้อมูลตัวอย่าง ---------- */
+/* ---------- ข้อมูลตัวอย่าง (mock data) ----------
+   สร้างผู้ลงทะเบียน 80 ราย, โปรไฟล์ Business Networking, คำขอนัดหมาย, คณะผู้แทน VIP และบันทึกการแจ้งเตือน
+   ข้อมูลทั้งหมดเป็นข้อมูลสมมติ (ชื่อหน่วยงานมีคำว่า Sample / อีเมล example.com) */
 function seed() {
-  const first = ["Somchai", "Malee", "Wei", "Li", "Ahmet", "Ji-woo", "Carlos", "Priya", "Anna", "Nguyen", "Budi", "Fatima", "John", "Siriporn", "Kittisak"];
-  const last = ["Srisuk", "Wongsa", "Zhang", "Chen", "Yilmaz", "Park", "Silva", "Sharma", "Muller", "Van Anh", "Santoso", "Al-Hassan", "Smith", "Thongdee", "Rattana"];
-  const ctry = ["Thailand", "Thailand", "Thailand", "Thailand", "China", "China", "Korea", "Türkiye", "Brazil", "India", "Vietnam", "Indonesia", "United Arab Emirates", "Netherlands", "United States", "Japan"];
+  let rnd = 0;
   const pick = (a) => a[Math.floor(Math.random() * a.length)];
   const some = (a, n = 2) => [...new Set(Array.from({ length: 1 + Math.floor(Math.random() * n) }, () => pick(a).id))];
+  const ago = (days) => new Date(Date.now() - days * 864e5 - Math.random() * 864e5).toISOString();
+  const PEOPLE = {
+    Thailand: [["Somchai", "Srisuk"], ["Malee", "Wongsa"], ["Siriporn", "Thongdee"], ["Kittisak", "Rattana"], ["Anan", "Chaiyaporn"], ["Pimchanok", "Boonmee"], ["Wichai", "Saelim"], ["Nattaya", "Kaewkla"], ["Prasert", "Inthara"], ["Jiraporn", "Suksawat"]],
+    China: [["Wei", "Zhang"], ["Li", "Chen"], ["Jun", "Wang"], ["Xiu", "Liu"], ["Hao", "Zhao"]],
+    Japan: [["Hiroshi", "Tanaka"], ["Yuki", "Sato"], ["Kenji", "Suzuki"]],
+    Korea: [["Ji-woo", "Park"], ["Min-jun", "Kim"]],
+    Vietnam: [["Van Minh", "Nguyen"], ["Thi Lan", "Tran"]],
+    Indonesia: [["Budi", "Santoso"], ["Siti", "Rahma"]],
+    India: [["Priya", "Sharma"], ["Rahul", "Mehta"]],
+    "Türkiye": [["Ahmet", "Yilmaz"]], Brazil: [["Carlos", "Silva"]], Netherlands: [["Anna", "de Vries"]],
+    "United States": [["John", "Smith"]], "United Arab Emirates": [["Fatima", "Al-Hassan"]], Malaysia: [["Aisyah", "Ismail"]],
+  };
+  const W = [["Thailand", 46], ["China", 10], ["Japan", 4], ["Korea", 3], ["Vietnam", 4], ["Indonesia", 3], ["India", 3], ["Türkiye", 1], ["Brazil", 1], ["Netherlands", 2], ["United States", 1], ["United Arab Emirates", 1], ["Malaysia", 1]];
+  const countryOf = () => { let r = Math.random() * 80; for (const [c, w] of W) { if ((r -= w) < 0) return c; } return "Thailand"; };
+  const ORG_TH = ["สยามสตาร์ช", "อีสานแป้งมัน", "โคราชไบโอ", "เจริญผลมันสำปะหลัง", "ชลบุรีฟู้ดอินกรีเดียนท์", "สหกรณ์การเกษตรห้วยแถลง", "ไทยสาคู", "กาฬสินธุ์อะโกร"];
+  const ORG_EN = ["Golden", "Pacific", "Global", "Green", "Royal", "Asia", "Prime", "Orient"];
+  const ORG_EN2 = ["Starch", "Agro", "Trading", "Foods", "Bio Materials", "Ingredients", "Feed"];
+  const POS = { th: ["กรรมการผู้จัดการ", "ผู้จัดการฝ่ายขาย", "ผู้จัดการฝ่ายส่งออก", "นักวิชาการ", "เจ้าหน้าที่"], en: ["CEO", "Purchasing Manager", "Director", "Sales Manager", "Researcher"] };
+
   const list = Store.regs();
-  for (let i = 0; i < 60; i++) {
-    const c = pick(ctry);
-    const type = c === "Thailand" ? pick(["th_biz", "th_biz", "farmer", "gov", "research", "media", "public"]) : pick(["intl_biz", "intl_biz", "intl_biz", "research"]);
+  const fresh = [];
+  for (let i = 0; i < 80; i++) {
+    const c = countryOf();
+    const th = c === "Thailand";
+    const [f, l] = pick(PEOPLE[c]);
+    const type = th ? pick(["th_biz", "th_biz", "th_biz", "farmer", "gov", "research", "media", "public"]) : pick(["intl_biz", "intl_biz", "intl_biz", "intl_biz", "research"]);
     const biz = type.endsWith("biz");
-    const f = pick(first), l = pick(last);
-    let acts = some(ACTIVITIES, 4);
-    if (!acts.includes("opening")) acts.push("opening");
-    list.push({
-      id: uid("WTC27"), token: token(), title: pick(["mr", "mrs", "ms", "dr"]), first: f, last: l, position: pick(["Manager", "Director", "CEO", "Officer", "Researcher"]),
-      org: `${pick(["Golden", "Siam", "Global", "Pacific", "Green", "Royal", "Asia"])} ${pick(["Starch", "Agro", "Trading", "Foods", "Bio"])} (Sample)`,
-      country: c, phone: "+66 81 234 " + String(1000 + i), email: `${f}.${l}${i}@example.com`.toLowerCase(), app: pick(CONTACT_APPS), appid: `${f.toLowerCase()}${i}`,
-      type, role: biz ? some(BIZ_ROLES) : [], products: biz ? some(PRODUCTS, 3) : [], downstream: type === "intl_biz" ? some(DOWNSTREAM) : [],
-      acts, diet: pick(["none", "none", "halal", "veg"]), source: pick(SOURCES).id, pdpa: true,
-      createdAt: new Date(Date.now() - Math.random() * 30 * 864e5).toISOString(), checkedIn: Math.random() < 0.2,
-    });
+    const acts = ["opening", ...PUBLIC_ACTS.filter((a) => a.id !== "opening" && Math.random() < (a.id === "fieldtrip" ? 0.3 : a.id === "networking" ? (biz ? 0.75 : 0.1) : 0.55)).map((a) => a.id)];
+    const org = th
+      ? (type === "gov" ? pick(["กรมการค้าต่างประเทศ", "สำนักงานพาณิชย์จังหวัดนครราชสีมา", "กรมวิชาการเกษตร"]) : type === "research" ? pick(["มหาวิทยาลัยเกษตรศาสตร์", "สถาบันพัฒนามันสำปะหลังแห่งประเทศไทย", "มหาวิทยาลัยขอนแก่น"]) : type === "media" ? pick(["ไทยรัฐ", "ประชาชาติธุรกิจ", "Thai PBS"]) : `บริษัท ${pick(ORG_TH)} จำกัด`) + " (Sample)"
+      : `${pick(ORG_EN)} ${pick(ORG_EN2)} ${pick(["Co., Ltd.", "Inc.", "Group", "LLC"])} (Sample)`;
+    const created = ago(Math.random() * 45);
+    const edited = Math.random() < 0.15;
+    rnd++;
+    const r = {
+      id: uid("WTC27"), token: token(), title: pick(th ? ["mr", "mrs", "ms"] : ["mr", "ms", "dr"]), first: f, middle: "", last: l,
+      position: pick(th ? POS.th : POS.en), org, country: c,
+      phone: (th ? "+66 8" : "+00 ") + String(10000000 + Math.floor(Math.random() * 89999999)), email: `${f}.${l}${rnd}@example.com`.toLowerCase().replace(/\s+/g, ""),
+      app: th ? "LINE" : pick(c === "China" ? ["WeChat"] : ["WhatsApp", ""]), appid: `${f.toLowerCase().replace(/\s+/g, "")}${rnd}`,
+      type, role: biz ? (th ? some(BIZ_ROLES.filter((b) => b.id !== "importer"), 2) : ["importer"]) : [], products: biz ? some(PRODUCTS, 3) : [],
+      downstream: type === "intl_biz" ? some(DOWNSTREAM) : [], acts,
+      diet: pick(["none", "none", "none", "halal", "veg"]), source: pick(SOURCES).id, pdpa: true,
+      createdAt: created, updatedAt: edited ? new Date(Math.min(Date.now(), Date.parse(created) + 3 * 864e5)).toISOString() : undefined,
+      checkedIn: Math.random() < 0.15,
+    };
+    if (!r.app) r.appid = "";
+    fresh.push(r);
   }
-  Store.saveRegs(list);
-  Store.log("[SYSTEM] สร้างข้อมูลตัวอย่าง 60 รายการ");
+  Store.saveRegs(list.concat(fresh));
+
+  /* โปรไฟล์ Business Networking จากผู้ประกอบการที่เลือกกิจกรรม networking */
+  const DESC = {
+    th: ["ผู้ผลิตแป้งมันสำปะหลังดิบและแป้งดัดแปร กำลังการผลิต 800 ตัน/วัน มาตรฐาน GMP / HACCP / Halal", "ผู้ส่งออกมันเส้นและมันอัดเม็ด ส่งออกจีนและยุโรป ทั้งแบบ bulk และตู้คอนเทนเนอร์", "ผู้ผลิตสาคูและไข่มุกมันสำปะหลังสำหรับธุรกิจชานมไข่มุก", "ผู้ผลิตแป้งดัดแปรสำหรับอุตสาหกรรมกระดาษและสิ่งทอ"],
+    intl: ["Importer seeking long-term supply of native tapioca starch for food processing.", "Feed and ethanol raw material buyer, monthly import 10,000-30,000 t.", "Distributor of food ingredients looking for modified starch for dairy and bakery.", "Bioplastic manufacturer sourcing tapioca starch for compostable packaging."],
+  };
+  const bn = Store.bn();
+  const bnNew = fresh.filter((r) => r.type.endsWith("biz") && r.acts.includes("networking")).map((r) => ({
+    id: uid("BN27"), reg: r.id, desc: pick(r.country === "Thailand" ? DESC.th : DESC.intl),
+    langs: r.country === "Thailand" ? ["th", "en"] : r.country === "China" ? ["zh"] : ["en"],
+    interp: r.country === "Thailand" ? "none" : r.country === "China" ? "th-zh" : "th-en",
+    file: Math.random() < 0.5 ? `company_profile_${r.id.slice(6)}.pdf` : "", updatedAt: ago(Math.random() * 20),
+  }));
+  Store.saveBn(bn.concat(bnNew));
+
+  /* คำขอนัดหมาย: ผู้นำเข้าต่างประเทศ -> ผู้ประกอบการไทย */
+  const buyers = bnNew.map((p) => fresh.find((r) => r.id === p.reg)).filter((r) => r.country !== "Thailand");
+  const sellers = bnNew.map((p) => fresh.find((r) => r.id === p.reg)).filter((r) => r.country === "Thailand");
+  const SLOTS = ["13:30 - 14:00", "14:00 - 14:30", "14:30 - 15:00", "15:00 - 15:30", "15:30 - 16:00", "16:00 - 16:30"];
+  const meets = Store.get("wtc27_meet", []);
+  const mNew = [];
+  if (sellers.length) buyers.forEach((b) => {
+    for (let k = 0; k < 1 + Math.floor(Math.random() * 3); k++) mNew.push({ from: b.id, to: "", toOrg: pick(sellers).org, slot: pick(SLOTS), at: ago(Math.random() * 10) });
+  });
+  Store.set("wtc27_meet", meets.concat(mNew));
+
+  /* บันทึกการแจ้งเตือนย้อนหลัง เรียงตามเวลา */
+  const logs = [
+    ...fresh.map((r) => ({ at: r.createdAt, msg: `[NEW] ${r.id} ${fullName(r)} (${r.org}, ${r.country})` })),
+    ...fresh.filter((r) => r.updatedAt).map((r) => ({ at: r.updatedAt, msg: `[EDIT] ${r.id} ${fullName(r)} แก้ไขข้อมูลการลงทะเบียน` })),
+    ...bnNew.map((p) => ({ at: p.updatedAt, msg: `[BN-NEW] ${p.id} ${fresh.find((r) => r.id === p.reg).org}` })),
+    ...mNew.map((m) => ({ at: m.at, msg: `[MEETING] ${m.from} -> ${m.toOrg} @ ${m.slot}` })),
+  ];
+  Store.set("wtc27_log", logs.concat(Store.get("wtc27_log", [])).sort((x, y) => y.at.localeCompare(x.at)).slice(0, 300));
+  Store.log(`[SYSTEM] สร้างข้อมูลตัวอย่าง: ผู้ลงทะเบียน ${fresh.length} ราย, BN ${bnNew.length} โปรไฟล์, นัดหมาย ${mNew.length} รายการ`);
   seedVips();
   render();
+}
+
+/* เปิด Dashboard ครั้งแรกในเบราว์เซอร์นี้: ใส่ข้อมูลตัวอย่างให้อัตโนมัติ (ล้างทิ้งได้ด้วยปุ่ม "ล้างข้อมูลทั้งหมด") */
+function autoSeed() {
+  if (localStorage.getItem("wtc27_seeded")) return;
+  localStorage.setItem("wtc27_seeded", "1");
+  if (!Store.regs().length && !Vips.all().length) seed();
 }
 
 /* ---------- แสดงผล ---------- */
@@ -193,7 +266,7 @@ document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("login-brand").innerHTML = brand;
   document.getElementById("side-brand").innerHTML = brand;
   document.getElementById("t-type").innerHTML = `<option value="">ทุกประเภท</option>` + PARTICIPANT_TYPES.map((o) => `<option value="${o.id}">${o.th}</option>`).join("");
-  document.getElementById("t-act").innerHTML = `<option value="">ทุกกิจกรรม</option>` + ACTIVITIES.map((o) => `<option value="${o.id}">${o.th}</option>`).join("");
+  document.getElementById("t-act").innerHTML = `<option value="">ทุกกิจกรรม</option>` + PUBLIC_ACTS.map((o) => `<option value="${o.id}">${o.th}</option>`).join("");
 
   document.getElementById("login-form").addEventListener("submit", login);
   if (sessionStorage.getItem("wtc27_admin")) openDash();
