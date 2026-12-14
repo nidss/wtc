@@ -162,15 +162,16 @@ document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("map-pdf").addEventListener("click", () => printSection("print-map"));
 });
 
-/* เอฟเฟกต์ตารางเส้นตามเมาส์ ใช้กับทุก section ใต้ hero
-   section พื้นเข้มใช้เส้นสีทอง ส่วนพื้นสว่างใช้เส้นสีน้ำเงิน */
+/* เอฟเฟกต์ช่องเรืองแสงตามเมาส์ ใช้กับทุก section ใต้ hero
+   section พื้นเข้มใช้สีทอง ส่วนพื้นสว่างใช้สีน้ำเงิน */
 (function () {
   if (!window.CursorGrid) return;
-  var base = { cellSize: 56, radius: 150, fillOpacity: 0.05, spotlight: 0.5, edgeFade: 0.12, intro: false };
+  /* ไม่แสดงเส้นตาราง (gridOpacity, maxOpacity, spotlight = 0) เหลือเพียงช่องเรืองแสงจาง ๆ ตามเมาส์ */
+  var base = { cellSize: 56, radius: 150, gridOpacity: 0, maxOpacity: 0, spotlight: 0, cellGap: 3, cellRadius: 8, edgeFade: 0.12, intro: false };
   var themes = {
-    dark: { color: '#ecd290', gridColor: '#dcb866', gridOpacity: 0.05, maxOpacity: 0.7 },
-    light: { color: '#1b3fae', gridColor: '#0c2268', gridOpacity: 0.05, maxOpacity: 0.45 },
-    gold: { color: '#061440', gridColor: '#061440', gridOpacity: 0.06, maxOpacity: 0.4 }
+    dark: { color: '#dcb866', fillOpacity: 0.14 },
+    light: { color: '#1b3fae', fillOpacity: 0.06 },
+    gold: { color: '#061440', fillOpacity: 0.08 }
   };
   document.querySelectorAll('main .section, main .cta-band').forEach(function (sec) {
     var theme = sec.classList.contains('section-dark') ? themes.dark
