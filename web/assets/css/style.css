@@ -125,7 +125,7 @@ p { margin: 0 0 1em; }
 .hero {
   position: relative; overflow: hidden; color: #fff;
   background: var(--navy-grad);
-  padding: 140px 0 90px;
+  padding: 150px 0 110px;
   min-height: 100vh; display: flex; align-items: center;
 }
 .hero::before { /* ลายใบมันจาง ๆ ด้านหลัง */
@@ -136,7 +136,7 @@ p { margin: 0 0 1em; }
 .hero::after {
   content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 8px; background: var(--gold-grad);
 }
-.hero-grid { position: relative; display: grid; grid-template-columns: 1.05fr 1fr; gap: 40px; align-items: center; }
+.hero-grid { position: relative; display: grid; grid-template-columns: 1.05fr 1fr; gap: 64px; align-items: center; }
 .hero-art { position: relative; aspect-ratio: 1; max-width: 560px; justify-self: center; width: 100%; }
 .hero-art svg { width: 100%; height: 100%; overflow: visible; }
 .hero-copy { text-align: right; }
@@ -147,28 +147,28 @@ p { margin: 0 0 1em; }
 .hero-wtc { font-family: var(--font-display); letter-spacing: .4em; font-size: 1.4rem; margin-bottom: 6px; }
 .hero-title {
   font-family: "Anton", var(--font-display); font-weight: 400; text-transform: uppercase;
-  font-size: clamp(2.6rem, 6.2vw, 5.4rem); line-height: .98; margin: 0 0 18px; letter-spacing: .01em;
+  font-size: clamp(2.4rem, 5vw, 4.4rem); line-height: 1.04; margin: 0 0 28px; letter-spacing: .02em;
 }
-.hero-rule { height: 2px; background: linear-gradient(90deg, transparent, #fff 30%, #fff); margin: 0 0 16px auto; width: 78%; }
-.hero-slogan { font-family: var(--font-display); color: var(--cyan-400); letter-spacing: .12em; font-size: clamp(1rem, 1.7vw, 1.4rem); margin: 0; }
-.hero-sub { color: #c8d4ff; font-family: var(--font-th); font-size: 1.05rem; margin: 6px 0 22px; }
+.hero-rule { height: 2px; background: linear-gradient(90deg, transparent, #fff 30%, #fff); margin: 0 0 24px auto; width: 60%; opacity: .55; }
+.hero-slogan { font-family: var(--font-display); color: var(--cyan-400); letter-spacing: .14em; font-size: clamp(.95rem, 1.35vw, 1.2rem); margin: 0 0 10px; }
+.hero-sub { color: #c8d4ff; font-family: var(--font-th); font-size: 1rem; line-height: 1.7; margin: 0 0 38px; }
 .hero-date {
   display: inline-block; background: var(--gold-grad); color: var(--navy-900);
-  font-family: var(--font-th); font-weight: 600; font-size: clamp(1rem, 1.8vw, 1.35rem);
-  padding: 10px 28px; border-radius: 10px; letter-spacing: .04em;
+  font-family: var(--font-th); font-weight: 500; font-size: clamp(.95rem, 1.35vw, 1.12rem);
+  padding: 9px 24px; border-radius: 10px; letter-spacing: .04em;
 }
-.hero-venue { font-family: var(--font-display); letter-spacing: .16em; font-size: 1.15rem; margin: 14px 0 26px; }
+.hero-venue { font-family: var(--font-display); letter-spacing: .16em; font-size: 1.02rem; margin: 16px 0 38px; color: #dfe6ff; }
 html[lang="th"] .hero-venue, html[lang="zh"] .hero-venue { font-family: var(--font-th); letter-spacing: .04em; }
-.hero-ctas { display: flex; gap: 12px; justify-content: flex-end; flex-wrap: wrap; }
+.hero-ctas { display: flex; gap: 14px; justify-content: flex-end; flex-wrap: wrap; }
 
-.countdown { display: flex; gap: 10px; justify-content: flex-end; margin-top: 28px; }
+.countdown { display: flex; gap: 10px; justify-content: flex-end; margin-top: 46px; }
 .cd-box {
-  min-width: 74px; text-align: center; padding: 10px 6px; border-radius: 12px;
-  background: rgba(255, 255, 255, .06); border: 1px solid var(--line);
+  min-width: 66px; text-align: center; padding: 9px 6px; border-radius: 12px;
+  background: rgba(255, 255, 255, .04); border: 1px solid var(--line);
 }
-.cd-box b { display: block; font-family: var(--font-display); font-size: 1.9rem; line-height: 1; color: var(--gold-300); }
+.cd-box b { display: block; font-family: var(--font-display); font-size: 1.55rem; line-height: 1.1; color: var(--gold-300); }
 .cd-box span { font-size: .75rem; color: #b9c5ef; }
-.cd-note { font-size: .78rem; color: #9fb0e6; margin-top: 8px; }
+.cd-note { font-size: .76rem; color: #8fa1da; margin-top: 12px; }
 
 .hero-contact { display: flex; gap: 22px; margin-top: 34px; font-size: .85rem; color: #c8d4ff; flex-wrap: wrap; }
 .hero-contact span { display: inline-flex; align-items: center; gap: 8px; }
@@ -632,8 +632,8 @@ table.data tr:hover td { background: #f8f9fe; }
 }
 
 /* โลโก้หน่วยงานใน hero */
-.hero-logos { display: inline-flex; align-items: center; gap: 22px; margin-bottom: 22px; }
-.hero-logos img { height: 72px; width: auto; }
+.hero-logos { display: inline-flex; align-items: center; gap: 22px; margin-bottom: 40px; }
+.hero-logos img { height: 64px; width: auto; }
 /* กระทรวงพาณิชย์: คงสีจริง (รักษาตราสัญลักษณ์) เพิ่มขอบเรืองแสงให้เด่นบนพื้นน้ำเงิน */
 .hero-logos .logo-moc { filter: drop-shadow(0 0 1px rgba(255, 255, 255, .9)) drop-shadow(0 0 10px rgba(255, 255, 255, .35)); }
 /* กรมการค้าต่างประเทศ: โลโก้สีเดียว ปรับเป็นสีขาว */

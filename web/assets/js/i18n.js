@@ -18,8 +18,6 @@ window.I18N = {
     "btn.register": "Register Now", "btn.bn": "Business Networking",
     "cd.days": "Days", "cd.hours": "Hours", "cd.mins": "Minutes", "cd.secs": "Seconds",
     "cd.note": "* Event date and venue are subject to confirmation by the Department of Foreign Trade",
-    "stat.edition": "Edition (biennial)", "stat.days": "Event days", "stat.pax": "Opening ceremony participants",
-    "stat.countries": "Countries at the last edition", "stat.moc": "Years of the Ministry of Commerce",
 
     "about.kicker": "About", "about.title": "The Global Stage of the Tapioca Industry",
     "about.p1": "Held every two years by the Department of Foreign Trade, the World Tapioca Conference showcases Thailand as the leader in tapioca production, processing and trade, and as the region's tapioca technology hub.",
@@ -120,8 +118,6 @@ window.I18N = {
     "btn.register": "立即注册", "btn.bn": "商务对接",
     "cd.days": "天", "cd.hours": "小时", "cd.mins": "分钟", "cd.secs": "秒",
     "cd.note": "* 大会日期及地点有待泰国对外贸易厅确认",
-    "stat.edition": "届（每两年一届）", "stat.days": "会期天数", "stat.pax": "开幕式参会人数",
-    "stat.countries": "上届参会国家", "stat.moc": "泰国商务部成立周年",
 
     "about.kicker": "关于大会", "about.title": "全球木薯产业的国际舞台",
     "about.p1": "世界木薯大会由泰国对外贸易厅每两年举办一次，展示泰国作为木薯生产、加工和贸易领导者的实力，以及区域木薯技术中心的地位。",
