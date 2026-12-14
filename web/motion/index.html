@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Motion Graphics · World Tapioca Conference 2027</title>
+<link rel="icon" href="../assets/img/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@300;400;500;600;700&family=Anton&family=Noto+Sans+SC:wght@400;500;700&family=Oswald:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* เวที 1920x1080 ย่อ/ขยายให้พอดีหน้าจอ */
+  :root { --gold: #dcb866; --gold-2: #f3dc9a; --navy: #061440; --cyan: #6fe3ff; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; background: #000; overflow: hidden; }
+  body { display: grid; place-items: center; font-family: "Anuphan", "Noto Sans SC", sans-serif; }
+  body.zh { font-family: "Noto Sans SC", "Anuphan", sans-serif; }
+  #stage { position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px; overflow: hidden; color: #fff;
+    transform-origin: center; background: radial-gradient(ellipse at 50% 40%, #12307e 0%, #0a1f5c 40%, #050d2e 100%); }
+  .abs { position: absolute; }
+  .layer { position: absolute; inset: 0; will-change: opacity, transform; }
+  .center { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+  .gold-text { background: linear-gradient(180deg, var(--gold-2), var(--gold) 55%, #a8832f); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .kicker { font-family: "Oswald", sans-serif; letter-spacing: .32em; font-size: 26px; color: var(--gold); text-transform: uppercase; }
+  .zh .kicker, .th .kicker { letter-spacing: .12em; }
+
+  #bg-img { position: absolute; inset: -40px; background: url(../assets/img/hero-bg.webp) center/cover; opacity: .18; mix-blend-mode: screen; }
+  #grid { position: absolute; inset: 0; }
+  #vignette { position: absolute; inset: 0; background: radial-gradient(ellipse at center, transparent 45%, rgba(2,6,24,.85) 100%); }
+
+  /* ฉาก 1 */
+  #leaf { position: absolute; width: 640px; height: 640px; left: 640px; top: 150px; }
+  #leaf img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 0 40px rgba(220,184,102,.35)); }
+  #ring { position: absolute; left: 50%; top: 50%; width: 760px; height: 760px; margin: -380px 0 0 -380px; }
+  #s1-word { position: absolute; left: 0; right: 0; top: 760px; display: flex; flex-direction: column; align-items: center; }
+  #s1-word img { width: 820px; }
+  #s1-slogan { margin-top: 22px; font-family: "Oswald", sans-serif; font-size: 34px; letter-spacing: .3em; color: var(--gold-2); }
+
+  /* ฉาก 2 */
+  #s2 .big8 { font-family: "Anton", sans-serif; font-size: 360px; line-height: 1; }
+  #s2 h2 { font-size: 76px; font-weight: 600; margin-top: 10px; max-width: 1500px; line-height: 1.25; }
+  #s2 p { font-size: 36px; margin-top: 26px; color: #c9d4f5; max-width: 1400px; line-height: 1.5; }
+
+  /* ฉาก 3 */
+  #s3 .facts { display: flex; gap: 60px; margin-top: 60px; }
+  #s3 .fact { width: 500px; padding: 50px 30px 46px; border-radius: 28px; background: linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.02));
+    border: 1px solid rgba(220,184,102,.35); box-shadow: 0 30px 60px rgba(0,0,0,.35); }
+  #s3 .fact b { display: block; font-family: "Anton", sans-serif; font-size: 112px; line-height: 1; font-weight: 400; }
+  #s3 .fact .bar { height: 4px; width: 0; margin: 26px auto 22px; background: linear-gradient(90deg, transparent, var(--gold), transparent); }
+  #s3 .fact span { font-size: 32px; line-height: 1.45; color: #dfe6fb; }
+  #s3 h2, #s4 h2, #s5 h2 { font-size: 72px; font-weight: 600; margin-top: 14px; }
+
+  /* ฉาก 4 */
+  #s4 .days { display: flex; gap: 36px; margin-top: 56px; align-items: flex-start; }
+  #s4 .day { display: flex; flex-direction: column; gap: 18px; align-items: stretch; }
+  #s4 .day-h { font-family: "Oswald", sans-serif; font-size: 30px; color: var(--gold); letter-spacing: .14em; border-bottom: 2px solid rgba(220,184,102,.5); padding-bottom: 10px; margin-bottom: 4px; }
+  #s4 .chip { display: flex; align-items: center; gap: 18px; padding: 18px 26px; border-radius: 18px; min-width: 400px; text-align: left;
+    background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.16); font-size: 30px; font-weight: 500; }
+  #s4 .chip svg { width: 46px; height: 46px; flex: none; stroke: var(--gold); fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  #s4 .day2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+
+  /* ฉาก 5 */
+  #s5 .zones { position: relative; display: flex; gap: 70px; margin-top: 70px; }
+  #s5 .zone { width: 480px; padding: 44px 34px; border-radius: 28px; text-align: left; position: relative; z-index: 1;
+    background: rgba(6,20,64,.75); border: 1px solid rgba(255,255,255,.18); }
+  #s5 .zone .no { font-family: "Anton", sans-serif; font-size: 80px; line-height: 1; }
+  #s5 .zone .lbl { font-family: "Oswald", sans-serif; font-size: 26px; letter-spacing: .14em; margin-top: 14px; }
+  #s5 .zone h3 { font-size: 38px; font-weight: 600; margin-top: 12px; line-height: 1.3; }
+  #s5 svg.flow { position: absolute; left: -40px; right: -40px; top: 50%; height: 40px; margin-top: -20px; width: calc(100% + 80px); overflow: visible; }
+
+  /* ฉาก 6 */
+  #s6 .word { width: 900px; }
+  .th #s5 .zone .lbl, .th #s4 .day-h, .zh #s5 .zone .lbl, .zh #s4 .day-h { font-family: inherit; letter-spacing: .04em; font-weight: 600; }
+  #s6 .slogan { font-family: "Oswald", sans-serif; font-size: 34px; letter-spacing: .3em; color: var(--gold-2); margin-top: 24px; }
+  #s6 .when { display: flex; gap: 40px; margin-top: 54px; font-size: 40px; font-weight: 500; }
+  #s6 .when span { padding: 14px 34px; border-radius: 999px; border: 1px solid rgba(220,184,102,.55); background: rgba(220,184,102,.08); }
+  #s6 .cta { margin-top: 54px; font-size: 44px; font-weight: 600; padding: 22px 60px; border-radius: 999px; color: var(--navy);
+    background: linear-gradient(180deg, var(--gold-2), var(--gold)); box-shadow: 0 16px 50px rgba(220,184,102,.4); }
+  #s6 .url { margin-top: 22px; font-family: "Oswald", sans-serif; font-size: 30px; letter-spacing: .08em; color: #c9d4f5; }
+  #s6 .logos { position: absolute; left: 0; right: 0; bottom: 60px; display: flex; justify-content: center; align-items: center; gap: 40px; }
+  #s6 .logos img { height: 92px; }
+  #s6 .logos i { width: 1px; height: 70px; background: rgba(255,255,255,.35); }
+
+  #progress { position: absolute; left: 0; bottom: 0; height: 5px; background: var(--gold); }
+  #ui { position: fixed; right: 16px; bottom: 16px; display: flex; gap: 8px; z-index: 10; font: 14px system-ui; }
+  #ui a, #ui button { color: #fff; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.25); border-radius: 8px; padding: 6px 12px; text-decoration: none; cursor: pointer; }
+  #ui a.on { background: var(--gold); color: #061440; }
+  body.render #ui, body.render #progress { display: none; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="bg-img"></div>
+  <canvas id="grid" width="1920" height="1080"></canvas>
+  <svg id="traces" class="abs" width="1920" height="1080" viewBox="0 0 1920 1080" style="left:0;top:0"></svg>
+  <div id="vignette"></div>
+
+  <!-- ฉาก 1: ใบมันกับโลโก้ -->
+  <div class="layer" id="s1">
+    <div id="leaf">
+      <svg id="ring" viewBox="-380 -380 760 760"></svg>
+      <img src="../assets/img/hero-leaf.webp" alt="">
+    </div>
+    <div id="s1-word">
+      <img src="../assets/img/wordmark.svg" alt="World Tapioca Conference 2027">
+      <div id="s1-slogan">TAPIOCA BEYOND · INNOVATE FOR THE WORLD</div>
+    </div>
+  </div>
+
+  <!-- ฉาก 2: ครั้งที่ 8 -->
+  <div class="layer center" id="s2">
+    <div class="kicker" data-k="s2k"></div>
+    <div class="big8 gold-text">8<sup style="font-size:.3em;vertical-align:top;position:relative;top:.4em" data-k="s2th"></sup></div>
+    <h2 data-k="s2t"></h2>
+    <p data-k="s2p"></p>
+  </div>
+
+  <!-- ฉาก 3: ตัวเลขอุตสาหกรรม -->
+  <div class="layer center" id="s3">
+    <div class="kicker" data-k="s3k"></div>
+    <h2 data-k="s3t"></h2>
+    <div class="facts">
+      <div class="fact"><b class="gold-text" data-n="100000" data-suf="+">0</b><div class="bar"></div><span data-k="f1"></span></div>
+      <div class="fact"><b class="gold-text" data-n="650000" data-suf="+">0</b><div class="bar"></div><span data-k="f2"></span></div>
+      <div class="fact"><b class="gold-text" data-n="24" data-pre="20–">0</b><div class="bar"></div><span data-k="f3"></span></div>
+    </div>
+  </div>
+
+  <!-- ฉาก 4: 7 กิจกรรม 3 วัน -->
+  <div class="layer center" id="s4">
+    <div class="kicker" data-k="s4k"></div>
+    <h2 data-k="s4t"></h2>
+    <div class="days" id="days"></div>
+  </div>
+
+  <!-- ฉาก 5: นิทรรศการ 3 โซน -->
+  <div class="layer center" id="s5">
+    <div class="kicker" data-k="s5k"></div>
+    <h2 data-k="s5t"></h2>
+    <div class="zones" id="zones">
+      <svg class="flow" viewBox="0 0 1660 40" preserveAspectRatio="none">
+        <defs><linearGradient id="flowg" x1="0" x2="1"><stop offset="0" stop-color="#3ad1a6"/><stop offset=".5" stop-color="#5b8cff"/><stop offset="1" stop-color="#b38cff"/></linearGradient></defs>
+        <path id="flow-line" d="M0 20 H1660" stroke="url(#flowg)" stroke-width="4" fill="none" pathLength="100" stroke-dasharray="100 100"/>
+        <circle id="flow-dot" r="9" cy="20" fill="#fff"/>
+      </svg>
+    </div>
+  </div>
+
+  <!-- ฉาก 6: วันเวลา + เชิญลงทะเบียน -->
+  <div class="layer center" id="s6">
+    <img class="word" src="../assets/img/wordmark.svg" alt="World Tapioca Conference 2027">
+    <div class="slogan">TAPIOCA BEYOND · INNOVATE FOR THE WORLD</div>
+    <div class="when"><span data-k="date"></span><span data-k="venue"></span></div>
+    <div class="cta" data-k="cta"></div>
+    <div class="url">nidss.github.io/wtc</div>
+    <div class="logos"><img src="../assets/img/logo-dft.png" alt=""><i></i><img src="../assets/img/logo-moc.png" alt=""></div>
+  </div>
+
+  <div id="progress"></div>
+</div>
+
+<div id="ui">
+  <a href="?lang=th" data-l="th">ไทย</a><a href="?lang=en" data-l="en">EN</a><a href="?lang=zh" data-l="zh">中文</a>
+  <button id="replay">↻ Replay</button>
+</div>
+
+<script>
+// ===== ข้อความ 3 ภาษา =====
+const STR = {
+  th: {
+    s2k: "World Tapioca Conference", s2th: "", s2t: "เวทีระดับโลกของอุตสาหกรรมมันสำปะหลัง",
+    s2p: "ครั้งที่ 8 จัดโดยกรมการค้าต่างประเทศ กระทรวงพาณิชย์<br>ในโอกาสกระทรวงพาณิชย์ครบรอบ 107 ปี",
+    s3k: "Thai Tapioca", s3t: "มันสำปะหลังไทย พืชเศรษฐกิจระดับโลก",
+    f1: "ล้านบาท<br>รายได้ต่อปีจากมันสำปะหลัง", f2: "ครัวเรือนเกษตรกร<br>ที่เกี่ยวข้องกับอุตสาหกรรม", f3: "ล้านตัน<br>ผลผลิตหัวมันสดต่อปี",
+    s4k: "Highlights", s4t: "7 กิจกรรม ตลอด 3 วัน", day: "วันที่",
+    s5k: "Exhibition", s5t: "นิทรรศการ จากต้นน้ำ สู่ปลายน้ำ",
+    date: "กุมภาพันธ์ – เมษายน 2570 · 3 วัน", venue: "กรุงเทพมหานคร ประเทศไทย", cta: "ลงทะเบียนร่วมงานได้แล้ววันนี้",
+    acts: ["งานเลี้ยงต้อนรับ", "พิธีเปิด · MOU · สัมมนา", "นิทรรศการมันสำปะหลัง", "ประชุมกลุ่มย่อย", "Business Networking", "Gala Dinner", "ศึกษาดูงาน"],
+    zones: [["โซนต้นน้ำ", "เกษตรอัจฉริยะ & พันธุ์มันคุณภาพ"], ["โซนกลางน้ำ", "การแปรรูป & สินค้ามันสำปะหลัง"], ["โซนปลายน้ำ", "นวัตกรรม & อุตสาหกรรมแห่งอนาคต"]],
+  },
+  en: {
+    s2k: "World Tapioca Conference", s2th: "TH", s2t: "The Global Stage of the Tapioca Industry",
+    s2p: "Organised by the Department of Foreign Trade, Ministry of Commerce,<br>celebrating the Ministry's 107th anniversary",
+    s3k: "Thai Tapioca", s3t: "A World-Class Economic Crop",
+    f1: "million THB<br>annual revenue from tapioca", f2: "farming households<br>linked to the industry", f3: "million tonnes<br>of fresh roots per year",
+    s4k: "Highlights", s4t: "7 Activities over 3 Days", day: "DAY",
+    s5k: "Exhibition", s5t: "From Upstream to Downstream",
+    date: "February – April 2027 · 3 Days", venue: "Bangkok, Thailand", cta: "Register Now",
+    acts: ["Welcome Reception", "Opening · MOU · Seminar", "Tapioca Exhibition", "Breakout Sessions", "Business Networking", "Gala Dinner", "Field Trip"],
+    zones: [["UPSTREAM ZONE", "Smart Farming & Quality Varieties"], ["MIDSTREAM ZONE", "Processing & Tapioca Products"], ["DOWNSTREAM ZONE", "Innovation & Future Industries"]],
+  },
+  zh: {
+    s2k: "World Tapioca Conference", s2th: "届", s2t: "全球木薯产业的国际舞台",
+    s2p: "由泰国商务部对外贸易厅主办<br>适逢泰国商务部成立 107 周年",
+    s3k: "Thai Tapioca", s3t: "泰国木薯 · 世界级经济作物",
+    f1: "百万泰铢<br>木薯年收入", f2: "农户家庭<br>与产业相关", f3: "百万吨<br>鲜木薯年产量",
+    s4k: "Highlights", s4t: "3 天 7 大活动", day: "第",
+    s5k: "Exhibition", s5t: "从上游到下游",
+    date: "2027 年 2 月至 4 月 · 为期 3 天", venue: "泰国 · 曼谷", cta: "立即报名",
+    acts: ["欢迎招待会", "开幕式 · 签约 · 研讨会", "木薯展览", "分组会议", "商务对接会", "欢迎晚宴", "实地考察"],
+    zones: [["上游展区", "智慧农业与优质品种"], ["中游展区", "加工与木薯产品"], ["下游展区", "创新与未来产业"]],
+  },
+};
+const ICONS = {
+  glass: '<path d="M8 2h8l-1 8a3 3 0 0 1-6 0zM12 13v7M8 22h8"/>',
+  mic: '<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/>',
+  booth: '<path d="M3 21V9l9-6 9 6v12M3 21h18M9 21v-6h6v6"/>',
+  group: '<circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M2 20c0-3 3-5 6-5s6 2 6 5M10 20c0-3 3-5 6-5s6 2 6 5"/>',
+  shake: '<path d="M2 12l5-5 5 3 5-3 5 5-6 6-4-3-4 3z"/>',
+  star: '<path d="M12 2l3 7 7 .6-5.3 4.7 1.6 7.2L12 17.8 5.7 21.5l1.6-7.2L2 9.6 9 9z"/>',
+  bus: '<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M3 11h18M7 20v-3M17 20v-3"/><circle cx="7.5" cy="14" r="1"/><circle cx="16.5" cy="14" r="1"/>',
+};
+const ACT_ICON = ["glass", "mic", "booth", "group", "shake", "star", "bus"];
+const ACT_DAY = [1, 2, 2, 2, 2, 2, 3];
+const ZONE_COL = ["#3ad1a6", "#5b8cff", "#b38cff"];
+
+const params = new URLSearchParams(location.search);
+const LANG = STR[params.get("lang")] ? params.get("lang") : "th";
+const S = STR[LANG];
+document.documentElement.lang = LANG;
+document.body.classList.add(LANG);
+if (params.has("render")) document.body.classList.add("render");
+document.querySelectorAll("[data-k]").forEach((el) => (el.innerHTML = S[el.dataset.k]));
+document.querySelectorAll("#ui a").forEach((a) => a.classList.toggle("on", a.dataset.l === LANG));
+
+// ===== สร้างเนื้อหาฉาก 4, 5 =====
+const dayLabel = (d) => (LANG === "zh" ? `第 ${d} 天` : `${S.day} ${d}`);
+const chip = (i) => `<div class="chip" data-i="${i}"><svg viewBox="0 0 24 24">${ICONS[ACT_ICON[i]]}</svg>${S.acts[i]}</div>`;
+document.getElementById("days").innerHTML = [1, 2, 3].map((d) => {
+  const items = ACT_DAY.map((x, i) => (x === d ? chip(i) : "")).join("");
+  return `<div class="day"><div class="day-h">${dayLabel(d)}</div>${d === 2 ? `<div class="day2">${items}</div>` : items}</div>`;
+}).join("");
+document.getElementById("zones").insertAdjacentHTML("beforeend", S.zones.map((z, i) =>
+  `<div class="zone" style="border-top:4px solid ${ZONE_COL[i]}"><div class="no" style="color:${ZONE_COL[i]}">0${i + 1}</div><div class="lbl" style="color:${ZONE_COL[i]}">${z[0]}</div><h3>${z[1]}</h3></div>`).join(""));
+
+// ===== เส้นวงจรพื้นหลังและวงแหวนรอบใบ =====
+const traces = document.getElementById("traces");
+const TRACE_PATHS = [
+  "M0 180 H260 L320 240 H560", "M1920 140 H1640 L1580 200 H1380", "M0 900 H200 L260 840 H480 L520 800",
+  "M1920 940 H1700 L1640 880 H1460", "M120 0 V120 L180 180 V320", "M1800 1080 V960 L1740 900 V760",
+  "M0 560 H140 L200 500 H300", "M1920 520 H1780 L1720 580 H1600",
+];
+traces.innerHTML = `<defs><linearGradient id="tg" x1="0" x2="1"><stop offset="0" stop-color="#6fe3ff" stop-opacity="0"/><stop offset="1" stop-color="#6fe3ff"/></linearGradient></defs>` +
+  TRACE_PATHS.map((d) => `<path d="${d}" stroke="rgba(111,227,255,.16)" stroke-width="2" fill="none"/><path class="tp" d="${d}" pathLength="100" stroke="#9eeeff" stroke-width="3" fill="none" stroke-linecap="round" stroke-dasharray="14 186"/>`).join("");
+const tps = traces.querySelectorAll(".tp");
+const ring = document.getElementById("ring");
+ring.innerHTML = `<circle r="350" stroke="rgba(220,184,102,.35)" stroke-width="2" fill="none" stroke-dasharray="4 14"/>
+  <circle id="ring2" r="372" stroke="url(#rg)" stroke-width="3" fill="none" pathLength="100" stroke-dasharray="0 100"/>
+  <defs><linearGradient id="rg"><stop offset="0" stop-color="#f3dc9a"/><stop offset="1" stop-color="#6fe3ff"/></linearGradient></defs>`;
+const ring2 = document.getElementById("ring2");
+
+// ===== กริดเรืองแสง (สุ่มแบบกำหนดค่าตายตัว เพื่อให้ render ซ้ำได้ผลเหมือนเดิม) =====
+const gctx = document.getElementById("grid").getContext("2d");
+const CELL = 64, COLS = 30, ROWS = 17;
+const seed = (i) => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+function drawGrid(t) {
+  gctx.clearRect(0, 0, 1920, 1080);
+  for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) {
+    const i = r * COLS + c, s = seed(i);
+    if (s < 0.82) continue;
+    const a = Math.max(0, Math.sin(t * (0.6 + s) + s * 20)) * 0.12;
+    if (a < 0.01) continue;
+    gctx.fillStyle = `rgba(220,184,102,${a})`;
+    gctx.beginPath(); gctx.roundRect(c * CELL + 3, r * CELL + 3, CELL - 6, CELL - 6, 8); gctx.fill();
+  }
+}
+
+// ===== เครื่องมือเวลา =====
+const DUR = 30;
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const p = (t, a, b) => clamp((t - a) / (b - a));
+const eo = (x) => 1 - Math.pow(1 - x, 3);           // ease-out cubic
+const eio = (x) => (x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+const back = (x) => { const c = 1.6; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+// ความทึบของฉากที่อยู่ช่วง [a, b] พร้อม fade เข้า/ออก
+const win = (t, a, b, f = .5) => Math.min(p(t, a, a + f), 1 - p(t, b - f, b));
+const set = (el, o, tf = "") => { el.style.opacity = o; el.style.transform = tf; el.style.visibility = o <= 0.001 ? "hidden" : "visible"; };
+const $ = (s) => document.querySelector(s);
+const fmt = (n) => Math.round(n).toLocaleString("en-US");
+
+const SC = { s1: [0, 5.2], s2: [5, 10], s3: [9.8, 15.6], s4: [15.4, 21.6], s5: [21.4, 26.4], s6: [26.2, 30.01] };
+
+function render(t) {
+  drawGrid(t);
+  $("#bg-img").style.transform = `scale(${1.05 + t * 0.004}) translateX(${-t * 2}px)`;
+  tps.forEach((el, i) => el.style.strokeDashoffset = -((t * 40 + i * 37) % 200));
+  $("#progress").style.width = (t / DUR * 100) + "%";
+
+  // ฉาก 1
+  { const [a, b] = SC.s1, o = win(t, a, b, .6), k = eo(p(t, 0, 2.2));
+    set($("#s1"), o, `scale(${1 + p(t, 3.8, 5.2) * .08})`);
+    $("#leaf").style.transform = `translateY(${(1 - k) * 60 - eo(p(t, 1.8, 3)) * 80}px) scale(${.6 + k * .4 - eo(p(t, 1.8, 3)) * .2}) rotate(${(1 - k) * -25}deg)`;
+    $("#leaf img").style.opacity = k;
+    ring.style.transform = `rotate(${t * 18}deg)`;
+    ring2.setAttribute("stroke-dasharray", `${eo(p(t, .4, 2.4)) * 100} 100`);
+    const w = eo(p(t, 2, 3.2));
+    $("#s1-word").style.opacity = w;
+    $("#s1-word").style.transform = `translateY(${(1 - w) * 50 - eo(p(t, 1.8, 3)) * 60}px)`;
+    const sl = eo(p(t, 3, 4)); $("#s1-slogan").style.opacity = sl; $("#s1-slogan").style.letterSpacing = (.6 - sl * .3) + "em"; }
+
+  // ฉาก 2
+  { const [a, b] = SC.s2, o = win(t, a, b);
+    set($("#s2"), o);
+    const k = back(p(t, a, a + .9)); $("#s2 .big8").style.transform = `scale(${.4 + k * .6})`;
+    [["#s2 .kicker", .1], ["#s2 h2", .6], ["#s2 p", 1.1]].forEach(([s, d]) => { const e = eo(p(t, a + d, a + d + .7)); $(s).style.opacity = e; $(s).style.transform = `translateY(${(1 - e) * 40}px)`; }); }
+
+  // ฉาก 3
+  { const [a, b] = SC.s3, o = win(t, a, b);
+    set($("#s3"), o);
+    [["#s3 .kicker", 0], ["#s3 h2", .2]].forEach(([s, d]) => { const e = eo(p(t, a + d, a + d + .7)); $(s).style.opacity = e; $(s).style.transform = `translateY(${(1 - e) * 30}px)`; });
+    document.querySelectorAll("#s3 .fact").forEach((f, i) => {
+      const st = a + .6 + i * .35, e = eo(p(t, st, st + .8)), c = eio(p(t, st + .2, st + 2.4));
+      f.style.opacity = e; f.style.transform = `translateY(${(1 - e) * 80}px)`;
+      const b = f.querySelector("b"); b.textContent = (b.dataset.pre || "") + fmt(+b.dataset.n * c) + (c >= 1 ? (b.dataset.suf || "") : "");
+      f.querySelector(".bar").style.width = (c * 70) + "%";
+    }); }
+
+  // ฉาก 4
+  { const [a, b] = SC.s4, o = win(t, a, b);
+    set($("#s4"), o);
+    [["#s4 .kicker", 0], ["#s4 h2", .2]].forEach(([s, d]) => { const e = eo(p(t, a + d, a + d + .7)); $(s).style.opacity = e; $(s).style.transform = `translateY(${(1 - e) * 30}px)`; });
+    document.querySelectorAll("#s4 .day-h").forEach((h, i) => { const e = eo(p(t, a + .5 + i * .2, a + 1.1 + i * .2)); h.style.opacity = e; });
+    document.querySelectorAll("#s4 .chip").forEach((c) => {
+      const i = +c.dataset.i, st = a + .9 + i * .32, e = back(p(t, st, st + .6));
+      c.style.opacity = clamp(e); c.style.transform = `scale(${.6 + e * .4})`;
+      const glow = Math.max(0, 1 - Math.abs(t - (st + .6)) * 2.5);
+      c.style.boxShadow = `0 0 ${40 * glow}px rgba(220,184,102,${.6 * glow})`;
+      c.style.borderColor = `rgba(220,184,102,${.16 + .6 * glow})`;
+    }); }
+
+  // ฉาก 5
+  { const [a, b] = SC.s5, o = win(t, a, b);
+    set($("#s5"), o);
+    [["#s5 .kicker", 0], ["#s5 h2", .2]].forEach(([s, d]) => { const e = eo(p(t, a + d, a + d + .7)); $(s).style.opacity = e; $(s).style.transform = `translateY(${(1 - e) * 30}px)`; });
+    const fl = eio(p(t, a + .6, a + 3.2));
+    $("#flow-line").setAttribute("stroke-dashoffset", 100 - fl * 100);
+    $("#flow-dot").setAttribute("cx", fl * 1660); $("#flow-dot").style.opacity = fl > 0 && fl < 1 ? 1 : 0;
+    document.querySelectorAll("#s5 .zone").forEach((z, i) => {
+      const st = a + .7 + i * .85, e = eo(p(t, st, st + .7));
+      z.style.opacity = e; z.style.transform = `translateY(${(1 - e) * 60}px)`;
+      const glow = Math.max(0, 1 - Math.abs(t - (st + .5)) * 1.8);
+      z.style.boxShadow = `0 0 ${60 * glow}px ${ZONE_COL[i]}88`;
+    }); }
+
+  // ฉาก 6
+  { const [a, b] = SC.s6, o = win(t, a, b, .5);
+    set($("#s6"), o);
+    [["#s6 .word", 0, 40], ["#s6 .slogan", .4, 30], ["#s6 .when", .8, 30], ["#s6 .cta", 1.3, 30], ["#s6 .url", 1.6, 20], ["#s6 .logos", 1.9, 20]].forEach(([s, d, y]) => {
+      const e = eo(p(t, a + d, a + d + .7)); $(s).style.opacity = e; $(s).style.transform = `translateY(${(1 - e) * y}px)`; });
+    const pulse = t > a + 2 ? 1 + Math.sin((t - a - 2) * 5) * .025 : 1;
+    $("#s6 .cta").style.transform += ` scale(${pulse})`; }
+}
+
+// ===== ปรับขนาดเวทีให้พอดีจอ =====
+function fit() {
+  const s = Math.min(innerWidth / 1920, innerHeight / 1080);
+  $("#stage").style.transform = `translate(-50%, -50%) scale(${s})`;
+}
+addEventListener("resize", fit); fit();
+
+// โหมด render: สคริปต์ภายนอกเรียก window.seek(t) ทีละเฟรม; โหมดปกติ: เล่นวนเอง
+window.seek = (t) => render(t);
+window.DUR = DUR;
+if (!document.body.classList.contains("render")) {
+  let start = performance.now();
+  $("#replay").onclick = () => (start = performance.now());
+  const loop = (now) => { const t = ((now - start) / 1000) % (DUR + 1.5); render(Math.min(t, DUR)); requestAnimationFrame(loop); };
+  document.fonts.ready.then(() => { start = performance.now(); requestAnimationFrame(loop); });
+} else render(0);
+</script>
+</body>
+</html>
