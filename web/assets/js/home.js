@@ -161,3 +161,20 @@ document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("agenda-pdf").addEventListener("click", () => printSection("print-agenda"));
   document.getElementById("map-pdf").addEventListener("click", () => printSection("print-map"));
 });
+
+/* เอฟเฟกต์ตารางเส้นสีทองตามเมาส์ในส่วน hero */
+(function () {
+  var hero = document.querySelector('.hero');
+  if (!hero || !window.CursorGrid) return;
+  window.CursorGrid(hero, {
+    cellSize: 56,
+    color: '#ecd290',
+    gridColor: '#dcb866',
+    radius: 150,
+    gridOpacity: 0.05,
+    fillOpacity: 0.05,
+    maxOpacity: 0.75,
+    spotlight: 0.5,
+    edgeFade: 0.15
+  });
+})();
