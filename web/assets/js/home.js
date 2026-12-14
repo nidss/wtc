@@ -158,6 +158,7 @@ document.addEventListener("DOMContentLoaded", () => {
   renderAll();
   onLang(renderAll);
   startCountdown();
+  scrollAnimations();
   document.getElementById("agenda-pdf").addEventListener("click", () => printSection("print-agenda"));
   document.getElementById("map-pdf").addEventListener("click", () => printSection("print-map"));
 });
@@ -180,3 +181,35 @@ document.addEventListener("DOMContentLoaded", () => {
     window.CursorGrid(sec, Object.assign({}, base, theme));
   });
 })();
+
+/* แอนิเมชันตอนเลื่อนลงมาถึงแต่ละส่วน
+   data-rv="up|left|right|zoom" กำหนดทิศทางที่องค์ประกอบเลื่อนเข้ามา
+   data-rv-stagger ทำให้ลูกแต่ละตัวโผล่ทีละชิ้นต่อเนื่องกัน (ลูกที่สร้างใหม่ภายหลัง เช่น ตอนเปลี่ยนภาษา จะแสดงทันที) */
+function scrollAnimations() {
+  const main = document.querySelector("main");
+  if (!main) return;
+  const mark = (sel, type, stagger) => main.querySelectorAll(sel).forEach((el) => {
+    el.classList.remove("reveal", "in");
+    el.dataset.rv = type;
+    if (stagger) el.dataset.rvStagger = "";
+  });
+  /* หัวข้อของแต่ละส่วน: kicker, หัวข้อ, คำโปรย โผล่ทีละบรรทัด */
+  mark(".section-head, #about .about-grid > div:first-child, #networking .bn-grid > div:first-child, .cta-band .container", "up", true);
+  /* กลุ่มการ์ด: โผล่ทีละใบ */
+  mark(".objectives, .acts, .zones, .news, .travel, .steps, .partners", "up", true);
+  mark("#about .facts", "right", true);
+  mark("#agenda-tabs", "up", true);
+  mark("#agenda-panels", "zoom", false);
+  mark("#exhibition .map-card", "left", false);
+  mark("#exhibition .exhibitor-list", "right", false);
+
+  const els = main.querySelectorAll("[data-rv]");
+  if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    els.forEach((e) => e.classList.add("in"));
+    return;
+  }
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } });
+  }, { threshold: 0.15, rootMargin: "0px 0px -8% 0px" });
+  els.forEach((e) => io.observe(e));
+}

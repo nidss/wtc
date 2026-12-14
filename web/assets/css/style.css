@@ -602,8 +602,31 @@ table.data tr:hover td { background: #f8f9fe; }
 /* ---------- Reveal ---------- */
 .reveal { opacity: 0; transform: translateY(26px); transition: opacity .8s ease, transform .8s ease; }
 .reveal.in { opacity: 1; transform: none; }
+/* แอนิเมชันตอนเลื่อนถึงแต่ละส่วน (หน้าแรก) ดู scrollAnimations() ใน home.js */
+[data-rv]:not([data-rv-stagger]), [data-rv-stagger] > * {
+  opacity: 0;
+  transition: opacity .7s ease, transform .9s cubic-bezier(.2, .7, .2, 1), filter .7s ease;
+  transition-delay: var(--rv-delay, 0s);
+}
+[data-rv="up"]:not([data-rv-stagger]), [data-rv="up"][data-rv-stagger] > * { transform: translateY(36px); }
+[data-rv="left"]:not([data-rv-stagger]), [data-rv="left"][data-rv-stagger] > * { transform: translateX(-48px); }
+[data-rv="right"]:not([data-rv-stagger]), [data-rv="right"][data-rv-stagger] > * { transform: translateX(48px); }
+[data-rv="zoom"]:not([data-rv-stagger]), [data-rv="zoom"][data-rv-stagger] > * { transform: scale(.96); filter: blur(6px); }
+[data-rv].in:not([data-rv-stagger]), [data-rv-stagger].in > * { opacity: 1; transform: none; filter: none; }
+[data-rv-stagger] > :nth-child(2) { --rv-delay: .09s; }
+[data-rv-stagger] > :nth-child(3) { --rv-delay: .18s; }
+[data-rv-stagger] > :nth-child(4) { --rv-delay: .27s; }
+[data-rv-stagger] > :nth-child(5) { --rv-delay: .36s; }
+[data-rv-stagger] > :nth-child(6) { --rv-delay: .45s; }
+[data-rv-stagger] > :nth-child(7) { --rv-delay: .54s; }
+[data-rv-stagger] > :nth-child(n+8) { --rv-delay: .63s; }
+/* เส้นทองหน้า kicker ค่อย ๆ ยืดออก */
+[data-rv] .kicker::before, [data-rv] .kicker::after { transform: scaleX(0); transition: transform .8s cubic-bezier(.2, .7, .2, 1) .25s; }
+[data-rv].in .kicker::before, [data-rv].in .kicker::after { transform: scaleX(1); }
+
 @media (prefers-reduced-motion: reduce) {
   .reveal { opacity: 1; transform: none; transition: none; }
+  [data-rv]:not([data-rv-stagger]), [data-rv-stagger] > * { opacity: 1; transform: none; filter: none; transition: none; }
   .swirl, .float, .spark { animation: none; stroke-dashoffset: 0; }
   html { scroll-behavior: auto; }
 }
@@ -611,6 +634,7 @@ table.data tr:hover td { background: #f8f9fe; }
 /* ---------- Print (สำหรับ Download PDF) ---------- */
 .print-only { display: none; }
 @media print {
+  [data-rv]:not([data-rv-stagger]), [data-rv-stagger] > * { opacity: 1 !important; transform: none !important; filter: none !important; }
   @page { size: A4; margin: 14mm; }
   body { background: #fff; font-size: 12pt; }
   .site-header, .site-footer, .no-print { display: none !important; }
