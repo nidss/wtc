@@ -119,6 +119,27 @@ const LEAF_TRACES = [
   /* ก้านใบ: วิ่งจากโคนก้านเข้าสู่กลางใบ */
   ["M-93.1,206.6 C-91.5,204.5 -86.8,198.1 -83.3,193.8 C-79.8,189.5 -75.4,185.2 -71.9,180.9 C-68.4,176.6 -65.4,172.3 -62.1,168.0 C-58.8,163.7 -55.4,159.4 -52.3,155.1 C-49.2,150.8 -46.3,146.5 -43.6,142.2 C-40.9,137.9 -38.6,133.6 -36.3,129.3 C-34.0,125.0 -31.7,120.7 -29.6,116.4 C-27.6,112.1 -25.6,107.8 -24.0,103.5 C-22.4,99.2 -21.1,94.9 -19.8,90.6 C-18.5,86.3 -16.9,82.1 -16.2,77.8 C-15.5,73.5 -15.9,69.2 -15.7,64.9 C-15.5,60.6 -14.7,56.3 -15.2,52.0 C-15.7,47.7 -17.8,43.4 -18.8,39.1 C-19.8,34.8 -21.6,31.0 -21.4,26.2 C-21.2,21.4 -18.4,12.9 -17.8,10.2", 2.6, 0.8, "g", false],
 ];
+/* การ์ดรูปสินค้าลอยรอบใบมัน: วงใน = สินค้าแปรรูป, วงนอก = อุตสาหกรรมปลายน้ำ
+   [ไฟล์, ชื่อ, มุม (องศา จากกลางใบ), รัศมี, ขนาด] วางในช่องว่างระหว่างแฉกใบ */
+const LEAF_CARDS = [
+  ["chips", "Tapioca Chips", -101, 218, 88], ["pellets", "Tapioca Pellets", -50, 222, 88],
+  ["native-starch", "Native Starch", -2, 218, 88], ["modified-starch", "Modified Starch", 64, 212, 86],
+  ["pulp", "Tapioca Pulp", 152, 214, 86], ["sago", "Sago", -160, 220, 86],
+  ["bubble-tea", "Food & Beverage", -128, 330, 74], ["animal-feed", "Animal Feed", -76, 338, 74],
+  ["paper", "Paper", -27, 335, 74], ["textile", "Textile", 25, 330, 74],
+  ["bioethanol", "Bio-energy / Ethanol", 92, 318, 74], ["bioplastic", "Bioplastics / Packaging", 130, 330, 74],
+  ["cosmetics", "Pharma / Cosmetics", 166, 290, 74],
+];
+function leafCards() {
+  const cx = -17.8, cy = 10.2;
+  return LEAF_CARDS.map(([f, name, deg, r, w], i) => {
+    const a = (deg * Math.PI) / 180, x = cx + Math.cos(a) * r, y = cy + Math.sin(a) * r;
+    return `<g class="pcard ${r > 300 ? "outer" : "inner"}" style="--d:${(i * 0.53) % 4}s;--i:${i}">
+      <image href="assets/img/products/${f}.webp" x="${(x - w / 2).toFixed(1)}" y="${(y - w / 2).toFixed(1)}" width="${w}" height="${w}" preserveAspectRatio="xMidYMid meet" filter="url(#cardShadow)"><title>${name}</title></image>
+    </g>`;
+  }).join("");
+}
+
 function heroLeaf() {
   const sparks = Array.from({ length: 16 }, (_, i) => {
     const x = Math.round(Math.cos(i * 1.7) * (120 + (i * 13) % 140));
@@ -143,6 +164,9 @@ function heroLeaf() {
       <filter id="leafShadow" x="-20%" y="-20%" width="140%" height="140%">
         <feDropShadow dx="0" dy="0" stdDeviation="14" flood-color="#5fd3ff" flood-opacity=".35"/>
       </filter>
+      <filter id="cardShadow" x="-30%" y="-30%" width="160%" height="160%">
+        <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#020818" flood-opacity=".55"/>
+      </filter>
       <radialGradient id="halo"><stop offset="0" stop-color="#2a63e6" stop-opacity=".4"/><stop offset="1" stop-color="#2a63e6" stop-opacity="0"/></radialGradient>
       <linearGradient id="pulseCyan" gradientUnits="userSpaceOnUse" x1="-300" y1="-300" x2="300" y2="300">
         <stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#7fe3ff"/>
@@ -152,6 +176,9 @@ function heroLeaf() {
       </linearGradient>
     </defs>
     <circle cx="-18" cy="0" r="300" fill="url(#halo)"/>
+    <g class="orbits" aria-hidden="true">
+      <circle cx="-17.8" cy="10.2" r="218"/><circle cx="-17.8" cy="10.2" r="330"/>
+    </g>
     <g class="float">
       <image href="assets/img/hero-leaf-line.webp" x="-290" y="-345" width="580" height="580" filter="url(#leafShadow)"/>
       <g class="circuit" aria-hidden="true">
@@ -161,6 +188,7 @@ function heroLeaf() {
       </g>
     </g>
     ${sparks}
+    <g class="pcards">${leafCards()}</g>
   </svg>`;
 }
 

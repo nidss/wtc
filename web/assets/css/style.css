@@ -214,6 +214,14 @@ html[lang="th"] .hero-venue, html[lang="zh"] .hero-venue { font-family: var(--fo
 @keyframes viaBlink { 0%, 100% { fill: #061440; filter: none; } 8% { fill: #e6fbff; filter: url(#glow); } 25% { fill: #061440; filter: none; } }
 .circuit .core-ring { fill: none; stroke: #9fe9ff; stroke-width: 1.2; stroke-dasharray: 4 10; opacity: .55; transform-box: fill-box; transform-origin: center; animation: spin 24s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
+/* การ์ดสินค้าลอยรอบใบ (ดู LEAF_CARDS ใน common.js) */
+.orbits circle { fill: none; stroke: #7fdcff; stroke-width: 1; stroke-dasharray: 2 9; opacity: .28; transform-box: view-box; transform-origin: -17.8px 10.2px; animation: spin 90s linear infinite; }
+.orbits circle + circle { opacity: .16; animation-direction: reverse; animation-duration: 140s; }
+.pcard { transform-box: fill-box; transform-origin: center; opacity: 0; animation: cardIn .7s cubic-bezier(.2,.8,.2,1.2) forwards, cardFloat 6s ease-in-out infinite; animation-delay: calc(.6s + var(--i) * .09s), var(--d); }
+.pcard image { transition: transform .3s ease; transform-box: fill-box; transform-origin: center; }
+.pcard:hover image { transform: scale(1.12); }
+@keyframes cardIn { from { opacity: 0; scale: .6; } to { opacity: 1; scale: 1; } }
+@keyframes cardFloat { 50% { translate: 0 -8px; } }
 .circuit .core-dot { fill: #fff3c4; filter: url(#glow); transform-box: fill-box; transform-origin: center; animation: corePulse 2.4s ease-in-out infinite; }
 @keyframes corePulse { 50% { transform: scale(1.6); opacity: .6; } }
 @keyframes draw { to { stroke-dashoffset: 0; } }
@@ -663,6 +671,8 @@ table.data tr:hover td { background: #f8f9fe; }
   .swirl, .float, .spark { animation: none; stroke-dashoffset: 0; }
   .trace-pulse, .core-ring { animation: none; display: none; }
   .core-dot { animation: none; }
+  .pcard { animation: none; opacity: 1; }
+  .orbits circle { animation: none; }
   .via { animation: none; }
   html { scroll-behavior: auto; }
 }
