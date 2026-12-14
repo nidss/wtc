@@ -1,16 +1,19 @@
 /* =========================================================
    WTC 2027 - หน้าแรก
    ========================================================= */
-let activeDay = 1;
+let activeDay = PUBLIC_AGENDA[0].day;
 let activeBooth = null;
+
+/* การ์ดกว้าง 2 ช่อง ให้ 5 กิจกรรมสาธารณะเต็มกริด 4 คอลัมน์พอดี */
+const ACT_WIDE = ["networking", "fieldtrip"];
 
 function renderActs() {
   const dayLbl = { th: "วันที่", en: "Day", zh: "第" };
   const dayEnd = { th: "", en: "", zh: "天" };
   const paxLbl = { th: "ผู้เข้าร่วมไม่น้อยกว่า", en: "Participants:", zh: "参与人数不少于" };
   const paxEnd = { th: " คน", en: "+", zh: " 人" };
-  document.getElementById("acts").innerHTML = ACTIVITIES.map((a) => `
-    <article class="act reveal in ${a.wide ? "wide" : ""}">
+  document.getElementById("acts").innerHTML = PUBLIC_ACTS.map((a) => `
+    <article class="act reveal in ${a.wide || ACT_WIDE.includes(a.id) ? "wide" : ""}">
       <div class="act-icon">${icon(a.icon)}</div>
       <div class="day">${tr(dayLbl)} ${a.day}${tr(dayEnd)}</div>
       <h3>${tr(a)}</h3>
@@ -21,13 +24,13 @@ function renderActs() {
 
 function renderAgenda() {
   const tabs = document.getElementById("agenda-tabs");
-  tabs.innerHTML = AGENDA.map((d) => `
+  tabs.innerHTML = PUBLIC_AGENDA.map((d) => `
     <button class="tab ${d.day === activeDay ? "on" : ""}" role="tab" aria-selected="${d.day === activeDay}" data-day="${d.day}">
       <b>${tr(d.title)}</b><small>${tr(d.sub)}</small>
     </button>`).join("");
   tabs.querySelectorAll(".tab").forEach((b) => b.addEventListener("click", () => { activeDay = +b.dataset.day; renderAgenda(); }));
 
-  document.getElementById("agenda-panels").innerHTML = AGENDA.map((d) => `
+  document.getElementById("agenda-panels").innerHTML = PUBLIC_AGENDA.map((d) => `
     <div class="timeline day-panel ${d.day === activeDay ? "on" : ""}" data-title="${esc(tr(d.title))} - ${esc(tr(d.sub))}">
       ${d.items.map((it) => `
         <div class="tl-item">
@@ -170,7 +173,7 @@ document.addEventListener("DOMContentLoaded", () => {
   /* ไม่แสดงเส้นตาราง (gridOpacity, maxOpacity, spotlight = 0) เหลือเพียงช่องเรืองแสงจาง ๆ ตามเมาส์ */
   var base = { cellSize: 56, radius: 150, gridOpacity: 0, maxOpacity: 0, spotlight: 0, cellGap: 3, cellRadius: 8, edgeFade: 0.12, intro: false, clickPulse: false,
     /* การ์ดที่ไม่ให้เอฟเฟกต์ทะลุ */
-    exclude: '.act, .step, .fact, .obj, .zone, .news-card, .travel-card, .map-card, .exhibitor-list, .tabs button, .btn' };
+    exclude: '.act, .step, .fact, .obj, .zone, .news-card, .map-card, .exhibitor-list, .tabs button, .btn' };
   var themes = {
     dark: { color: '#dcb866', fillOpacity: 0.14 },
     light: { color: '#1b3fae', fillOpacity: 0.06 },
@@ -198,7 +201,7 @@ function scrollAnimations() {
   /* หัวข้อของแต่ละส่วน: kicker, หัวข้อ, คำโปรย โผล่ทีละบรรทัด */
   mark(".section-head, #about .about-grid > div:first-child, #networking .bn-grid > div:first-child, .cta-band .container", "up", true);
   /* กลุ่มการ์ด: โผล่ทีละใบ */
-  mark(".objectives, .acts, .zones, .news, .travel, .steps, .partners", "up", true);
+  mark(".objectives, .acts, .zones, .news, .steps, .partners", "up", true);
   mark("#about .facts", "right", true);
   mark("#agenda-tabs", "up", true);
   mark("#agenda-panels", "zoom", false);

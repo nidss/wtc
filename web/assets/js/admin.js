@@ -40,7 +40,7 @@ function renderOverview() {
   document.getElementById("kpis").innerHTML = `
     <div class="kpi"><span>ผู้ลงทะเบียนทั้งหมด</span><b>${regs.length}</b><small>เป้าหมายพิธีเปิด 600 คน</small></div>
     <div class="kpi"><span>ไทย / ต่างประเทศ</span><b>${thai} / ${regs.length - thai}</b><small>${countries} ประเทศ</small></div>
-    <div class="kpi"><span>Business Networking</span><b>${Store.bn().length}</b><small>โปรไฟล์ธุรกิจ</small></div>
+    <div class="kpi"><span>คณะผู้แทน (VIP)</span><b>${Vips.all().length}</b><small>${new Set(Vips.all().map((v) => v.delegation)).size} คณะ · ลงทะเบียนโดยเจ้าหน้าที่</small></div>
     <div class="kpi"><span>เช็กอินหน้างาน</span><b>${checked}</b><small>${regs.length ? Math.round((checked / regs.length) * 100) : 0}% ของผู้ลงทะเบียน</small></div>`;
 
   const byType = countBy(regs, (r) => r.type);
@@ -120,7 +120,9 @@ function renderLog() {
 /* ---------- ส่งออก Excel (ไฟล์ .xls รูปแบบตาราง HTML เปิดได้ด้วย Excel) ---------- */
 function exportExcel() {
   let head, rows, name;
-  if (view === "bn") {
+  if (view === "vip") {
+    ({ name, head, rows } = vipExport());
+  } else if (view === "bn") {
     name = "WTC2027_BusinessNetworking";
     head = ["รหัสโปรไฟล์", "รหัสผู้ลงทะเบียน", "บริษัท", "ประเทศ", "บทบาท", "สินค้า", "ภาษา", "ล่าม", "รายละเอียด", "ไฟล์แนบ", "อัปเดต"];
     rows = bnRows().map((p) => [p.id, p.reg, p.r.org, p.r.country, LS(BIZ_ROLES, p.r.role), LS(PRODUCTS, p.r.products), LS(LANGS_SPOKEN, p.langs), L(INTERPRETER, p.interp), p.desc, p.file, p.updatedAt]);
@@ -169,17 +171,19 @@ function seed() {
   }
   Store.saveRegs(list);
   Store.log("[SYSTEM] สร้างข้อมูลตัวอย่าง 60 รายการ");
+  seedVips();
   render();
 }
 
 /* ---------- แสดงผล ---------- */
-const TITLES_V = { overview: "ภาพรวมการลงทะเบียน", regs: "ผู้ลงทะเบียน", bn: "Business Networking", log: "การแจ้งเตือน / การแก้ไขข้อมูล" };
+const TITLES_V = { overview: "ภาพรวมการลงทะเบียน", regs: "ผู้ลงทะเบียน (หน้าเว็บ)", vip: "คณะผู้แทนต่างประเทศ (VIP)", bn: "Business Networking", log: "การแจ้งเตือน / การแก้ไขข้อมูล" };
 function render() {
   document.querySelectorAll(".dash-side nav button[data-v]").forEach((b) => b.classList.toggle("on", b.dataset.v === view));
   document.querySelectorAll(".dash-view").forEach((s) => s.classList.toggle("on", s.id === "v-" + view));
   document.getElementById("dash-title").textContent = TITLES_V[view];
   if (view === "overview") renderOverview();
   if (view === "regs") renderRegs();
+  if (view === "vip") renderVip();
   if (view === "bn") renderBn();
   if (view === "log") renderLog();
 }
@@ -200,7 +204,7 @@ document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("seed").addEventListener("click", seed);
   document.getElementById("clear").addEventListener("click", () => {
     if (!confirm("ลบข้อมูลการลงทะเบียนทั้งหมดในเบราว์เซอร์นี้?")) return;
-    ["wtc27_regs", "wtc27_bn", "wtc27_meet", "wtc27_log"].forEach((k) => localStorage.removeItem(k));
+    ["wtc27_regs", "wtc27_bn", "wtc27_meet", "wtc27_log", "wtc27_vips"].forEach((k) => localStorage.removeItem(k));
     render();
   });
   // อัปเดตแบบเรียลไทม์เมื่อมีการลงทะเบียนจากแท็บอื่น

@@ -46,7 +46,7 @@ function buildOptions() {
   document.getElementById("c-downstream").innerHTML = chipHTML("downstream", DOWNSTREAM);
 
   const full = fieldTripCount() >= WTC_CONFIG.fieldTripQuota;
-  document.getElementById("c-acts").innerHTML = ACTIVITIES.map((a) => {
+  document.getElementById("c-acts").innerHTML = PUBLIC_ACTS.map((a) => {
     const dis = a.id === "fieldtrip" && full;
     const left = a.id === "fieldtrip" ? ` (${tr({ th: "เหลือ", en: "left", zh: "剩余" })} ${Math.max(0, WTC_CONFIG.fieldTripQuota - fieldTripCount())})` : "";
     return `<label class="chip"><input type="checkbox" name="acts" value="${a.id}" ${dis ? "disabled" : ""}><span>${esc(tr(a))}${left}</span></label>`;

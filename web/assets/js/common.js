@@ -270,7 +270,6 @@ function renderHeader(active, solid) {
       <li><a href="${home}#exhibition" data-i18n="nav.exhibition">นิทรรศการ</a></li>
       <li><a href="networking.html" class="${active === "bn" ? "active" : ""}" data-i18n="nav.bn">Business Networking</a></li>
       <li><a href="${home}#news" data-i18n="nav.news">ข่าวสาร</a></li>
-      <li><a href="${home}#travel" data-i18n="nav.travel">การเดินทาง</a></li>
     </ul>
     <div class="lang-switch" role="group" aria-label="Language">
       <button data-lang="th">TH</button><button data-lang="en">EN</button><button data-lang="zh">中文</button>

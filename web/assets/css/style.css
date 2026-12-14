@@ -403,15 +403,6 @@ html[lang="th"] .hero-venue, html[lang="zh"] .hero-venue { font-family: var(--fo
 }
 .partner.host { background: var(--navy-800); color: var(--gold-200); border-color: var(--navy-800); }
 
-/* ---------- Travel ---------- */
-.travel { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
-.travel-card { padding: 24px; border-radius: var(--radius); background: #fff; box-shadow: 0 10px 30px -20px rgba(6, 20, 64, .4); }
-.travel-card .ic { width: 46px; height: 46px; border-radius: 12px; background: var(--navy-800); color: var(--gold-300); display: grid; place-items: center; margin-bottom: 14px; }
-.travel-card .ic svg { width: 24px; height: 24px; }
-.travel-card h4 { color: var(--navy-800); font-size: 1.05rem; }
-.travel-card p { color: var(--muted); font-size: .92rem; margin: 0; }
-@media (max-width: 1000px) { .travel { grid-template-columns: repeat(2, 1fr); } }
-@media (max-width: 560px) { .travel { grid-template-columns: 1fr; } }
 
 /* ---------- CTA band ---------- */
 .cta-band { background: var(--gold-grad); padding: 54px 0; }
@@ -777,3 +768,18 @@ table.data tr:hover td { background: #f8f9fe; }
 }
 @media (prefers-reduced-motion: reduce) { .md-panel, .md-toggle { transition: none; } }
 @media print { .media-dock { display: none; } }
+
+/* หมายเหตุขอบเขตการลงทะเบียน (ผู้สนใจทั่วไป ไม่ใช่คณะผู้แทน VIP) */
+.reg-scope { display: inline-block; margin-top: 10px; padding: 8px 14px; border-radius: 10px; background: rgba(220, 184, 102, .14); border: 1px solid rgba(220, 184, 102, .4); color: var(--gold-200); font-size: .9rem; }
+
+/* ---------- Admin: คณะผู้แทน VIP ---------- */
+.vip-box { max-width: 920px; }
+.vip-sec { font-size: .95rem; color: var(--gold-700); margin: 20px 0 10px; padding-bottom: 6px; border-bottom: 1px solid #eef0f7; }
+.vip-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px 14px; }
+.vip-grid .span2 { grid-column: span 2; }
+.vip-grid .field input, .vip-grid .field select { padding: 9px 11px; font-size: .9rem; }
+.vip-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 22px; position: sticky; bottom: -30px; background: #fff; padding: 12px 0; }
+.badge.warn { background: #fff6e0; color: #7a5410; }
+.plate { display: inline-block; padding: 1px 8px; border: 1.5px solid var(--navy-800); border-radius: 6px; font-size: .82rem; background: #fff; white-space: nowrap; }
+@media (max-width: 900px) { .vip-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 520px) { .vip-grid { grid-template-columns: 1fr; } .vip-grid .span2 { grid-column: auto; } }

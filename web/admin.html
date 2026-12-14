@@ -36,6 +36,7 @@
     <nav>
       <button class="on" data-v="overview">ภาพรวม</button>
       <button data-v="regs">ผู้ลงทะเบียน</button>
+      <button data-v="vip">คณะผู้แทนต่างประเทศ (VIP)</button>
       <button data-v="bn">Business Networking</button>
       <button data-v="log">การแจ้งเตือน / การแก้ไข</button>
       <button id="logout">ออกจากระบบ</button>
@@ -76,6 +77,23 @@
       </div>
     </section>
 
+    <section class="dash-view" id="v-vip">
+      <div class="alert alert-info">ลงทะเบียนคณะผู้แทนต่างประเทศ (VIP) โดยเจ้าหน้าที่เท่านั้น แยกจากการลงทะเบียนหน้าเว็บของผู้สนใจทั่วไป · ข้อมูลส่วนบุคคลใช้เพื่อการประสานงานรับรองตาม PDPA</div>
+      <div class="kpis" id="vip-kpis"></div>
+      <div class="table-wrap">
+        <div class="table-tools">
+          <input id="vip-q" type="search" placeholder="ค้นหาชื่อ คณะ หนังสือเดินทาง ทะเบียนรถ โรงแรม ผู้ช่วย">
+          <select id="vip-country"></select>
+          <select id="vip-status"></select>
+          <span class="hint" id="vip-count"></span>
+          <button class="btn btn-gold btn-sm no-print" id="vip-add">+ เพิ่ม VIP</button>
+        </div>
+        <table class="data"><thead><tr>
+          <th>รหัส / สถานะ</th><th>ชื่อ - ตำแหน่ง</th><th>คณะผู้แทน</th><th>เที่ยวบินขาเข้า</th><th>รถรับ-ส่ง</th><th>ที่พัก</th><th>ผู้ช่วยส่วนตัว</th><th class="no-print"></th>
+        </tr></thead><tbody id="vip-body"></tbody></table>
+      </div>
+    </section>
+
     <section class="dash-view" id="v-bn">
       <div class="kpis" id="bn-kpis"></div>
       <div class="table-wrap" style="margin-bottom:20px">
@@ -94,9 +112,23 @@
   </main>
 </div>
 
+<!-- แบบฟอร์มคณะผู้แทน VIP -->
+<div class="modal" id="vip-modal" role="dialog" aria-modal="true" aria-labelledby="vip-modal-title">
+  <form class="modal-box vip-box" id="vip-form" novalidate>
+    <button type="button" class="modal-close" data-vclose aria-label="ปิด">&times;</button>
+    <h3 id="vip-modal-title">เพิ่มคณะผู้แทน (VIP)</h3>
+    <div id="vip-fields"></div>
+    <div class="vip-actions">
+      <button type="button" class="btn btn-ghost" data-vclose>ยกเลิก</button>
+      <button type="submit" class="btn btn-navy">บันทึกข้อมูล</button>
+    </div>
+  </form>
+</div>
+
 <script src="assets/js/i18n.js"></script>
 <script src="assets/js/common.js"></script>
 <script src="assets/js/data.js"></script>
 <script src="assets/js/admin.js"></script>
+<script src="assets/js/admin-vip.js"></script>
 </body>
 </html>

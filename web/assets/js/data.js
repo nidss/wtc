@@ -44,7 +44,7 @@ const DOWNSTREAM = [
 // กิจกรรมภายใต้โครงการ (TOR 7.4 / 8.4)
 const ACTIVITIES = [
   {
-    id: "reception", icon: "glass", day: 1, pax: 350,
+    id: "reception", icon: "glass", day: 1, pax: 350, vip: true,
     th: "งานเลี้ยงต้อนรับ (Welcome Reception)", en: "Welcome Reception", zh: "欢迎招待会",
     desc: {
       th: "ค่ำคืนแรกแห่งการพบปะ พร้อมการแสดงที่สะท้อนอัตลักษณ์ความเป็นไทยร่วมสมัย",
@@ -89,7 +89,7 @@ const ACTIVITIES = [
     },
   },
   {
-    id: "gala", icon: "star", day: 2, pax: 350,
+    id: "gala", icon: "star", day: 2, pax: 350, vip: true,
     th: "งานเลี้ยงรับรอง (Gala Dinner)", en: "Gala Dinner", zh: "欢迎晚宴",
     desc: {
       th: "ค่ำคืนแห่งการเฉลิมฉลอง พร้อมการแสดงศิลปวัฒนธรรมไทยร่วมสมัยและดนตรีสากล",
@@ -145,7 +145,7 @@ const INTERPRETER = [
 /* ---------------- กำหนดการ (เบื้องต้น) ---------------- */
 const AGENDA = [
   {
-    day: 1,
+    day: 1, vip: true,
     title: { th: "วันที่ 1 · Welcome", en: "Day 1 · Welcome", zh: "第一天 · 欢迎" },
     sub: { th: "การเดินทางและงานเลี้ยงต้อนรับ", en: "Arrival & Welcome Reception", zh: "抵达与欢迎招待会" },
     items: [
@@ -160,7 +160,7 @@ const AGENDA = [
   {
     day: 2,
     title: { th: "วันที่ 2 · Conference", en: "Day 2 · Conference", zh: "第二天 · 大会" },
-    sub: { th: "พิธีเปิด สัมมนา นิทรรศการ และ Gala Dinner", en: "Opening, Seminar, Exhibition & Gala", zh: "开幕、研讨、展览与晚宴" },
+    sub: { th: "พิธีเปิด สัมมนา นิทรรศการ และ Business Networking", en: "Opening, Seminar, Exhibition & Networking", zh: "开幕、研讨、展览与商务对接" },
     items: [
       { time: "08:00 - 09:00", tag: "reg", t: { th: "ลงทะเบียน · เปิดนิทรรศการ", en: "Registration · Exhibition opens", zh: "签到 · 展览开放" },
         d: { th: "รับประทานอาหารว่างที่ทำจากมันสำปะหลัง", en: "Coffee break featuring tapioca-based snacks", zh: "茶歇提供木薯制作的点心" } },
@@ -176,7 +176,7 @@ const AGENDA = [
         d: { th: "A: ตลาดและการค้า · B: คุณภาพและมาตรฐาน · C: นวัตกรรมผลิตภัณฑ์ชีวภาพ · D: Smart Farming และความยั่งยืน", en: "A: Market & Trade · B: Quality & Standards · C: Bio-based Innovation · D: Smart Farming & Sustainability", zh: "A：市场与贸易 · B：质量与标准 · C：生物基创新 · D：智慧农业与可持续发展" } },
       { time: "13:30 - 16:30", tag: "bn", t: { th: "Business Networking", en: "Business Networking", zh: "商务对接会" },
         d: { th: "เจรจาจับคู่ธุรกิจตามตารางนัดหมาย พร้อมล่ามประจำโต๊ะ", en: "Scheduled one-on-one meetings with table interpreters", zh: "按预约进行一对一洽谈，配备桌边翻译" } },
-      { time: "18:30 - 21:30", tag: "event", t: { th: "งานเลี้ยงรับรอง (Gala Dinner)", en: "Gala Dinner", zh: "欢迎晚宴" },
+      { time: "18:30 - 21:30", tag: "event", vip: true, t: { th: "งานเลี้ยงรับรอง (Gala Dinner)", en: "Gala Dinner", zh: "欢迎晚宴" },
         d: { th: "การแสดงศิลปวัฒนธรรมไทยร่วมสมัยและดนตรีสากล", en: "Contemporary Thai arts and international music performances", zh: "泰国现代艺术与国际音乐表演" } },
     ],
   },
@@ -196,6 +196,10 @@ const AGENDA = [
     ],
   },
 ];
+/* ส่วนที่แสดงต่อสาธารณะ: ไม่รวมกิจกรรม/กำหนดการเฉพาะคณะผู้แทนต่างประเทศ (vip) */
+const PUBLIC_ACTS = ACTIVITIES.filter((a) => !a.vip);
+const PUBLIC_AGENDA = AGENDA.filter((d) => !d.vip).map((d) => ({ ...d, items: d.items.filter((it) => !it.vip) }));
+
 const AGENDA_TAGS = {
   reg: { th: "ลงทะเบียน", en: "Registration", zh: "签到" },
   event: { th: "พิธีการ / กิจกรรม", en: "Ceremony", zh: "仪式活动" },
