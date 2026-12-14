@@ -49,24 +49,50 @@ function buildFilters() {
   ["fl-country", "fl-role", "fl-product", "fl-lang"].forEach((id, i) => (document.getElementById(id).value = keep[i]));
 }
 
-// บริษัทตัวอย่างที่ Dashboard สุ่มเพิ่ม ใช้ชื่อเป็นตัวกำหนดสีและรูปทรงให้คงเดิม
-function sampleMark(org) {
-  let seed = 0;
-  for (const c of org) seed = (Math.imul(seed, 31) + c.charCodeAt(0)) >>> 0;
-  const hue = seed % 360;
-  const count = 4 + ((seed >>> 10) % 4);
-  const shapes = ["M2 -6Q-8 -14 2 -23Q12 -14 2 -6", "M0 -6L-6 -16L0 -24L6 -16Z", "M0 -6Q-9 -21 6 -23Q10 -13 0 -6"];
-  const shape = shapes[(seed >>> 16) % shapes.length];
-  const petals = Array.from({ length: count }, (_, i) =>
-    `<path d="${shape}" transform="rotate(${360 * i / count})" fill="hsl(${hue + i * 9} 75% ${33 + i * 3}%)"/>`);
-  return `<svg class="company-logo" viewBox="-26 -26 52 52" aria-hidden="true">${petals.join("")}<circle r="4" fill="hsl(${hue + 150} 80% 46%)"/></svg>`;
+// ชื่อบริษัทสมมติจาก seed() ใน admin.js เท่านั้น
+const THAI_MARKS = new Map([
+  ["สยามสตาร์ช", "siam"], ["อีสานแป้งมัน", "isan"], ["โคราชไบโอ", "korat"],
+  ["เจริญผลมันสำปะหลัง", "charoen"], ["ชลบุรีฟู้ดอินกรีเดียนท์", "chonburi"],
+  ["สหกรณ์การเกษตรห้วยแถลง", "huai-thalaeng"], ["ไทยสาคู", "sago"], ["กาฬสินธุ์อะโกร", "kalasin"],
+]);
+const SAMPLE_MARKS = [...THAI_MARKS.values()];
+for (const brand of ["golden", "pacific", "global", "green", "royal", "asia", "prime", "orient"]) {
+  for (const sector of ["starch", "agro", "trading", "foods", "bio-materials", "ingredients", "feed"]) {
+    SAMPLE_MARKS.push(`${brand}-${sector}`);
+  }
 }
 
-function companyLogo(p) {
-  if (!p.mine && p.logo) {
-    return `<img class="company-logo" src="assets/img/companies/${esc(p.logo)}" width="52" height="52" alt="">`;
+// จองรูปตามชื่อก่อนกรองรายการ กรณีต่างกันแค่ Inc., LLC ฯลฯ ให้ใช้รูปว่างคนละรูป
+function sampleLogos(profiles) {
+  const names = [...new Set(profiles.filter(p => p.org.endsWith(" (Sample)")).map(p => p.org))].sort();
+  const available = new Set(SAMPLE_MARKS);
+  const logos = new Map();
+  for (const org of names) {
+    const name = org.replace(/ \(Sample\)$/, "").replace(/^บริษัท | (จำกัด|Inc\.|LLC|Group|Co\., Ltd\.)$/g, "");
+    const key = THAI_MARKS.get(name) || name.toLowerCase().replaceAll(" ", "-");
+    if (available.delete(key)) logos.set(org, key);
   }
-  if (p.org.endsWith(" (Sample)")) return sampleMark(p.org);
+  const spare = available.values();
+  for (const org of names) {
+    if (!logos.has(org)) logos.set(org, spare.next().value);
+  }
+  return logos;
+}
+
+// เมื่อสร้างข้อมูลตัวอย่างหลายรอบจนเกินจำนวนรูป ให้แยกชื่อและประเภทนิติบุคคลด้วยอักษรย่อ
+function sampleWordmark(org) {
+  const words = org.replace(/ \(Sample\)$/, "").replace("Co., Ltd.", "Co").split(" ");
+  const suffix = words.pop().replace(".", "");
+  const mark = (words[0] || org).slice(0, 2) + (words[1] || "").slice(0, 2);
+  return `<span class="sample-wordmark" aria-hidden="true">${esc(mark.toUpperCase())}<small>${esc(suffix)}</small></span>`;
+}
+
+function companyLogo(p, sampleLogo) {
+  const file = sampleLogo ? `samples/${sampleLogo}.webp` : !p.mine && p.logo;
+  if (file) {
+    return `<img class="company-logo" src="assets/img/companies/${esc(file)}" width="52" height="52" alt="">`;
+  }
+  if (p.org.endsWith(" (Sample)")) return sampleWordmark(p.org);
   const initials = p.org.replace(/[^A-Za-z0-9฀-๿]/g, "").slice(0, 2).toUpperCase();
   return `<div class="avatar">${esc(initials)}</div>`;
 }
@@ -77,16 +103,26 @@ function renderDir() {
   const fr = document.getElementById("fl-role").value;
   const fp = document.getElementById("fl-product").value;
   const fl = document.getElementById("fl-lang").value;
-  const list = allProfiles().filter((p) =>
+  const profiles = allProfiles();
+  const logos = sampleLogos(profiles);
+  const matches = profiles.filter((p) =>
     (!fc || p.country === fc) && (!fr || p.roles.includes(fr)) && (!fp || p.products.includes(fp)) && (!fl || p.langs.includes(fl)) &&
     (!q || [p.org, p.desc, p.country, ...p.products.map((x) => tr(PRODUCTS.find((o) => o.id === x)))].join(" ").toLowerCase().includes(q)));
 
+  // รวมเฉพาะการ์ดตัวอย่างหลังค้นหา เพื่อให้ยังค้นเจอข้อมูลของทุกโปรไฟล์
+  const shown = new Set();
+  const list = matches.filter(p => {
+    if (!logos.has(p.org)) return true;
+    if (shown.has(p.org)) return false;
+    shown.add(p.org);
+    return true;
+  });
   document.getElementById("dir-count").textContent = `${t("bnp.found", "พบ")} ${list.length} ${t("bnp.companies", "บริษัท")} · ${t("bnp.sample", "* ข้อมูลบริษัทตัวอย่าง (สมมติ) เพื่อสาธิตระบบ")}`;
   const lbl = (arr, ids) => ids.map((i) => `<span class="tag">${esc(tr(arr.find((o) => o.id === i)))}</span>`).join("");
   document.getElementById("dir").innerHTML = list.length ? list.map((p) => {
     const isImp = p.roles.includes("importer");
     return `<article class="biz ${isImp ? "imp" : ""}">
-      <div class="biz-head">${companyLogo(p)}
+      <div class="biz-head">${companyLogo(p, logos.get(p.org))}
         <div><h4>${esc(p.org)} ${p.mine ? `<span class="badge ok">${esc(t("bnp.you", "โปรไฟล์ของคุณ"))}</span>` : ""}</h4><div class="country">${esc(p.country)}</div></div></div>
       <div class="tags">${p.roles.map((r) => `<span class="tag g">${esc(tr(BIZ_ROLES.find((o) => o.id === r)))}</span>`).join("")}${lbl(PRODUCTS, p.products)}</div>
       <p>${esc(p.desc)}</p>
