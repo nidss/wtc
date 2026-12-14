@@ -99,6 +99,24 @@ function leafLogo(size = 42) {
 }
 
 // ภาพใบมันสำหรับ hero (ไฟล์ภาพ) พร้อมเอฟเฟกต์แสงลอย และเส้นแสงเหมือนลมพัดผ่าน
+/* ใบไม้ใน hero + เอฟเฟกต์เทคโนโลยี:
+   - เส้นวงจร (circuit) แตกออกจากลูกโลกไปตามแฉกใบ มีแสงวิ่งไปตามเส้นวนซ้ำ
+   - แถบสแกนลายตารางกวาดผ่านใบไม้ (ตัดตามรูปใบด้วย mask จากภาพ) */
+const LEAF_TRACES = [
+  /* [path, ระยะเวลา (วินาที), หน่วงเริ่ม, สี] จุดศูนย์กลางลูกโลกประมาณ (-6,-26) */
+  ["M-6,-92 V-200 L20,-226 V-300", 3.4, 0, "c"],
+  ["M-52,-72 L-110,-130 H-150 L-196,-176 V-250", 3.8, 1.1, "c"],
+  ["M40,-72 L100,-132 H140 L186,-178 V-236", 3.6, 2.0, "g"],
+  ["M-71,-26 H-150 L-180,-56 H-282", 3.2, 0.6, "c"],
+  ["M59,-26 H140 L170,4 H286", 3.5, 1.6, "c"],
+  ["M-50,22 L-110,82 V118 L-150,158 H-222", 3.9, 2.6, "g"],
+  ["M38,22 L100,84 H150 L190,124 V182", 3.3, 0.3, "c"],
+  ["M-6,39 V120 L-32,146 V238", 4.2, 1.9, "c"],
+  ["M-110,-130 V-190 L-130,-210", 2.6, 3.0, "c"],
+  ["M140,-132 V-60 L160,-40", 2.8, 0.9, "g"],
+  ["M-150,-26 V40 L-180,70 H-250", 3.0, 2.3, "c"],
+  ["M150,84 V30 L180,0", 2.7, 1.4, "c"],
+];
 function heroLeaf() {
   const sparks = Array.from({ length: 16 }, (_, i) => {
     const x = Math.round(Math.cos(i * 1.7) * (120 + (i * 13) % 140));
@@ -106,27 +124,62 @@ function heroLeaf() {
     const r = 1.5 + (i % 3);
     return `<circle class="spark" cx="${x}" cy="${y}" r="${r}" fill="#bfe9ff" style="animation-delay:${(i * 0.37).toFixed(2)}s"/>`;
   }).join("");
+  const traces = LEAF_TRACES.map(([d, dur, delay, col]) => {
+    /* หาจุดปลายเส้นเพื่อวางจุดเชื่อม (via) */
+    let x = 0, y = 0;
+    d.replace(/([MLHV])\s*(-?\d+(?:\.\d+)?)(?:,(-?\d+(?:\.\d+)?))?/g, (_, c, a, b) => {
+      if (c === "H") x = +a; else if (c === "V") y = +a; else { x = +a; y = +b; }
+    });
+    const stroke = col === "g" ? "url(#pulseGold)" : "url(#pulseCyan)";
+    return `<path class="trace" d="${d}"/>
+      <path class="trace-pulse" d="${d}" pathLength="100" stroke="${stroke}" style="animation-duration:${dur}s;animation-delay:${delay}s"/>
+      <circle class="via" cx="${x}" cy="${y}" r="4" style="animation-delay:${(delay + dur * 0.6).toFixed(2)}s;animation-duration:${dur}s"/>`;
+  }).join("");
   return `<svg viewBox="-330 -360 660 660" role="img" aria-label="Cassava leaf - World Tapioca Conference 2027">
     <defs>
-      <linearGradient id="swirlGrad" x1="0" y1="0" x2="1" y2="0">
-        <stop offset="0" stop-color="#5fd3ff" stop-opacity="0"/><stop offset=".3" stop-color="#9fe6ff"/>
-        <stop offset=".7" stop-color="#ffffff"/><stop offset="1" stop-color="#5fd3ff" stop-opacity="0"/>
-      </linearGradient>
       <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
-        <feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+        <feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
       </filter>
       <filter id="leafShadow" x="-20%" y="-20%" width="140%" height="140%">
         <feDropShadow dx="0" dy="0" stdDeviation="14" flood-color="#5fd3ff" flood-opacity=".35"/>
       </filter>
       <radialGradient id="halo"><stop offset="0" stop-color="#2a63e6" stop-opacity=".4"/><stop offset="1" stop-color="#2a63e6" stop-opacity="0"/></radialGradient>
+      <linearGradient id="pulseCyan" gradientUnits="userSpaceOnUse" x1="-300" y1="-300" x2="300" y2="300">
+        <stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#7fe3ff"/>
+      </linearGradient>
+      <linearGradient id="pulseGold" gradientUnits="userSpaceOnUse" x1="-300" y1="-300" x2="300" y2="300">
+        <stop offset="0" stop-color="#fff3c4"/><stop offset="1" stop-color="#f1d98f"/>
+      </linearGradient>
+      <linearGradient id="scanFadeGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".8" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+      </linearGradient>
+      <linearGradient id="scanGlow" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#5fd3ff" stop-opacity="0"/><stop offset=".85" stop-color="#5fd3ff" stop-opacity=".45"/><stop offset="1" stop-color="#5fd3ff" stop-opacity="0"/>
+      </linearGradient>
+      <pattern id="scanGrid" width="12" height="12" patternUnits="userSpaceOnUse">
+        <path d="M12 0H0V12" fill="none" stroke="#bff1ff" stroke-width=".8"/>
+      </pattern>
+      <mask id="leafMask" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="-290" y="-345" width="580" height="580">
+        <image href="assets/img/hero-leaf.webp" x="-290" y="-345" width="580" height="580"/>
+      </mask>
+      <mask id="scanFade" maskUnits="userSpaceOnUse" x="-300" y="-140" width="600" height="140">
+        <rect x="-300" y="-140" width="600" height="140" fill="url(#scanFadeGrad)"/>
+      </mask>
     </defs>
     <circle cx="0" cy="-60" r="300" fill="url(#halo)"/>
     <g class="float">
       <image href="assets/img/hero-leaf.webp" x="-290" y="-345" width="580" height="580" filter="url(#leafShadow)"/>
-      <path class="swirl" filter="url(#glow)" d="M-300,40 C-180,-40 -40,140 80,40 S260,-120 310,-40"
-        stroke="url(#swirlGrad)" stroke-width="5" fill="none" stroke-linecap="round"/>
-      <path class="swirl" d="M-280,80 C-160,10 -20,170 100,70 S250,-80 300,-10"
-        stroke="url(#swirlGrad)" stroke-width="2" fill="none" opacity=".6" style="animation-delay:.9s"/>
+      <g class="leaf-scan" mask="url(#leafMask)" aria-hidden="true">
+        <g class="scan-band">
+          <rect x="-300" y="-140" width="600" height="140" fill="url(#scanGlow)"/>
+          <rect x="-300" y="-140" width="600" height="140" fill="url(#scanGrid)" mask="url(#scanFade)" opacity=".8"/>
+          <rect x="-300" y="-2" width="600" height="2" fill="#e6fbff" opacity=".9"/>
+        </g>
+      </g>
+      <g class="circuit" aria-hidden="true">
+        ${traces}
+        <circle class="core-ring" cx="-6" cy="-26" r="70"/>
+      </g>
     </g>
     ${sparks}
   </svg>`;
