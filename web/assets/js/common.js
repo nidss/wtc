@@ -187,8 +187,8 @@ function renderHeader(active, solid) {
   const home = active === "home" ? "" : "index.html";
   el.className = "site-header" + (solid ? " solid" : "");
   el.innerHTML = `<div class="container nav">
-    <a class="brand" href="index.html" aria-label="WTC 2027 home">${leafLogo()}
-      <span class="brand-text"><b>WTC 2027</b><small>WORLD TAPIOCA CONFERENCE</small></span></a>
+    <a class="brand brand-wordmark" href="index.html" aria-label="World Tapioca Conference 2027 home">
+      <img src="assets/img/wordmark.svg" alt="World Tapioca Conference 2027" width="647" height="194"></a>
     <ul class="nav-links">
       <li><a href="${home}#about" data-i18n="nav.about">เกี่ยวกับงาน</a></li>
       <li><a href="${home}#agenda" data-i18n="nav.agenda">กำหนดการ</a></li>

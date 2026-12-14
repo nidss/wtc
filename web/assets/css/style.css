@@ -93,6 +93,10 @@ p { margin: 0 0 1em; }
 .nav { display: flex; align-items: center; gap: 24px; }
 .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: #fff; }
 .brand svg { width: 42px; height: 42px; }
+/* โลโก้ตัวอักษรบน navbar */
+.brand-wordmark img { height: 44px; width: auto; display: block; transition: height .3s; }
+.site-header.scrolled .brand-wordmark img, .site-header.solid .brand-wordmark img { height: 38px; }
+@media (max-width: 520px) { .brand-wordmark img, .site-header.scrolled .brand-wordmark img, .site-header.solid .brand-wordmark img { height: 32px; } }
 .brand-text { font-family: var(--font-display); letter-spacing: .08em; line-height: 1.05; }
 .brand-text b { display: block; font-size: 1.15rem; }
 .brand-text small { font-size: .7rem; color: var(--gold-300); letter-spacing: .14em; }
