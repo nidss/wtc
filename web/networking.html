@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Business Networking | World Tapioca Conference 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@300;400;500;600;700&family=Anton&family=Noto+Sans+SC:wght@400;500;700&family=Oswald:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<header id="site-header"></header>
+
+<section class="page-hero">
+  <div class="container">
+    <div class="crumb"><a href="index.html">WTC 2027</a> / Business Networking</div>
+    <h1>Business Networking</h1>
+    <p data-i18n="bnp.lead">กิจกรรมเจรจาจับคู่ธุรกิจระหว่างผู้ส่งออกไทยกับผู้นำเข้าต่างประเทศ จัดขึ้นในช่วงบ่ายของวันที่ 2 สร้างโปรไฟล์ธุรกิจล่วงหน้าเพื่อให้คู่ค้าค้นหาและนัดหมายท่านได้</p>
+  </div>
+</section>
+
+<main class="section" style="padding-top:44px">
+  <div class="container">
+    <div style="text-align:center">
+      <div class="split-tabs" role="tablist">
+        <button class="on" data-view="directory" data-i18n="bnp.tabDir">ค้นหาคู่ค้า</button>
+        <button data-view="join" data-i18n="bnp.tabJoin">สร้าง / แก้ไขโปรไฟล์</button>
+      </div>
+    </div>
+
+    <!-- DIRECTORY -->
+    <section id="v-directory">
+      <div class="dir-tools">
+        <div class="field"><label for="q" class="sr-only">Search</label>
+          <input id="q" type="search" data-i18n-ph="bnp.search" placeholder="ค้นหาชื่อบริษัท สินค้า หรือคำสำคัญ"></div>
+        <div class="field"><select id="fl-country"></select></div>
+        <div class="field"><select id="fl-role"></select></div>
+        <div class="field"><select id="fl-product"></select></div>
+        <div class="field"><select id="fl-lang"></select></div>
+      </div>
+      <p class="hint" id="dir-count"></p>
+      <div class="dir-grid" id="dir"></div>
+    </section>
+
+    <!-- JOIN -->
+    <section id="v-join" style="display:none">
+      <form class="card" id="bn-form" novalidate style="max-width:900px;margin:auto">
+        <div class="alert alert-info" id="bn-banner" data-i18n="bnp.need">กรอกรหัสผู้ลงทะเบียน (เช่น WTC27-AB12CD) เพื่อดึงข้อมูลจากระบบลงทะเบียนหลักโดยอัตโนมัติ</div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="b-reg" class="req" data-i18n="bnp.regId">รหัสผู้ลงทะเบียน</label>
+            <div style="display:flex;gap:8px">
+              <input id="b-reg" name="reg" placeholder="WTC27-XXXXXX" style="text-transform:uppercase">
+              <button type="button" class="btn btn-navy btn-sm" id="b-load" data-i18n="bnp.load">ดึงข้อมูล</button>
+            </div>
+            <span class="err" data-i18n="bnp.regErr">ไม่พบรหัสผู้ลงทะเบียน</span>
+            <span class="hint"><span data-i18n="bnp.noReg">ยังไม่ได้ลงทะเบียน?</span> <a href="register.html" data-i18n="nav.register">ลงทะเบียน</a></span>
+          </div>
+          <div class="field">
+            <span class="lbl" data-i18n="bnp.from">ข้อมูลจากระบบลงทะเบียน</span>
+            <div id="b-summary" class="hint" style="padding:10px 0">-</div>
+          </div>
+        </div>
+
+        <h3 style="margin-top:24px" data-i18n="bnp.profile">โปรไฟล์ธุรกิจ</h3>
+        <div class="field">
+          <label for="b-desc" class="req" data-i18n="bnp.desc">รายละเอียดบริษัท สินค้า และกำลังการผลิต / ความต้องการซื้อ</label>
+          <textarea id="b-desc" name="desc" maxlength="800"></textarea>
+          <span class="err" data-i18n="err.req">กรุณากรอกข้อมูล</span>
+        </div>
+        <div class="field" style="margin-top:14px">
+          <label for="b-file" data-i18n="bnp.file">แนบเอกสารแนะนำบริษัท (รูปภาพหรือ PDF ไม่เกิน 5 MB)</label>
+          <input id="b-file" name="file" type="file" accept="image/*,application/pdf">
+          <span class="hint" id="b-file-name"></span>
+        </div>
+        <div class="group">
+          <span class="lbl req" data-i18n="bnp.langs">ภาษาที่ใช้ในการเจรจา</span>
+          <div class="chips" id="b-langs"></div>
+          <div class="field" data-err="langs"><span class="err" data-i18n="err.pick">กรุณาเลือกอย่างน้อย 1 รายการ</span></div>
+        </div>
+        <div class="group">
+          <span class="lbl req" data-i18n="bnp.interp">ความต้องการล่ามแปลภาษา</span>
+          <div class="chips" id="b-interp"></div>
+        </div>
+        <div class="field" style="margin-top:16px">
+          <label for="b-msg" data-i18n="bnp.msg">ข้อความแนะนำตัวถึงคู่ค้า (ถ้ามี)</label>
+          <textarea id="b-msg" name="msg" maxlength="400" style="min-height:80px"></textarea>
+        </div>
+        <div class="form-nav">
+          <span></span>
+          <button type="submit" class="btn btn-gold" data-i18n="bnp.save">บันทึกโปรไฟล์</button>
+        </div>
+      </form>
+
+      <div id="bn-done" style="display:none;max-width:900px;margin:auto">
+        <div class="alert alert-ok" id="bn-done-msg"></div>
+        <div class="email-preview">
+          <div class="email-head"><span data-i18n="mail.sim2">ตัวอย่างอีเมลยืนยันการลงทะเบียนกิจกรรม Business Networking</span><br><b>To:</b> <span id="bn-mail-to"></span></div>
+          <div class="email-body" id="bn-mail"></div>
+        </div>
+        <div style="margin-top:18px;display:flex;gap:12px;flex-wrap:wrap">
+          <button class="btn btn-navy" id="bn-view-dir" data-i18n="bn.browse">ค้นหาคู่ค้า</button>
+          <a class="btn btn-ghost" id="bn-edit" href="#" data-i18n="btn.edit">แก้ไขข้อมูล</a>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<div class="modal" id="meet-modal" role="dialog" aria-modal="true">
+  <div class="modal-box" style="max-width:520px">
+    <button class="modal-close" aria-label="Close">&times;</button>
+    <h3 data-i18n="bnp.reqTitle">ขอนัดหมายเจรจาธุรกิจ</h3>
+    <p id="meet-with" class="hint"></p>
+    <div class="field"><label for="m-slot" data-i18n="bnp.slot">ช่วงเวลาที่สะดวก (วันที่ 2)</label>
+      <select id="m-slot"><option>13:30 - 14:00</option><option>14:00 - 14:30</option><option>14:30 - 15:00</option><option>15:00 - 15:30</option><option>15:30 - 16:00</option><option>16:00 - 16:30</option></select></div>
+    <div class="field" style="margin-top:12px"><label for="m-reg" class="req" data-i18n="bnp.regId">รหัสผู้ลงทะเบียน</label><input id="m-reg" placeholder="WTC27-XXXXXX" style="text-transform:uppercase"></div>
+    <button class="btn btn-gold" id="m-send" style="margin-top:18px" data-i18n="bnp.send">ส่งคำขอนัดหมาย</button>
+  </div>
+</div>
+
+<footer id="site-footer"></footer>
+
+<script src="assets/js/i18n.js"></script>
+<script src="assets/js/common.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/networking.js"></script>
+</body>
+</html>

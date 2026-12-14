@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard เจ้าหน้าที่ | WTC 2027</title>
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@300;400;500;600;700&family=Anton&family=Noto+Sans+SC:wght@400;500;700&family=Oswald:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="dash-body">
+
+<!-- เข้าสู่ระบบ -->
+<div class="login-wrap" id="login">
+  <form class="login-card" id="login-form">
+    <a class="brand" href="index.html" id="login-brand"></a>
+    <h2 style="color:var(--navy-800);font-size:1.35rem">Dashboard Management System</h2>
+    <p class="hint">สำหรับเจ้าหน้าที่กรมการค้าต่างประเทศ</p>
+    <div class="field" style="margin-top:16px"><label for="u">บัญชีผู้ใช้ (Account)</label><input id="u" autocomplete="username"></div>
+    <div class="field" style="margin-top:12px"><label for="p">รหัสผ่าน (Password)</label><input id="p" type="password" autocomplete="current-password"></div>
+    <div class="alert alert-warn" id="login-err" style="display:none;margin-top:12px">บัญชีผู้ใช้หรือรหัสผ่านไม่ถูกต้อง</div>
+    <button class="btn btn-gold" style="width:100%;margin-top:20px">เข้าสู่ระบบ</button>
+    <p class="hint" style="margin-top:14px">บัญชีสาธิต: <b>admin</b> / <b>wtc2027</b> (ระบบจริงต้องใช้การยืนยันตัวตนฝั่งเซิร์ฟเวอร์)</p>
+  </form>
+</div>
+
+<!-- Dashboard -->
+<div class="dash" id="dash" style="display:none">
+  <aside class="dash-side">
+    <a class="brand" href="index.html" id="side-brand"></a>
+    <nav>
+      <button class="on" data-v="overview">ภาพรวม</button>
+      <button data-v="regs">ผู้ลงทะเบียน</button>
+      <button data-v="bn">Business Networking</button>
+      <button data-v="log">การแจ้งเตือน / การแก้ไข</button>
+      <button id="logout">ออกจากระบบ</button>
+    </nav>
+  </aside>
+  <main class="dash-main">
+    <div class="dash-top">
+      <h1 id="dash-title">ภาพรวมการลงทะเบียน</h1>
+      <div style="display:flex;gap:8px;flex-wrap:wrap" class="no-print">
+        <button class="btn btn-ghost btn-sm" id="seed">สร้างข้อมูลตัวอย่าง</button>
+        <button class="btn btn-ghost btn-sm" id="clear">ล้างข้อมูลทั้งหมด</button>
+        <button class="btn btn-navy btn-sm" id="exp-xls">ดาวน์โหลด Excel</button>
+        <button class="btn btn-gold btn-sm" onclick="window.print()">ดาวน์โหลด PDF</button>
+      </div>
+    </div>
+
+    <section class="dash-view on" id="v-overview">
+      <div class="kpis" id="kpis"></div>
+      <div class="panels">
+        <div class="panel"><h3>ประเภทผู้เข้าร่วม</h3><div id="ch-type"></div></div>
+        <div class="panel"><h3>กิจกรรมที่ลงทะเบียน</h3><div id="ch-acts"></div></div>
+        <div class="panel"><h3>ประเทศ (10 อันดับแรก)</h3><div id="ch-country"></div></div>
+        <div class="panel"><h3>สินค้าที่สนใจ (ผู้ประกอบการ)</h3><div id="ch-prod"></div></div>
+      </div>
+    </section>
+
+    <section class="dash-view" id="v-regs">
+      <div class="table-wrap">
+        <div class="table-tools">
+          <input id="t-q" type="search" placeholder="ค้นหาชื่อ อีเมล หน่วยงาน รหัส">
+          <select id="t-type"></select>
+          <select id="t-act"></select>
+          <span class="hint" id="t-count"></span>
+        </div>
+        <table class="data"><thead><tr>
+          <th>รหัส</th><th>ชื่อ - นามสกุล</th><th>หน่วยงาน</th><th>ประเทศ</th><th>ประเภท</th><th>กิจกรรม</th><th>อีเมล / โทร</th><th>ลงทะเบียนเมื่อ</th><th>เช็กอิน</th>
+        </tr></thead><tbody id="t-body"></tbody></table>
+      </div>
+    </section>
+
+    <section class="dash-view" id="v-bn">
+      <div class="kpis" id="bn-kpis"></div>
+      <div class="table-wrap" style="margin-bottom:20px">
+        <div class="table-tools"><b>โปรไฟล์ธุรกิจ</b></div>
+        <table class="data"><thead><tr><th>รหัส</th><th>บริษัท</th><th>ประเทศ</th><th>บทบาท</th><th>สินค้า</th><th>ภาษา / ล่าม</th><th>ไฟล์แนบ</th><th>อัปเดต</th></tr></thead><tbody id="bn-body"></tbody></table>
+      </div>
+      <div class="table-wrap">
+        <div class="table-tools"><b>คำขอนัดหมายเจรจา</b></div>
+        <table class="data"><thead><tr><th>จาก (รหัส)</th><th>ถึงบริษัท</th><th>ช่วงเวลา</th><th>ส่งเมื่อ</th></tr></thead><tbody id="meet-body"></tbody></table>
+      </div>
+    </section>
+
+    <section class="dash-view" id="v-log">
+      <div class="panel"><h3>บันทึกการลงทะเบียนและการแก้ไขข้อมูล (แจ้งเตือนเจ้าหน้าที่แบบเรียลไทม์)</h3><div id="log"></div></div>
+    </section>
+  </main>
+</div>
+
+<script src="assets/js/i18n.js"></script>
+<script src="assets/js/common.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/admin.js"></script>
+</body>
+</html>
