@@ -632,11 +632,11 @@ table.data tr:hover td { background: #f8f9fe; }
 }
 
 /* โลโก้หน่วยงานใน hero */
-.hero-logos {
-  display: inline-flex; align-items: center; gap: 18px; margin-bottom: 22px;
-  background: #fff; padding: 10px 22px; border-radius: 16px;
-  box-shadow: 0 12px 30px -14px rgba(0, 0, 0, .55);
-}
-.hero-logos img { height: 64px; width: auto; }
-.hero-logos-sep { width: 1px; align-self: stretch; background: #d7dcee; }
-@media (max-width: 520px) { .hero-logos img { height: 48px; } .hero-logos { gap: 12px; padding: 8px 16px; } }
+.hero-logos { display: inline-flex; align-items: center; gap: 22px; margin-bottom: 22px; }
+.hero-logos img { height: 72px; width: auto; }
+/* กระทรวงพาณิชย์: คงสีจริง (รักษาตราสัญลักษณ์) เพิ่มขอบเรืองแสงให้เด่นบนพื้นน้ำเงิน */
+.hero-logos .logo-moc { filter: drop-shadow(0 0 1px rgba(255, 255, 255, .9)) drop-shadow(0 0 10px rgba(255, 255, 255, .35)); }
+/* กรมการค้าต่างประเทศ: โลโก้สีเดียว ปรับเป็นสีขาว */
+.hero-logos .logo-dft { filter: brightness(0) invert(1); }
+.hero-logos-sep { width: 1px; align-self: stretch; background: rgba(255, 255, 255, .45); }
+@media (max-width: 520px) { .hero-logos img { height: 52px; } .hero-logos { gap: 14px; } }
