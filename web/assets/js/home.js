@@ -168,7 +168,9 @@ document.addEventListener("DOMContentLoaded", () => {
 (function () {
   if (!window.CursorGrid) return;
   /* ไม่แสดงเส้นตาราง (gridOpacity, maxOpacity, spotlight = 0) เหลือเพียงช่องเรืองแสงจาง ๆ ตามเมาส์ */
-  var base = { cellSize: 56, radius: 150, gridOpacity: 0, maxOpacity: 0, spotlight: 0, cellGap: 3, cellRadius: 8, edgeFade: 0.12, intro: false, clickPulse: false };
+  var base = { cellSize: 56, radius: 150, gridOpacity: 0, maxOpacity: 0, spotlight: 0, cellGap: 3, cellRadius: 8, edgeFade: 0.12, intro: false, clickPulse: false,
+    /* การ์ดที่ไม่ให้เอฟเฟกต์ทะลุ */
+    exclude: '.act, .step, .fact, .obj, .zone, .news-card, .travel-card, .map-card, .exhibitor-list, .tabs button, .btn' };
   var themes = {
     dark: { color: '#dcb866', fillOpacity: 0.14 },
     light: { color: '#1b3fae', fillOpacity: 0.06 },

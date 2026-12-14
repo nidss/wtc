@@ -46,6 +46,9 @@ uniform float uSpotlight;
 uniform float uPresence;
 uniform float uEdgeFade;
 uniform float uReveal;
+uniform vec4 uMask[24];
+uniform int uMaskCount;
+uniform float uMaskRadius;
 
 out vec4 outColor;
 
@@ -140,6 +143,19 @@ void main() {
   litAlpha *= fade;
   fillAlpha *= fade;
 
+  /* ส่วนที่ทับการ์ด (ตามตัวเลือก exclude) ไม่ให้เอฟเฟกต์แสดงทะลุ */
+  float keep = 1.0;
+  for (int i = 0; i < 24; i++) {
+    if (i >= uMaskCount) break;
+    vec4 m = uMask[i];
+    vec2 hs = m.zw * 0.5;
+    float d = roundBox(pos - (m.xy + hs), hs, min(uMaskRadius, min(hs.x, hs.y)));
+    keep = min(keep, clamp(d + 0.5, 0.0, 1.0));
+  }
+  litAlpha *= keep;
+  fillAlpha *= keep;
+  gridAlpha *= keep;
+
   float cellAlpha = clamp(max(litAlpha, fillAlpha), 0.0, 1.0);
   float alpha = cellAlpha + gridAlpha * (1.0 - cellAlpha);
   vec3 premul = uColor * cellAlpha + uGridColor * gridAlpha * (1.0 - cellAlpha);
@@ -214,7 +230,8 @@ void main() {
       ambient: clamp(o('ambient', 0), 0, 1),
       edgeFade: clamp(o('edgeFade', 0.2), 0, 0.5),
       intro: o('intro', true),
-      dpr: o('dpr', 0)
+      dpr: o('dpr', 0),
+      exclude: o('exclude', '')
     };
 
     var canvas = document.createElement('canvas');
@@ -329,8 +346,31 @@ void main() {
       dirty = true;
     }
 
+    /* ตำแหน่งการ์ดที่ต้องเว้น (หน่วย device pixel เทียบกับ container) วัดใหม่ทุกเฟรม
+       เพื่อให้ตรงแม้การ์ดกำลังเลื่อนเข้ามาหรือถูกสร้างใหม่ */
+    var maskData = new Float32Array(24 * 4);
+    var maskRadius = 0;
+    function measureMask() {
+      if (!s.exclude) return 0;
+      var base = container.getBoundingClientRect();
+      var els = container.querySelectorAll(s.exclude);
+      var n = 0, r = view.ratio;
+      for (var i = 0; i < els.length && n < 24; i++) {
+        var b = els[i].getBoundingClientRect();
+        if (!b.width || !b.height) continue;
+        maskData[n * 4] = (b.left - base.left) * r;
+        maskData[n * 4 + 1] = (b.top - base.top) * r;
+        maskData[n * 4 + 2] = b.width * r;
+        maskData[n * 4 + 3] = b.height * r;
+        if (n === 0) maskRadius = (parseFloat(getComputedStyle(els[i]).borderTopLeftRadius) || 0) * r;
+        n++;
+      }
+      return n;
+    }
+
     function draw() {
       var ratio = view.ratio;
+      var maskCount = measureMask();
       gl.viewport(0, 0, canvas.width, canvas.height);
       gl.clearColor(0, 0, 0, 0);
       gl.clear(gl.COLOR_BUFFER_BIT);
@@ -364,6 +404,8 @@ void main() {
       gl.uniform1f(u.uSpotlight, s.spotlight);
       gl.uniform1f(u.uPresence, presence);
       gl.uniform1f(u.uEdgeFade, s.edgeFade);
+      gl.uniform1i(u.uMaskCount, maskCount);
+      if (maskCount) { gl.uniform4fv(u['uMask[0]'], maskData); gl.uniform1f(u.uMaskRadius, maskRadius); }
       gl.uniform1f(u.uReveal, introClock >= 1 ? 1 : 1 - Math.pow(1 - introClock, 2.2));
       gl.drawArrays(gl.TRIANGLES, 0, 3);
       gl.bindVertexArray(null);
