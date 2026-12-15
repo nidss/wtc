@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" href="assets/img/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="assets/img/favicon-64.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>เช็กอินหน้างาน | WTC 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@300;400;500;600;700&family=Anton&family=Oswald:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="ci-body">
+
+<!-- ต้องเข้าสู่ระบบเจ้าหน้าที่ก่อน -->
+<div class="login-wrap" id="ci-locked" style="display:none">
+  <div class="login-card">
+    <h2 style="color:var(--navy-800);font-size:1.35rem">เช็กอินหน้างาน</h2>
+    <p class="hint">สำหรับเจ้าหน้าที่จุดลงทะเบียน กรุณาเข้าสู่ระบบ Dashboard ก่อน</p>
+    <a class="btn btn-gold" style="width:100%;margin-top:18px" href="admin.html?next=checkin.html">เข้าสู่ระบบเจ้าหน้าที่</a>
+  </div>
+</div>
+
+<div class="ci-app" id="ci-app" style="display:none">
+  <header class="ci-top">
+    <a class="brand" href="admin.html" id="ci-brand" aria-label="กลับไป Dashboard"></a>
+    <div class="ci-act">
+      <label for="ci-act">กิจกรรม</label>
+      <select id="ci-act"></select>
+    </div>
+    <span class="ci-live" id="ci-live" title="อัปเดตอัตโนมัติเมื่อมีการเช็กอินจากเครื่องอื่นในเบราว์เซอร์นี้">● เชื่อมต่อฐานข้อมูล</span>
+    <a class="btn btn-ghost btn-sm ci-back" href="admin.html">Dashboard</a>
+  </header>
+
+  <main class="ci-main">
+    <section class="ci-scan">
+      <div class="ci-cam" id="ci-cam">
+        <video id="ci-video" playsinline muted></video>
+        <canvas id="ci-canvas" hidden></canvas>
+        <div class="ci-frame" aria-hidden="true"><i></i><i></i><i></i><i></i><span class="ci-laser"></span></div>
+        <div class="ci-cam-msg" id="ci-cam-msg">
+          <p>กดปุ่มด้านล่างเพื่อเปิดกล้อง แล้วหันกล้องไปที่ QR Code บน E-Ticket</p>
+        </div>
+      </div>
+      <div class="ci-cam-bar">
+        <button class="btn btn-gold" id="ci-cam-btn">เปิดกล้องสแกน</button>
+        <select id="ci-cam-sel" aria-label="เลือกกล้อง" hidden></select>
+      </div>
+      <form class="ci-manual" id="ci-manual">
+        <label for="ci-code">หรือกรอกรหัสผู้ลงทะเบียน</label>
+        <div><input id="ci-code" placeholder="เช่น WTC27-AB12CD" autocomplete="off" autocapitalize="characters"><button class="btn btn-navy">เช็กอิน</button></div>
+      </form>
+    </section>
+
+    <section class="ci-side">
+      <div class="ci-result idle" id="ci-result" role="status" aria-live="assertive">
+        <div class="ci-res-ic" aria-hidden="true">⌁</div>
+        <div><h2>พร้อมสแกน</h2><p>ผลการตรวจสอบจะแสดงที่นี่</p></div>
+      </div>
+      <div class="ci-stats">
+        <div><span>เช็กอินแล้ว</span><b id="ci-done">0</b></div>
+        <div><span>ลงทะเบียน</span><b id="ci-total">0</b></div>
+        <div><span>ยังไม่มา</span><b id="ci-left">0</b></div>
+      </div>
+      <div class="ci-progress"><i id="ci-bar"></i></div>
+      <div class="ci-recent">
+        <h3>เช็กอินล่าสุด <small class="hint" id="ci-recent-n"></small></h3>
+        <ol id="ci-list"></ol>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script src="assets/js/i18n.js"></script>
+<script src="assets/js/common.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/vendor/jsQR.min.js" defer></script>
+<script src="assets/js/checkin.js"></script>
+</body>
+</html>

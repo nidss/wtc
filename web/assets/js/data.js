@@ -197,6 +197,16 @@ const AGENDA = [
   },
 ];
 /* ส่วนที่แสดงต่อสาธารณะ: ไม่รวมกิจกรรม/กำหนดการเฉพาะคณะผู้แทนต่างประเทศ (vip) */
+/* ---------------- เนื้อหาที่เจ้าหน้าที่แก้ไขผ่านระบบ CMS (หน้า Admin) ----------------
+   ค่าที่บันทึกใน localStorage "wtc27_cms" จะแทนค่าตั้งต้นในไฟล์นี้: กำหนดการ ข่าว และข้อมูลติดต่อ */
+const CMS_DEFAULT = { agenda: JSON.parse(JSON.stringify(AGENDA)) };
+(function applyCms() {
+  const cms = Store.get("wtc27_cms", null);
+  if (!cms) return;
+  if (Array.isArray(cms.agenda)) AGENDA.splice(0, AGENDA.length, ...cms.agenda);
+  if (cms.config) Object.assign(WTC_CONFIG, cms.config);
+})();
+
 const PUBLIC_ACTS = ACTIVITIES.filter((a) => !a.vip);
 const PUBLIC_AGENDA = AGENDA.filter((d) => !d.vip).map((d) => ({ ...d, items: d.items.filter((it) => !it.vip) }));
 
@@ -303,3 +313,10 @@ const PARTNERS = [
   { th: "กรมทรัพย์สินทางปัญญา", en: "Department of Intellectual Property", zh: "知识产权厅" },
   { th: "มจธ.", en: "KMUTT", zh: "吞武里先皇理工大学" },
 ];
+
+/* ข่าวจาก CMS (ประกาศไว้หลัง NEWS) */
+const NEWS_DEFAULT = JSON.parse(JSON.stringify(NEWS));
+(function applyCmsNews() {
+  const cms = Store.get("wtc27_cms", null);
+  if (cms && Array.isArray(cms.news)) NEWS.splice(0, NEWS.length, ...cms.news);
+})();

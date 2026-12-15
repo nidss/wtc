@@ -106,19 +106,21 @@ function renderExhibitors() {
 }
 
 function renderNews() {
-  document.getElementById("news-list").innerHTML = NEWS.map((n) => `
+  // หน้าแรกแสดง 3 ข่าวแรกตามลำดับที่เจ้าหน้าที่จัดใน CMS
+  document.getElementById("news-list").innerHTML = NEWS.slice(0, 3).map((n) => `
     <article class="news-card reveal in">
       <div class="news-thumb">
-        <img src="assets/img/news/${n.cover}" alt="" width="1280" height="720" loading="lazy">
+        ${n.coverFile ? `<img data-file="${esc(n.coverFile)}" alt="" width="1280" height="720">` : `<img src="assets/img/news/${esc(n.cover || "registration.webp")}" alt="" width="1280" height="720" loading="lazy">`}
         <span class="cat">${tr(n.cat)}</span>
       </div>
       <div class="news-body">
         <time>${new Date(n.date).toLocaleDateString(LANG === "th" ? "th-TH" : LANG === "zh" ? "zh-CN" : "en-GB", { dateStyle: "long" })}</time>
         <h4>${tr(n.t)}</h4>
         <p>${tr(n.d)}</p>
-        <span class="hint">${tr({ th: "* ข่าวตัวอย่าง", en: "* Sample news", zh: "* 示例新闻" })}</span>
+        ${n.cms ? "" : `<span class="hint">${tr({ th: "* ข่าวตัวอย่าง", en: "* Sample news", zh: "* 示例新闻" })}</span>`}
       </div>
     </article>`).join("");
+  hydrateFiles(document.getElementById("news-list"));
 }
 
 function renderPartners() {

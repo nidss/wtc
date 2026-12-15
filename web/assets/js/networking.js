@@ -127,11 +127,13 @@ function renderDir() {
       <div class="tags">${p.roles.map((r) => `<span class="tag g">${esc(tr(BIZ_ROLES.find((o) => o.id === r)))}</span>`).join("")}${lbl(PRODUCTS, p.products)}</div>
       <p>${esc(p.desc)}</p>
       <div class="hint">${esc(t("bnp.langs", "ภาษาที่ใช้ในการเจรจา"))}: ${esc(p.langs.map((l) => tr(LANGS_SPOKEN.find((o) => o.id === l))).join(", "))}</div>
+      ${p.fileId ? `<a class="biz-file" data-file-link="${esc(p.fileId)}" target="_blank" rel="noopener">📎 ${esc(t("bnp.viewFile", "ดูเอกสารแนะนำบริษัท"))}</a>` : ""}
       ${p.mine ? "" : `<button class="btn btn-navy btn-sm" data-meet="${p.id}">${esc(t("bnp.reqTitle", "ขอนัดหมายเจรจาธุรกิจ"))}</button>`}
     </article>`;
   }).join("") : `<div class="empty">${esc(t("bnp.none", "ไม่พบคู่ค้าที่ตรงกับเงื่อนไข"))}</div>`;
 
   document.querySelectorAll("[data-meet]").forEach((b) => b.addEventListener("click", () => openMeet(b.dataset.meet)));
+  hydrateFiles(document.getElementById("dir"));
 }
 
 /* ---------- นัดหมาย ---------- */
@@ -185,7 +187,7 @@ function loadReg(silent) {
   return r;
 }
 
-function saveBn(e) {
+async function saveBn(e) {
   e.preventDefault();
   const r = loadReg(false);
   const desc = document.getElementById("b-desc").value.trim();
@@ -195,12 +197,21 @@ function saveBn(e) {
   if (!r || !desc || !langs.length) return;
   const file = document.getElementById("b-file").files[0];
   if (file && file.size > 5 * 1024 * 1024) { alert("Max 5 MB"); return; }
+  // เก็บตัวไฟล์จริงไว้ใน FileStore (เจ้าหน้าที่เปิดดูและดาวน์โหลดได้จากหน้า Admin)
+  let fileId = editingBn ? editingBn.fileId || "" : "";
+  if (file) {
+    try {
+      const nid = await FileStore.put(file, { source: "networking", owner: `${r.id} · ${r.org}`, note: "เอกสารแนะนำบริษัท (Business Networking)" });
+      if (fileId) FileStore.remove(fileId);
+      fileId = nid;
+    } catch { alert("Upload failed"); return; }
+  }
   const list = Store.bn();
   const rec = {
     id: editingBn ? editingBn.id : uid("BN27"), reg: r.id, desc, langs,
     interp: (document.querySelector('input[name="interp"]:checked') || {}).value || "none",
     msg: document.getElementById("b-msg").value.trim(),
-    file: file ? file.name : (editingBn ? editingBn.file : ""),
+    file: file ? file.name : (editingBn ? editingBn.file : ""), fileId,
     updatedAt: new Date().toISOString(),
   };
   if (editingBn) {

@@ -32,6 +32,101 @@ const Store = {
   },
 };
 
+/* ---------------- เช็กอินหน้างาน ----------------
+   r.checkins = { [รหัสกิจกรรม]: เวลา ISO } และ r.checkedIn = true เมื่อเช็กอินอย่างน้อย 1 กิจกรรม
+   ประวัติการสแกนเก็บที่ "wtc27_ci" (ใหม่สุดก่อน) ใช้แสดงรายการล่าสุดและยกเลิกรายการ */
+const Checkin = {
+  of(r) { return r.checkins || (r.checkedIn ? { opening: r.updatedAt || r.createdAt } : {}); },
+  history() { return Store.get("wtc27_ci", []); },
+  // บันทึกการเช็กอิน คืนค่า { ok, code, r, at } code: ok | dup | notfound | badtoken | notreg
+  mark({ id, tok, act, method = "qr", force = false }) {
+    const list = Store.regs();
+    const r = list.find((x) => x.id.toUpperCase() === String(id || "").trim().toUpperCase());
+    if (!r) return { ok: false, code: "notfound" };
+    if (tok != null && tok !== r.token) return { ok: false, code: "badtoken", r };
+    const cis = this.of(r);
+    if (cis[act]) return { ok: false, code: "dup", r, at: cis[act] };
+    if (!r.acts.includes(act) && !force) return { ok: false, code: "notreg", r };
+    const at = new Date().toISOString();
+    r.checkins = { ...cis, [act]: at };
+    r.checkedIn = true;
+    Store.saveRegs(list);
+    const h = this.history();
+    h.unshift({ at, reg: r.id, act, method: force ? "force" : method });
+    Store.set("wtc27_ci", h.slice(0, 1000));
+    Store.log(`[CHECK-IN] ${r.id} ${fullName(r)} @ ${act}${force ? " (อนุญาตพิเศษ)" : ""}`);
+    return { ok: true, code: "ok", r, at };
+  },
+  undo(id, act) {
+    const list = Store.regs();
+    const r = list.find((x) => x.id === id);
+    if (!r) return;
+    const cis = { ...this.of(r) };
+    delete cis[act];
+    r.checkins = cis;
+    r.checkedIn = Object.keys(cis).length > 0;
+    Store.saveRegs(list);
+    Store.set("wtc27_ci", this.history().filter((h) => !(h.reg === id && h.act === act)));
+    Store.log(`[CHECK-IN] ยกเลิก ${r.id} ${fullName(r)} @ ${act}`);
+  },
+};
+
+/* ---------------- ที่เก็บไฟล์อัปโหลด (IndexedDB) ----------------
+   เก็บตัวไฟล์จริง (รูปภาพ / PDF) ไว้ในเบราว์เซอร์ เพราะ localStorage จุได้น้อยและเก็บไฟล์ไม่ได้
+   แต่ละรายการ: { id, name, type, size, blob, source, owner, note, at }
+   ระบบจริงต้องเก็บไฟล์บนเซิร์ฟเวอร์หรือ Cloud Storage */
+const FileStore = {
+  _db: null,
+  open() {
+    if (this._db) return this._db;
+    this._db = new Promise((res, rej) => {
+      const rq = indexedDB.open("wtc27_files", 1);
+      rq.onupgradeneeded = () => rq.result.createObjectStore("files", { keyPath: "id" });
+      rq.onsuccess = () => res(rq.result);
+      rq.onerror = () => rej(rq.error);
+    });
+    return this._db;
+  },
+  async _tx(mode, fn) {
+    const db = await this.open();
+    return new Promise((res, rej) => {
+      const tx = db.transaction("files", mode);
+      const out = fn(tx.objectStore("files"));
+      tx.oncomplete = () => res(out && "result" in out ? out.result : out);
+      tx.onerror = () => rej(tx.error);
+    });
+  },
+  // บันทึกไฟล์ใหม่ คืนค่า id ของไฟล์
+  async put(file, meta = {}) {
+    const rec = { id: uid("FILE"), name: file.name || "file", type: file.type || "application/octet-stream", size: file.size, blob: file, at: new Date().toISOString(), ...meta };
+    await this._tx("readwrite", (st) => st.put(rec));
+    try { localStorage.setItem("wtc27_files_rev", Date.now()); } catch { /* แจ้งแท็บอื่นว่าไฟล์เปลี่ยน */ }
+    return rec.id;
+  },
+  get(id) { return id ? this._tx("readonly", (st) => st.get(id)) : Promise.resolve(undefined); },
+  async list() { return ((await this._tx("readonly", (st) => st.getAll())) || []).sort((a, b) => b.at.localeCompare(a.at)); },
+  async remove(id) {
+    await this._tx("readwrite", (st) => st.delete(id));
+    try { localStorage.setItem("wtc27_files_rev", Date.now()); } catch { /* ไม่มีผล */ }
+  },
+  async url(id) { const f = await this.get(id); return f ? URL.createObjectURL(f.blob) : ""; },
+  async clear() { await this._tx("readwrite", (st) => st.clear()); },
+};
+// ใส่รูปจาก FileStore ให้ <img data-file="FILE-xxx"> และลิงก์ <a data-file-link="FILE-xxx">
+async function hydrateFiles(root = document) {
+  for (const el of root.querySelectorAll("img[data-file]:not([data-ok])")) {
+    el.dataset.ok = "1";
+    const u = await FileStore.url(el.dataset.file);
+    if (u) el.src = u;
+  }
+  for (const el of root.querySelectorAll("a[data-file-link]:not([data-ok])")) {
+    el.dataset.ok = "1";
+    const f = await FileStore.get(el.dataset.fileLink);
+    if (f) { el.href = URL.createObjectURL(f.blob); el.download = f.name; } else el.removeAttribute("href");
+  }
+}
+function fmtSize(n) { return n >= 1048576 ? (n / 1048576).toFixed(1) + " MB" : Math.max(1, Math.round(n / 1024)) + " KB"; }
+
 /* ---------------- ภาษา ---------------- */
 const I18N = window.I18N || { en: {}, zh: {} };
 const LANGS = ["th", "en", "zh"];

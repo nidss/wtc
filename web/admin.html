@@ -38,6 +38,9 @@
       <button data-v="regs">ผู้ลงทะเบียน</button>
       <button data-v="vip">คณะผู้แทนต่างประเทศ (VIP)</button>
       <button data-v="bn">Business Networking</button>
+      <button data-v="checkin">เช็กอินหน้างาน</button>
+      <button data-v="cms">จัดการเนื้อหา (CMS)</button>
+      <button data-v="files">คลังไฟล์</button>
       <button data-v="log">การแจ้งเตือน / การแก้ไข</button>
       <button id="logout">ออกจากระบบ</button>
     </nav>
@@ -49,7 +52,7 @@
         <button class="btn btn-ghost btn-sm" id="seed">สร้างข้อมูลตัวอย่าง</button>
         <button class="btn btn-ghost btn-sm" id="clear">ล้างข้อมูลทั้งหมด</button>
         <button class="btn btn-navy btn-sm" id="exp-xls">ดาวน์โหลด Excel</button>
-        <button class="btn btn-gold btn-sm" onclick="window.print()">ดาวน์โหลด PDF</button>
+        <button class="btn btn-gold btn-sm" id="exp-pdf">รายงาน PDF</button>
       </div>
     </div>
 
@@ -72,7 +75,7 @@
           <span class="hint" id="t-count"></span>
         </div>
         <table class="data"><thead><tr>
-          <th>รหัส</th><th>ชื่อ - นามสกุล</th><th>หน่วยงาน</th><th>ประเทศ</th><th>ประเภท</th><th>กิจกรรม</th><th>อีเมล / โทร</th><th>ลงทะเบียนเมื่อ</th><th>เช็กอิน</th>
+          <th>รหัส</th><th>ชื่อ - นามสกุล</th><th>หน่วยงาน</th><th>ประเทศ</th><th>ประเภท</th><th>กิจกรรม</th><th>อีเมล / โทร</th><th>ลงทะเบียนเมื่อ</th><th>เช็กอินแล้ว</th>
         </tr></thead><tbody id="t-body"></tbody></table>
       </div>
     </section>
@@ -106,6 +109,77 @@
       </div>
     </section>
 
+    <section class="dash-view" id="v-checkin">
+      <div class="ci-cta">
+        <div><h3>สแกน QR Code เช็กอินหน้างาน</h3><p class="hint">เปิดบนแท็บเล็ตหรือมือถือของเจ้าหน้าที่ประจำจุดลงทะเบียน เลือกกิจกรรม แล้วสแกน E-Ticket ของผู้เข้าร่วม ตัวเลขในหน้านี้อัปเดตทันทีเมื่อมีการเช็กอิน</p></div>
+        <a class="btn btn-gold" href="checkin.html">เปิดหน้าสแกน QR Code</a>
+      </div>
+      <div class="kpis" id="ci-kpis"></div>
+      <div class="table-wrap" style="margin-bottom:20px">
+        <div class="table-tools"><b>สรุปการเช็กอินรายกิจกรรม</b><span class="hint" id="ci-live"></span></div>
+        <table class="data"><thead><tr><th>กิจกรรม</th><th>วันที่</th><th>ลงทะเบียน</th><th>เช็กอินแล้ว</th><th>ยังไม่มา</th><th style="width:30%">ความคืบหน้า</th></tr></thead><tbody id="ci-body"></tbody></table>
+      </div>
+      <div class="table-wrap">
+        <div class="table-tools"><b>เช็กอินล่าสุด</b></div>
+        <table class="data"><thead><tr><th>เวลา</th><th>รหัส</th><th>ชื่อ - นามสกุล</th><th>หน่วยงาน</th><th>กิจกรรม</th><th>วิธี</th></tr></thead><tbody id="ci-recent"></tbody></table>
+      </div>
+    </section>
+
+    <section class="dash-view" id="v-cms">
+      <div class="cms-tabs" role="tablist">
+        <button class="on" data-cms="news">ข่าวสาร</button>
+        <button data-cms="agenda">กำหนดการ</button>
+        <button data-cms="config">ข้อมูลงานและการติดต่อ</button>
+      </div>
+      <div class="cms-pane on" id="cms-news">
+        <div class="table-wrap">
+          <div class="table-tools"><b>ข่าวสารบนหน้าแรก</b><span class="hint" id="cms-news-count"></span><span class="hint">· หน้าแรกแสดง 3 ข่าวแรกในรายการ</span><span style="flex:1"></span>
+            <button class="btn btn-ghost btn-sm" id="cms-news-reset">คืนค่าข่าวเริ่มต้น</button>
+            <button class="btn btn-gold btn-sm" id="cms-news-add">+ เพิ่มข่าว</button></div>
+          <table class="data"><thead><tr><th style="width:120px">ภาพปก</th><th>วันที่</th><th>หมวด</th><th>หัวข้อข่าว</th><th>ภาษา</th><th></th></tr></thead><tbody id="cms-news-body"></tbody></table>
+        </div>
+      </div>
+      <div class="cms-pane" id="cms-agenda">
+        <div class="table-wrap">
+          <div class="table-tools"><b>กำหนดการ</b><select id="cms-day"></select><span class="hint">รายการที่ทำเครื่องหมาย VIP จะไม่แสดงบนหน้าเว็บสาธารณะ</span><span style="flex:1"></span>
+            <button class="btn btn-ghost btn-sm" id="cms-ag-reset">คืนค่ากำหนดการเริ่มต้น</button>
+            <button class="btn btn-ghost btn-sm" id="cms-ag-add">+ เพิ่มรายการ</button>
+            <button class="btn btn-gold btn-sm" id="cms-ag-save">บันทึกกำหนดการ</button></div>
+          <div id="cms-ag-day" class="cms-ag-day"></div>
+          <div id="cms-ag-list"></div>
+        </div>
+      </div>
+      <div class="cms-pane" id="cms-config">
+        <form class="panel cms-config" id="cms-config-form">
+          <h3>ข้อมูลงานและการติดต่อ (แสดงในนับถอยหลังและส่วนท้ายของทุกหน้า)</h3>
+          <div class="cms-grid">
+            <div class="field"><label for="cf-start">วันและเวลาเริ่มงาน (ใช้กับนับถอยหลัง)</label><input id="cf-start" type="datetime-local" required></div>
+            <div class="field"><label for="cf-quota">จำนวนที่นั่ง Field Trip</label><input id="cf-quota" type="number" min="1" required></div>
+            <div class="field"><label for="cf-phone">โทรศัพท์</label><input id="cf-phone" required></div>
+            <div class="field"><label for="cf-fax">โทรสาร</label><input id="cf-fax"></div>
+            <div class="field"><label for="cf-email">อีเมล</label><input id="cf-email" type="email" required></div>
+            <div class="field"><label for="cf-hotline">สายด่วน</label><input id="cf-hotline"></div>
+          </div>
+          <div class="vip-actions"><button type="button" class="btn btn-ghost" id="cf-reset">คืนค่าเริ่มต้น</button><button class="btn btn-navy">บันทึก</button></div>
+        </form>
+      </div>
+    </section>
+
+    <section class="dash-view" id="v-files">
+      <div class="kpis" id="file-kpis"></div>
+      <div class="table-wrap">
+        <div class="table-tools">
+          <input id="file-q" type="search" placeholder="ค้นหาชื่อไฟล์ เจ้าของ">
+          <select id="file-src"><option value="">ทุกแหล่งที่มา</option><option value="networking">Business Networking</option><option value="cms">ภาพข่าว (CMS)</option><option value="staff">เอกสารเจ้าหน้าที่</option></select>
+          <span class="hint" id="file-count"></span>
+          <label class="btn btn-gold btn-sm no-print" for="file-up">+ อัปโหลดไฟล์</label>
+          <input id="file-up" type="file" accept="image/*,application/pdf" multiple hidden>
+        </div>
+        <table class="data"><thead><tr><th style="width:86px">ตัวอย่าง</th><th>ชื่อไฟล์</th><th>แหล่งที่มา / เจ้าของ</th><th>ขนาด</th><th>อัปโหลดเมื่อ</th><th class="no-print"></th></tr></thead><tbody id="file-body"></tbody></table>
+      </div>
+      <p class="hint" style="margin-top:12px">รองรับรูปภาพและ PDF ไม่เกิน 5 MB ต่อไฟล์ · ต้นแบบนี้เก็บไฟล์ในเบราว์เซอร์ (IndexedDB) ระบบจริงต้องเก็บบนเซิร์ฟเวอร์หรือ Cloud Storage</p>
+    </section>
+
     <section class="dash-view" id="v-log">
       <div class="panel"><h3>บันทึกการลงทะเบียนและการแก้ไขข้อมูล (แจ้งเตือนเจ้าหน้าที่แบบเรียลไทม์)</h3><div id="log"></div></div>
     </section>
@@ -125,10 +199,39 @@
   </form>
 </div>
 
+<!-- แบบฟอร์มข่าว (CMS) -->
+<div class="modal" id="news-modal" role="dialog" aria-modal="true" aria-labelledby="news-modal-title">
+  <form class="modal-box vip-box" id="news-form" novalidate>
+    <button type="button" class="modal-close" data-nclose aria-label="ปิด">&times;</button>
+    <h3 id="news-modal-title">เพิ่มข่าว</h3>
+    <div class="cms-grid">
+      <div class="field"><label for="n-date">วันที่</label><input id="n-date" type="date" required></div>
+      <div class="field"><label for="n-cover">ภาพปก (รูปภาพ ไม่เกิน 5 MB)</label><input id="n-cover" type="file" accept="image/*"><img id="n-cover-prev" class="cms-cover-prev" alt=""></div>
+    </div>
+    <div id="news-langs"></div>
+    <div class="vip-actions">
+      <button type="button" class="btn btn-ghost" data-nclose>ยกเลิก</button>
+      <button type="submit" class="btn btn-navy">บันทึกและเผยแพร่</button>
+    </div>
+  </form>
+</div>
+
+<!-- เลือกรายงาน PDF -->
+<div class="modal" id="rep-modal" role="dialog" aria-modal="true" aria-labelledby="rep-title">
+  <div class="modal-box" style="max-width:560px">
+    <button type="button" class="modal-close" data-rclose aria-label="ปิด">&times;</button>
+    <h3 id="rep-title">ดาวน์โหลดรายงาน PDF</h3>
+    <p class="hint">เลือกรายงาน ระบบจะเปิดหน้าต่างพิมพ์ ให้เลือกปลายทาง “บันทึกเป็น PDF” (Save as PDF)</p>
+    <div class="rep-list" id="rep-list"></div>
+  </div>
+</div>
+
 <script src="assets/js/i18n.js"></script>
 <script src="assets/js/common.js"></script>
 <script src="assets/js/data.js"></script>
 <script src="assets/js/admin.js"></script>
 <script src="assets/js/admin-vip.js"></script>
+<script src="assets/js/admin-cms.js"></script>
+<script src="assets/js/admin-report.js"></script>
 </body>
 </html>

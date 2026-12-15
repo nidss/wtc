@@ -13,13 +13,30 @@ function login(e) {
   e.preventDefault();
   const ok = document.getElementById("u").value === "admin" && document.getElementById("p").value === "wtc2027";
   document.getElementById("login-err").style.display = ok ? "none" : "block";
-  if (ok) { sessionStorage.setItem("wtc27_admin", "1"); openDash(); }
+  if (ok) {
+    sessionStorage.setItem("wtc27_admin", "1");
+    // กลับไปหน้าที่ขอเข้าสู่ระบบ (เช่น หน้าสแกนเช็กอิน)
+    const next = new URLSearchParams(location.search).get("next");
+    if (next && /^[a-z-]+\.html$/.test(next)) { location.href = next; return; }
+    openDash();
+  }
 }
 function openDash() {
   document.getElementById("login").style.display = "none";
   document.getElementById("dash").style.display = "grid";
   autoSeed();
+  migrateSamples();
   render();
+}
+/* เบราว์เซอร์ที่มีข้อมูลตัวอย่างชุดเก่า: เติมไฟล์ PDF ตัวอย่างและประวัติเช็กอินให้ครบ */
+function migrateSamples() {
+  const regs = Store.regs();
+  const miss = Store.bn().filter((p) => p.file && !p.fileId && /\(Sample\)$/.test((regs.find((r) => r.id === p.reg) || {}).org || ""));
+  if (miss.length && !seedingFiles) seedFiles(miss, regs);
+  if (!localStorage.getItem("wtc27_ci")) {
+    const h = regs.flatMap((r) => Object.entries(Checkin.of(r)).map(([act, at]) => ({ at, reg: r.id, act, method: "manual" })));
+    Store.set("wtc27_ci", h.sort((x, y) => y.at.localeCompare(x.at)));
+  }
 }
 
 /* ---------- กราฟแท่ง ---------- */
@@ -74,16 +91,42 @@ function renderRegs() {
     <td>${r.acts.map((a) => `<span class="badge g">${esc(L(ACTIVITIES, a).replace(/\s*\(.*\)/, ""))}</span>`).join(" ")}</td>
     <td>${esc(r.email)}<br><small class="hint">${esc(r.phone)}</small></td>
     <td><small>${esc(fmtDate(r.createdAt))}</small></td>
-    <td><button class="btn btn-sm ${r.checkedIn ? "btn-gold" : "btn-ghost"}" data-ci="${r.id}">${r.checkedIn ? "เช็กอินแล้ว" : "เช็กอิน"}</button></td>
+    <td>${ciCell(r)}</td>
   </tr>`).join("") || `<tr><td colspan="9" class="hint" style="text-align:center;padding:30px">ไม่มีข้อมูล</td></tr>`;
-  document.querySelectorAll("[data-ci]").forEach((b) => b.addEventListener("click", () => {
-    const list2 = Store.regs();
-    const r = list2.find((x) => x.id === b.dataset.ci);
-    r.checkedIn = !r.checkedIn;
-    Store.saveRegs(list2);
-    Store.log(`[CHECK-IN] ${r.id} ${fullName(r)} = ${r.checkedIn ? "YES" : "NO"}`);
-    renderRegs();
-  }));
+}
+const actShort = (id) => L(ACTIVITIES, id).replace(/\s*\(.*\)/, "");
+function ciCell(r) {
+  const cis = Checkin.of(r);
+  const done = r.acts.filter((a) => cis[a]);
+  return done.length ? `<span class="badge ok">${done.length}/${r.acts.length} กิจกรรม</span><br><small class="hint">${esc(done.map(actShort).join(", "))}</small>` : `<span class="hint">-</span>`;
+}
+
+/* ---------- เช็กอินหน้างาน (สรุปรายกิจกรรม อัปเดตเรียลไทม์) ---------- */
+function renderCheckin() {
+  const regs = Store.regs();
+  const hist = Checkin.history();
+  const any = regs.filter((r) => Object.keys(Checkin.of(r)).length).length;
+  const today = new Date().toISOString().slice(0, 10);
+  const total = regs.reduce((n, r) => n + r.acts.length, 0);
+  const done = regs.reduce((n, r) => n + r.acts.filter((a) => Checkin.of(r)[a]).length, 0);
+  document.getElementById("ci-kpis").innerHTML = `
+    <div class="kpi"><span>ผู้เข้าร่วมที่มาแล้ว</span><b>${any}</b><small>จาก ${regs.length} คน</small></div>
+    <div class="kpi"><span>เช็กอินรวมทุกกิจกรรม</span><b>${done}</b><small>จาก ${total} สิทธิ์ (${total ? Math.round((done / total) * 100) : 0}%)</small></div>
+    <div class="kpi"><span>สแกนวันนี้</span><b>${hist.filter((h) => h.at.slice(0, 10) === today).length}</b><small>ครั้ง</small></div>
+    <div class="kpi"><span>สแกนล่าสุด</span><b style="font-size:1.4rem">${hist[0] ? esc(new Date(hist[0].at).toLocaleTimeString("th-TH", { timeStyle: "short" })) : "-"}</b><small>${hist[0] ? esc(actShort(hist[0].act)) : "ยังไม่มีการสแกน"}</small></div>`;
+  document.getElementById("ci-body").innerHTML = PUBLIC_ACTS.map((a) => {
+    const reg = regs.filter((r) => r.acts.includes(a.id));
+    const ci = reg.filter((r) => Checkin.of(r)[a.id]).length;
+    const pct = reg.length ? Math.round((ci / reg.length) * 100) : 0;
+    return `<tr><td><b>${esc(actShort(a.id))}</b></td><td>วันที่ ${a.day}</td><td>${reg.length}</td><td><b>${ci}</b></td><td>${reg.length - ci}</td>
+      <td><div class="bar"><i style="width:${pct}%"></i></div><small class="hint">${pct}%</small></td></tr>`;
+  }).join("");
+  document.getElementById("ci-live").textContent = `● อัปเดตล่าสุด ${new Date().toLocaleTimeString("th-TH")}`;
+  const M = { qr: "สแกน QR", manual: "กรอกรหัส", force: "อนุญาตพิเศษ" };
+  document.getElementById("ci-recent").innerHTML = hist.slice(0, 15).map((h) => {
+    const r = regs.find((x) => x.id === h.reg) || {};
+    return `<tr><td><small>${esc(fmtDate(h.at))}</small></td><td><b>${esc(h.reg)}</b></td><td>${esc(r.id ? fullName(r) : "-")}</td><td>${esc(r.org || "-")}</td><td><span class="badge g">${esc(actShort(h.act))}</span></td><td><small>${esc(M[h.method] || h.method)}</small></td></tr>`;
+  }).join("") || `<tr><td colspan="6" class="hint" style="text-align:center;padding:30px">ยังไม่มีการเช็กอิน</td></tr>`;
 }
 
 /* ---------- Business Networking ---------- */
@@ -105,11 +148,12 @@ function renderBn() {
     <td>${esc(p.r.org)}</td><td>${esc(p.r.country)}</td>
     <td>${esc(LS(BIZ_ROLES, p.r.role))}</td><td>${esc(LS(PRODUCTS, p.r.products))}</td>
     <td>${esc(LS(LANGS_SPOKEN, p.langs))}<br><small class="hint">${esc(L(INTERPRETER, p.interp))}</small></td>
-    <td>${esc(p.file || "-")}</td><td><small>${esc(fmtDate(p.updatedAt))}</small></td></tr>`).join("")
+    <td>${p.fileId ? `<a data-file-link="${esc(p.fileId)}" target="_blank" rel="noopener">📎 ${esc(p.file)}</a>` : esc(p.file || "-")}</td><td><small>${esc(fmtDate(p.updatedAt))}</small></td></tr>`).join("")
     || `<tr><td colspan="8" class="hint" style="text-align:center;padding:30px">ไม่มีข้อมูล</td></tr>`;
   document.getElementById("meet-body").innerHTML = meets.slice().reverse().map((m) => `<tr>
     <td>${esc(m.from)}</td><td>${esc(m.toOrg)}</td><td>${esc(m.slot)}</td><td><small>${esc(fmtDate(m.at))}</small></td></tr>`).join("")
     || `<tr><td colspan="4" class="hint" style="text-align:center;padding:30px">ไม่มีข้อมูล</td></tr>`;
+  hydrateFiles(document.getElementById("bn-body"));
 }
 
 function renderLog() {
@@ -132,7 +176,7 @@ function exportExcel() {
     head = ["รหัส", "คำนำหน้า", "ชื่อ", "ชื่อกลาง", "นามสกุล", "ตำแหน่ง", "หน่วยงาน", "ประเทศ", "โทรศัพท์", "อีเมล", "ช่องทางอื่น", "ID", "ประเภท", "บทบาท", "สินค้า", "ธุรกิจปลายน้ำ", "กิจกรรม", "อาหาร", "ทราบข่าวจาก", "PDPA", "ลงทะเบียน", "แก้ไขล่าสุด", "เช็กอิน"];
     rows = (view === "regs" ? filteredRegs() : Store.regs()).map((r) => [r.id, r.title, r.first, r.middle || "", r.last, r.position, r.org, r.country, r.phone, r.email, r.app, r.appid,
       L(PARTICIPANT_TYPES, r.type), LS(BIZ_ROLES, r.role), LS(PRODUCTS, r.products), LS(DOWNSTREAM, r.downstream), LS(ACTIVITIES, r.acts), r.diet, L(SOURCES, r.source),
-      r.pdpa ? "ยินยอม" : "-", r.createdAt, r.updatedAt || "", r.checkedIn ? "Y" : ""]);
+      r.pdpa ? "ยินยอม" : "-", r.createdAt, r.updatedAt || "", r.acts.filter((a) => Checkin.of(r)[a]).map(actShort).join(", ")]);
   }
   const html = `<html><head><meta charset="UTF-8"></head><body><table border="1">
     <tr>${head.map((h) => `<th>${esc(h)}</th>`).join("")}</tr>
@@ -196,12 +240,19 @@ function seed() {
       downstream: type === "intl_biz" ? some(DOWNSTREAM) : [], acts,
       diet: pick(["none", "none", "none", "halal", "veg"]), source: pick(SOURCES).id, pdpa: true,
       createdAt: created, updatedAt: edited ? new Date(Math.min(Date.now(), Date.parse(created) + 3 * 864e5)).toISOString() : undefined,
-      checkedIn: Math.random() < 0.15,
     };
+    // เช็กอินตัวอย่าง: ราว 1 ใน 3 มาถึงงานแล้ว
+    if (Math.random() < 0.35) {
+      r.checkins = {};
+      r.acts.forEach((a, k) => { if (k === 0 || Math.random() < 0.5) r.checkins[a] = new Date(Date.now() - Math.random() * 5 * 3600e3).toISOString(); });
+      r.checkedIn = true;
+    }
     if (!r.app) r.appid = "";
     fresh.push(r);
   }
   Store.saveRegs(list.concat(fresh));
+  const ciNew = fresh.flatMap((r) => Object.entries(r.checkins || {}).map(([act, at]) => ({ at, reg: r.id, act, method: Math.random() < 0.9 ? "qr" : "manual" })));
+  Store.set("wtc27_ci", ciNew.concat(Checkin.history()).sort((x, y) => y.at.localeCompare(x.at)).slice(0, 1000));
 
   /* โปรไฟล์ Business Networking จากผู้ประกอบการที่เลือกกิจกรรม networking */
   const DESC = {
@@ -216,6 +267,7 @@ function seed() {
     file: Math.random() < 0.5 ? `company_profile_${r.id.slice(6)}.pdf` : "", updatedAt: ago(Math.random() * 20),
   }));
   Store.saveBn(bn.concat(bnNew));
+  seedFiles(bnNew, fresh);
 
   /* คำขอนัดหมาย: ผู้นำเข้าต่างประเทศ -> ผู้ประกอบการไทย */
   const buyers = bnNew.map((p) => fresh.find((r) => r.id === p.reg)).filter((r) => r.country !== "Thailand");
@@ -241,6 +293,36 @@ function seed() {
   render();
 }
 
+/* ไฟล์ PDF ตัวอย่างของโปรไฟล์ BN ที่มีเอกสารแนบ (สร้าง PDF หน้าเดียวแบบง่าย เก็บใน FileStore) */
+function samplePdf(lines) {
+  const txt = lines.map((l, i) => `BT /F1 ${i ? 13 : 20} Tf 60 ${760 - i * 30} Td (${l.replace(/[()\\]/g, "").replace(/[^\x20-\x7e]/g, "")}) Tj ET`).join("\n");
+  const objs = ["<< /Type /Catalog /Pages 2 0 R >>", "<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
+    "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 5 0 R >> >> /Contents 4 0 R >>",
+    `<< /Length ${txt.length} >>\nstream\n${txt}\nendstream`, "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>"];
+  let out = "%PDF-1.4\n";
+  const offs = objs.map((o, i) => { const at = out.length; out += `${i + 1} 0 obj\n${o}\nendobj\n`; return at; });
+  const x = out.length;
+  out += `xref\n0 ${objs.length + 1}\n0000000000 65535 f \n${offs.map((o) => String(o).padStart(10, "0") + " 00000 n \n").join("")}trailer\n<< /Size ${objs.length + 1} /Root 1 0 R >>\nstartxref\n${x}\n%%EOF`;
+  return new Blob([out], { type: "application/pdf" });
+}
+let seedingFiles = false;
+async function seedFiles(bnNew, fresh) {
+  seedingFiles = true;
+  try {
+    const all = Store.bn();
+    for (const p of bnNew.filter((b) => b.file)) {
+      const r = fresh.find((x) => x.id === p.reg);
+      const blob = samplePdf([r.org, "Company Profile (Sample document for demo)", `Country: ${r.country}`, p.desc.slice(0, 80), `Contact: ${r.email}`]);
+      const id = await FileStore.put(new File([blob], p.file, { type: "application/pdf" }), { source: "networking", owner: `${r.id} · ${r.org}`, note: "เอกสารแนะนำบริษัท (ตัวอย่าง)", at: p.updatedAt });
+      const rec = all.find((b) => b.id === p.id);
+      if (rec) rec.fileId = id;
+    }
+    Store.saveBn(all);
+    render();
+  } catch { /* เบราว์เซอร์ไม่รองรับ IndexedDB */ }
+  seedingFiles = false;
+}
+
 /* เปิด Dashboard ครั้งแรกในเบราว์เซอร์นี้: ใส่ข้อมูลตัวอย่างให้อัตโนมัติ (ล้างทิ้งได้ด้วยปุ่ม "ล้างข้อมูลทั้งหมด") */
 function autoSeed() {
   if (localStorage.getItem("wtc27_seeded")) return;
@@ -249,7 +331,7 @@ function autoSeed() {
 }
 
 /* ---------- แสดงผล ---------- */
-const TITLES_V = { overview: "ภาพรวมการลงทะเบียน", regs: "ผู้ลงทะเบียน (หน้าเว็บ)", vip: "คณะผู้แทนต่างประเทศ (VIP)", bn: "Business Networking", log: "การแจ้งเตือน / การแก้ไขข้อมูล" };
+const TITLES_V = { overview: "ภาพรวมการลงทะเบียน", regs: "ผู้ลงทะเบียน (หน้าเว็บ)", vip: "คณะผู้แทนต่างประเทศ (VIP)", bn: "Business Networking", checkin: "เช็กอินหน้างาน", cms: "จัดการเนื้อหา (CMS)", files: "คลังไฟล์", log: "การแจ้งเตือน / การแก้ไขข้อมูล" };
 function render() {
   document.querySelectorAll(".dash-side nav button[data-v]").forEach((b) => b.classList.toggle("on", b.dataset.v === view));
   document.querySelectorAll(".dash-view").forEach((s) => s.classList.toggle("on", s.id === "v-" + view));
@@ -258,6 +340,9 @@ function render() {
   if (view === "regs") renderRegs();
   if (view === "vip") renderVip();
   if (view === "bn") renderBn();
+  if (view === "checkin") renderCheckin();
+  if (view === "cms") renderCms();
+  if (view === "files") renderFiles();
   if (view === "log") renderLog();
 }
 
@@ -276,10 +361,14 @@ document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("exp-xls").addEventListener("click", exportExcel);
   document.getElementById("seed").addEventListener("click", seed);
   document.getElementById("clear").addEventListener("click", () => {
-    if (!confirm("ลบข้อมูลการลงทะเบียนทั้งหมดในเบราว์เซอร์นี้?")) return;
-    ["wtc27_regs", "wtc27_bn", "wtc27_meet", "wtc27_log", "wtc27_vips"].forEach((k) => localStorage.removeItem(k));
-    render();
+    if (!confirm("ลบข้อมูลการลงทะเบียน การเช็กอิน และไฟล์ที่อัปโหลดทั้งหมดในเบราว์เซอร์นี้? (เนื้อหา CMS ยังอยู่)")) return;
+    ["wtc27_regs", "wtc27_bn", "wtc27_meet", "wtc27_log", "wtc27_vips", "wtc27_ci"].forEach((k) => localStorage.removeItem(k));
+    FileStore.clear().catch(() => {}).finally(render);
   });
   // อัปเดตแบบเรียลไทม์เมื่อมีการลงทะเบียนจากแท็บอื่น
-  window.addEventListener("storage", (e) => { if (e.key && e.key.startsWith("wtc27_")) render(); });
+  window.addEventListener("storage", (e) => {
+    if (!e.key || !e.key.startsWith("wtc27_")) return;
+    if (view === "cms") return; // ไม่รีเฟรชระหว่างแก้ไขเนื้อหา
+    render();
+  });
 });
