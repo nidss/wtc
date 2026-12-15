@@ -324,7 +324,7 @@ function renderMediaDock() {
   const items = [
     { k: "brand", href: () => "brand-infographic/", t: "Brand Infographic", d: ["md.brand", "แนวคิดการออกแบบ สี และฟอนต์"] },
     { k: "play", href: () => `motion/?lang=${LANG}`, t: "Motion Graphics", d: ["md.motion", "วิดีโอแนะนำงาน 30 วินาที"] },
-    { k: "deck", href: () => "presentation/wtc2027-presentation-th.pptx", t: "PowerPoint", d: ["md.deck", "แนวคิดการออกแบบ 14 สไลด์ (ภาษาไทย)"], dl: true },
+    { k: "deck", href: () => "presentation/wtc2027-presentation-th.pptx", t: "PowerPoint", d: ["md.deck", "แนวคิดการออกแบบ 18 สไลด์ (ภาษาไทย)"], dl: true },
   ];
   const el = document.createElement("div");
   el.id = "media-dock";
