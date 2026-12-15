@@ -1,0 +1,32 @@
+[
+  {
+    "at": "2026-12-15T08:02:05.833Z",
+    "reg": "WTC27-6B3J7B",
+    "act": "opening",
+    "method": "qr"
+  },
+  {
+    "at": "2026-12-15T07:59:05.950Z",
+    "reg": "WTC27-VBRQMP",
+    "act": "opening",
+    "method": "qr"
+  },
+  {
+    "at": "2026-12-15T07:50:41.632Z",
+    "reg": "WTC27-KK6BSX",
+    "act": "opening",
+    "method": "qr"
+  },
+  {
+    "at": "2026-12-15T07:45:57.024Z",
+    "reg": "WTC27-L488FZ",
+    "act": "opening",
+    "method": "qr"
+  },
+  {
+    "at": "2026-12-15T07:44:26.386Z",
+    "reg": "WTC27-TBWV9Y",
+    "act": "exhibition",
+    "method": "qr"
+  }
+]

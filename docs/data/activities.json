@@ -1,0 +1,103 @@
+[
+  {
+    "id": "reception",
+    "icon": "glass",
+    "day": 1,
+    "pax": 350,
+    "vip": true,
+    "th": "งานเลี้ยงต้อนรับ (Welcome Reception)",
+    "en": "Welcome Reception",
+    "zh": "欢迎招待会",
+    "desc": {
+      "th": "ค่ำคืนแรกแห่งการพบปะ พร้อมการแสดงที่สะท้อนอัตลักษณ์ความเป็นไทยร่วมสมัย",
+      "en": "An opening night of networking, featuring a contemporary Thai cultural performance.",
+      "zh": "首晚交流酒会，并呈现具有泰国现代特色的文化表演。"
+    }
+  },
+  {
+    "id": "opening",
+    "icon": "mic",
+    "day": 2,
+    "pax": 600,
+    "wide": true,
+    "th": "พิธีเปิด · ลงนาม MOU/MOA · สัมมนาวิชาการ",
+    "en": "Opening Ceremony · MOU/MOA Signing · Seminar",
+    "zh": "开幕式 · MOU/MOA 签约 · 学术研讨会",
+    "desc": {
+      "th": "พิธีเปิดพร้อม Multimedia Presentation แบบ 3D/AR การลงนามความร่วมมือ และเวทีสัมมนาโดยผู้เชี่ยวชาญระดับโลก พร้อมล่ามแปลพร้อมกัน",
+      "en": "Grand opening with a 3D/AR multimedia show, MOU/MOA signing and a seminar with global experts, with simultaneous interpretation.",
+      "zh": "开幕式配合 3D/AR 多媒体演示、合作备忘录签署，以及全球专家学术研讨会，全程提供同声传译。"
+    }
+  },
+  {
+    "id": "exhibition",
+    "icon": "booth",
+    "day": 2,
+    "pax": 600,
+    "th": "นิทรรศการมันสำปะหลัง",
+    "en": "Tapioca Exhibition",
+    "zh": "木薯展览",
+    "desc": {
+      "th": "เล่าเรื่องอุตสาหกรรมตั้งแต่ต้นน้ำ กลางน้ำ ถึงปลายน้ำ พร้อมสาธิตทำอาหารและ Photobooth AR/VR",
+      "en": "Storytelling from upstream to downstream, with cooking demos and an AR/VR photobooth.",
+      "zh": "讲述从上游到下游的产业故事，并设有烹饪示范和 AR/VR 拍照区。"
+    }
+  },
+  {
+    "id": "breakout",
+    "icon": "group",
+    "day": 2,
+    "pax": 200,
+    "th": "การประชุมกลุ่มย่อย",
+    "en": "Breakout Sessions",
+    "zh": "分组会议",
+    "desc": {
+      "th": "อย่างน้อย 4 ห้อง แลกเปลี่ยนข้อมูลการค้า ขยายตลาด และยกระดับมาตรฐานสินค้า",
+      "en": "At least 4 rooms on trade information, market expansion and product standards.",
+      "zh": "至少 4 个会场，交流贸易信息、市场拓展与产品标准提升。"
+    }
+  },
+  {
+    "id": "networking",
+    "icon": "shake",
+    "day": 2,
+    "pax": 300,
+    "th": "Business Networking",
+    "en": "Business Networking",
+    "zh": "商务对接会",
+    "desc": {
+      "th": "จับคู่เจรจาธุรกิจระหว่างผู้ส่งออกไทยกับผู้นำเข้าต่างประเทศ พร้อมล่ามประจำโต๊ะ",
+      "en": "Matchmaking between Thai exporters and international importers, with table interpreters.",
+      "zh": "泰国出口商与外国进口商一对一洽谈，配备桌边翻译。"
+    }
+  },
+  {
+    "id": "gala",
+    "icon": "star",
+    "day": 2,
+    "pax": 350,
+    "vip": true,
+    "th": "งานเลี้ยงรับรอง (Gala Dinner)",
+    "en": "Gala Dinner",
+    "zh": "欢迎晚宴",
+    "desc": {
+      "th": "ค่ำคืนแห่งการเฉลิมฉลอง พร้อมการแสดงศิลปวัฒนธรรมไทยร่วมสมัยและดนตรีสากล",
+      "en": "A celebratory evening with contemporary Thai arts and international music.",
+      "zh": "庆祝之夜，呈现泰国现代艺术表演与国际音乐演出。"
+    }
+  },
+  {
+    "id": "fieldtrip",
+    "icon": "bus",
+    "day": 3,
+    "pax": 100,
+    "th": "ศึกษาดูงาน (Field Trip)",
+    "en": "Field Trip",
+    "zh": "实地考察",
+    "desc": {
+      "th": "เยี่ยมชมกระบวนการผลิตและนวัตกรรมในอุตสาหกรรมมันสำปะหลังของไทย (จำนวนจำกัด)",
+      "en": "Visit production sites and innovations in Thailand's tapioca industry (limited seats).",
+      "zh": "参观泰国木薯产业的生产流程与创新成果（名额有限）。"
+    }
+  }
+]

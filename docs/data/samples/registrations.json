@@ -1,0 +1,139 @@
+[
+  {
+    "id": "WTC27-KK6BSX",
+    "token": "r492tiyx4vp8",
+    "title": "mrs",
+    "first": "Siriporn",
+    "middle": "",
+    "last": "Thongdee",
+    "position": "กรรมการผู้จัดการ",
+    "org": "บริษัท เจริญผลมันสำปะหลัง จำกัด (Sample)",
+    "country": "Thailand",
+    "phone": "+66 872192100",
+    "email": "siriporn.thongdee16@example.com",
+    "app": "LINE",
+    "appid": "siriporn16",
+    "type": "th_biz",
+    "role": [
+      "producer",
+      "exporter"
+    ],
+    "products": [
+      "pellets",
+      "pulp"
+    ],
+    "downstream": [],
+    "acts": [
+      "opening",
+      "exhibition",
+      "networking",
+      "fieldtrip"
+    ],
+    "diet": "halal",
+    "source": "news",
+    "pdpa": true,
+    "createdAt": "2026-11-19T06:42:35.920Z",
+    "updatedAt": "2026-11-22T06:42:35.920Z",
+    "checkins": {
+      "opening": "2026-12-15T07:50:41.632Z",
+      "exhibition": "2026-12-15T05:05:42.558Z",
+      "networking": "2026-12-15T03:50:56.194Z"
+    },
+    "checkedIn": true
+  },
+  {
+    "id": "WTC27-CUFF6Y",
+    "token": "7jqtqh9x0dr6",
+    "title": "mr",
+    "first": "Ahmet",
+    "middle": "",
+    "last": "Yilmaz",
+    "position": "Director",
+    "org": "Green Bio Materials Co., Ltd. (Sample)",
+    "country": "Türkiye",
+    "phone": "+00 34480082",
+    "email": "ahmet.yilmaz4@example.com",
+    "app": "WhatsApp",
+    "appid": "ahmet4",
+    "type": "intl_biz",
+    "role": [
+      "importer"
+    ],
+    "products": [
+      "native"
+    ],
+    "downstream": [
+      "bioplastic"
+    ],
+    "acts": [
+      "opening",
+      "networking"
+    ],
+    "diet": "veg",
+    "source": "news",
+    "pdpa": true,
+    "createdAt": "2026-11-18T16:31:50.810Z"
+  },
+  {
+    "id": "WTC27-YZKTPG",
+    "token": "j1nx7mv1q51v",
+    "title": "mrs",
+    "first": "Somchai",
+    "middle": "",
+    "last": "Srisuk",
+    "position": "ผู้จัดการฝ่ายขาย",
+    "org": "มหาวิทยาลัยเกษตรศาสตร์ (Sample)",
+    "country": "Thailand",
+    "phone": "+66 820832604",
+    "email": "somchai.srisuk5@example.com",
+    "app": "LINE",
+    "appid": "somchai5",
+    "type": "research",
+    "role": [],
+    "products": [],
+    "downstream": [],
+    "acts": [
+      "opening",
+      "exhibition",
+      "breakout"
+    ],
+    "diet": "halal",
+    "source": "news",
+    "pdpa": true,
+    "createdAt": "2026-11-25T17:39:43.640Z",
+    "checkins": {
+      "opening": "2026-12-15T04:04:31.653Z",
+      "exhibition": "2026-12-15T03:53:34.923Z"
+    },
+    "checkedIn": true
+  },
+  {
+    "id": "WTC27-3JEBKV",
+    "token": "j4hxf6en43d1",
+    "title": "mr",
+    "first": "Wichai",
+    "middle": "",
+    "last": "Saelim",
+    "position": "เจ้าหน้าที่",
+    "org": "บริษัท เจริญผลมันสำปะหลัง จำกัด (Sample)",
+    "country": "Thailand",
+    "phone": "+66 841990338",
+    "email": "wichai.saelim9@example.com",
+    "app": "LINE",
+    "appid": "wichai9",
+    "type": "public",
+    "role": [],
+    "products": [],
+    "downstream": [],
+    "acts": [
+      "opening",
+      "exhibition",
+      "breakout",
+      "fieldtrip"
+    ],
+    "diet": "none",
+    "source": "news",
+    "pdpa": true,
+    "createdAt": "2026-11-17T17:45:10.002Z"
+  }
+]

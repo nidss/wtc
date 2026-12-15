@@ -1,0 +1,27 @@
+{
+  "reg": {
+    "th": "ลงทะเบียน",
+    "en": "Registration",
+    "zh": "签到"
+  },
+  "event": {
+    "th": "พิธีการ / กิจกรรม",
+    "en": "Ceremony",
+    "zh": "仪式活动"
+  },
+  "seminar": {
+    "th": "สัมมนา",
+    "en": "Seminar",
+    "zh": "研讨"
+  },
+  "bn": {
+    "th": "จับคู่ธุรกิจ",
+    "en": "Networking",
+    "zh": "对接"
+  },
+  "info": {
+    "th": "ทั่วไป",
+    "en": "General",
+    "zh": "一般"
+  }
+}

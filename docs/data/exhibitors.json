@@ -1,0 +1,116 @@
+[
+  {
+    "code": "U1",
+    "zone": 1,
+    "th": "กรมส่งเสริมการเกษตร",
+    "en": "Department of Agricultural Extension"
+  },
+  {
+    "code": "U2",
+    "zone": 1,
+    "th": "กรมวิชาการเกษตร",
+    "en": "Department of Agriculture"
+  },
+  {
+    "code": "U3",
+    "zone": 1,
+    "th": "กรมการค้าภายใน",
+    "en": "Department of Internal Trade"
+  },
+  {
+    "code": "U4",
+    "zone": 1,
+    "th": "สำนักงานนโยบายและยุทธศาสตร์การค้า",
+    "en": "Trade Policy and Strategy Office"
+  },
+  {
+    "code": "U5",
+    "zone": 1,
+    "th": "มหาวิทยาลัยเกษตรศาสตร์",
+    "en": "Kasetsart University"
+  },
+  {
+    "code": "U6",
+    "zone": 1,
+    "th": "สำนักงานมาตรฐานสินค้าเกษตรและอาหารแห่งชาติ (มกอช.)",
+    "en": "ACFS"
+  },
+  {
+    "code": "U7",
+    "zone": 1,
+    "th": "GISTDA",
+    "en": "GISTDA"
+  },
+  {
+    "code": "U8",
+    "zone": 1,
+    "th": "มูลนิธิสถาบันพัฒนามันสำปะหลังแห่งประเทศไทย",
+    "en": "Thai Tapioca Development Institute"
+  },
+  {
+    "code": "U9",
+    "zone": 1,
+    "th": "เกษตรกรต้นแบบ (3 ราย)",
+    "en": "Model Farmers (3)"
+  },
+  {
+    "code": "M1",
+    "zone": 2,
+    "th": "สมาคมมันสำปะหลังที่เกี่ยวข้อง (1)",
+    "en": "Tapioca Trade Association (1)"
+  },
+  {
+    "code": "M2",
+    "zone": 2,
+    "th": "สมาคมมันสำปะหลังที่เกี่ยวข้อง (2)",
+    "en": "Tapioca Trade Association (2)"
+  },
+  {
+    "code": "M3",
+    "zone": 2,
+    "th": "สมาคมมันสำปะหลังที่เกี่ยวข้อง (3)",
+    "en": "Tapioca Trade Association (3)"
+  },
+  {
+    "code": "M4",
+    "zone": 2,
+    "th": "เวทีสาธิตการทำอาหาร",
+    "en": "Cooking Demo Stage"
+  },
+  {
+    "code": "D1",
+    "zone": 3,
+    "th": "กรมทรัพย์สินทางปัญญา",
+    "en": "Department of Intellectual Property"
+  },
+  {
+    "code": "D2",
+    "zone": 3,
+    "th": "บพข.",
+    "en": "PMU-C"
+  },
+  {
+    "code": "D3",
+    "zone": 3,
+    "th": "สวทช.",
+    "en": "NSTDA"
+  },
+  {
+    "code": "D4",
+    "zone": 3,
+    "th": "มหาวิทยาลัยเทคโนโลยีพระจอมเกล้าธนบุรี",
+    "en": "KMUTT"
+  },
+  {
+    "code": "D5",
+    "zone": 3,
+    "th": "ผู้ประกอบการนวัตกรรม",
+    "en": "Innovation Companies"
+  },
+  {
+    "code": "D6",
+    "zone": 3,
+    "th": "Photobooth AR/VR",
+    "en": "AR/VR Photobooth"
+  }
+]

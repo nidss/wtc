@@ -1,0 +1,104 @@
+[
+  {
+    "n": "01",
+    "cls": "z1",
+    "label": {
+      "th": "โซนต้นน้ำ",
+      "en": "UPSTREAM ZONE",
+      "zh": "上游展区"
+    },
+    "title": {
+      "th": "เกษตรอัจฉริยะ & พันธุ์มันคุณภาพ",
+      "en": "Smart Farming & Quality Varieties",
+      "zh": "智慧农业与优质品种"
+    },
+    "items": {
+      "th": [
+        "ผลงานหน่วยงานรัฐด้านการเพาะปลูกและ Smart Farming",
+        "เกษตรกรผู้ปลูกมันสำปะหลังต้นแบบ",
+        "ท่อนพันธุ์มันต่าง ๆ รวมพันธุ์ต้านทานโรค (10+ หัว)",
+        "เครื่องจักรกล เครื่องขุด และโดรนเพื่อการเกษตร"
+      ],
+      "en": [
+        "Government showcases on cultivation & smart farming",
+        "Model cassava farmers",
+        "Cassava varieties incl. disease-resistant (10+ samples)",
+        "Machinery, harvesters and agricultural drones"
+      ],
+      "zh": [
+        "政府部门种植与智慧农业成果",
+        "木薯示范种植户",
+        "各类木薯品种，包括抗病品种（10 个以上）",
+        "农业机械、收获机与农业无人机"
+      ]
+    }
+  },
+  {
+    "n": "02",
+    "cls": "z2",
+    "label": {
+      "th": "โซนกลางน้ำ",
+      "en": "MIDSTREAM ZONE",
+      "zh": "中游展区"
+    },
+    "title": {
+      "th": "การแปรรูป & สินค้ามันสำปะหลัง",
+      "en": "Processing & Tapioca Products",
+      "zh": "加工与木薯产品"
+    },
+    "items": {
+      "th": [
+        "มันเส้น มันอัดเม็ด แป้งมันดิบ แป้งแปรรูป",
+        "กากมัน สาคู ฟลาวมันสำปะหลัง",
+        "สาธิตทำอาหารโดย Celebrity Chef / Influencer",
+        "แจกชิมอาหารจากมันสำปะหลัง 300+ ชุด"
+      ],
+      "en": [
+        "Chips, pellets, native & modified starch",
+        "Pulp, sago and tapioca flour",
+        "Cooking show by a celebrity chef / influencer",
+        "300+ tasting portions of tapioca dishes"
+      ],
+      "zh": [
+        "木薯干片、颗粒、原淀粉与变性淀粉",
+        "木薯渣、西米与木薯粉",
+        "名厨 / 网红烹饪表演",
+        "300 份以上木薯美食试吃"
+      ]
+    }
+  },
+  {
+    "n": "03",
+    "cls": "z3",
+    "label": {
+      "th": "โซนปลายน้ำ",
+      "en": "DOWNSTREAM ZONE",
+      "zh": "下游展区"
+    },
+    "title": {
+      "th": "นวัตกรรม & อุตสาหกรรมแห่งอนาคต",
+      "en": "Innovation & Future Industries",
+      "zh": "创新与未来产业"
+    },
+    "items": {
+      "th": [
+        "งานวิจัยและผลิตภัณฑ์นวัตกรรมจากมันสำปะหลัง",
+        "วัตถุดิบทางเลือกเพื่อสุขภาพ (Health Trend)",
+        "Food Security และอุตสาหกรรมชีวภาพ",
+        "Photobooth AR/VR รับภาพผ่าน QR Code"
+      ],
+      "en": [
+        "Research and innovative tapioca products",
+        "Alternative raw materials for health trends",
+        "Food security and bio-based industries",
+        "AR/VR photobooth with QR download"
+      ],
+      "zh": [
+        "木薯科研与创新产品",
+        "健康趋势的替代原料",
+        "粮食安全与生物产业",
+        "AR/VR 拍照区，扫码下载照片"
+      ]
+    }
+  }
+]

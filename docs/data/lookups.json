@@ -1,0 +1,435 @@
+{
+  "participantTypes": [
+    {
+      "id": "th_biz",
+      "th": "ผู้ประกอบการไทย",
+      "en": "Thai Entrepreneur",
+      "zh": "泰国企业"
+    },
+    {
+      "id": "intl_biz",
+      "th": "ผู้ประกอบการต่างชาติ",
+      "en": "International Entrepreneur",
+      "zh": "外国企业"
+    },
+    {
+      "id": "research",
+      "th": "นักวิจัย / นักวิชาการ",
+      "en": "Researcher / Academic",
+      "zh": "研究人员 / 学者"
+    },
+    {
+      "id": "farmer",
+      "th": "เกษตรกร",
+      "en": "Farmer",
+      "zh": "农民"
+    },
+    {
+      "id": "gov",
+      "th": "ข้าราชการ / หน่วยงานรัฐ",
+      "en": "Government Official",
+      "zh": "政府官员"
+    },
+    {
+      "id": "media",
+      "th": "สื่อมวลชน",
+      "en": "Media",
+      "zh": "媒体"
+    },
+    {
+      "id": "public",
+      "th": "บุคคลทั่วไป",
+      "en": "General Public",
+      "zh": "普通公众"
+    }
+  ],
+  "bizRoles": [
+    {
+      "id": "producer",
+      "th": "ผู้ผลิต",
+      "en": "Producer",
+      "zh": "生产商"
+    },
+    {
+      "id": "importer",
+      "th": "ผู้นำเข้า",
+      "en": "Importer",
+      "zh": "进口商"
+    },
+    {
+      "id": "exporter",
+      "th": "ผู้ส่งออก",
+      "en": "Exporter",
+      "zh": "出口商"
+    }
+  ],
+  "products": [
+    {
+      "id": "chips",
+      "th": "มันเส้น",
+      "en": "Tapioca Chips",
+      "zh": "木薯干片"
+    },
+    {
+      "id": "pellets",
+      "th": "มันอัดเม็ด",
+      "en": "Tapioca Pellets",
+      "zh": "木薯颗粒"
+    },
+    {
+      "id": "native",
+      "th": "แป้งมันสำปะหลังดิบ",
+      "en": "Native Tapioca Starch",
+      "zh": "原木薯淀粉"
+    },
+    {
+      "id": "modified",
+      "th": "แป้งมันสำปะหลังแปรรูป",
+      "en": "Modified Tapioca Starch",
+      "zh": "变性木薯淀粉"
+    },
+    {
+      "id": "pulp",
+      "th": "กากมัน",
+      "en": "Tapioca Pulp",
+      "zh": "木薯渣"
+    },
+    {
+      "id": "sago",
+      "th": "สาคู",
+      "en": "Sago / Tapioca Pearl",
+      "zh": "西米 / 木薯珍珠"
+    }
+  ],
+  "downstream": [
+    {
+      "id": "food",
+      "th": "อุตสาหกรรมอาหารและเครื่องดื่ม",
+      "en": "Food & Beverage",
+      "zh": "食品饮料"
+    },
+    {
+      "id": "feed",
+      "th": "อุตสาหกรรมอาหารสัตว์",
+      "en": "Animal Feed",
+      "zh": "动物饲料"
+    },
+    {
+      "id": "paper",
+      "th": "อุตสาหกรรมกระดาษ",
+      "en": "Paper",
+      "zh": "造纸"
+    },
+    {
+      "id": "textile",
+      "th": "อุตสาหกรรมสิ่งทอ",
+      "en": "Textile",
+      "zh": "纺织"
+    },
+    {
+      "id": "energy",
+      "th": "พลังงานชีวภาพ / เอทานอล",
+      "en": "Bio-energy / Ethanol",
+      "zh": "生物能源 / 乙醇"
+    },
+    {
+      "id": "bioplastic",
+      "th": "พลาสติกชีวภาพ / บรรจุภัณฑ์",
+      "en": "Bioplastics / Packaging",
+      "zh": "生物塑料 / 包装"
+    },
+    {
+      "id": "pharma",
+      "th": "ยา / เครื่องสำอาง",
+      "en": "Pharma / Cosmetics",
+      "zh": "医药 / 化妆品"
+    },
+    {
+      "id": "other",
+      "th": "อื่น ๆ",
+      "en": "Others",
+      "zh": "其他"
+    }
+  ],
+  "sources": [
+    {
+      "id": "dft",
+      "th": "สื่อประชาสัมพันธ์ของกรมการค้าต่างประเทศ",
+      "en": "DFT official channels",
+      "zh": "泰国对外贸易厅官方渠道"
+    },
+    {
+      "id": "social",
+      "th": "โซเชียลมีเดีย",
+      "en": "Social media",
+      "zh": "社交媒体"
+    },
+    {
+      "id": "news",
+      "th": "ข่าว / หนังสือพิมพ์ / โทรทัศน์",
+      "en": "News / Newspaper / TV",
+      "zh": "新闻 / 报纸 / 电视"
+    },
+    {
+      "id": "embassy",
+      "th": "สถานทูต / สำนักงานส่งเสริมการค้าในต่างประเทศ",
+      "en": "Embassy / Thai Trade Office",
+      "zh": "大使馆 / 泰国驻外商务处"
+    },
+    {
+      "id": "assoc",
+      "th": "สมาคมการค้า",
+      "en": "Trade association",
+      "zh": "行业协会"
+    },
+    {
+      "id": "friend",
+      "th": "เพื่อน / คู่ค้าแนะนำ",
+      "en": "Friend / Partner referral",
+      "zh": "朋友 / 合作伙伴推荐"
+    },
+    {
+      "id": "other",
+      "th": "อื่น ๆ",
+      "en": "Other",
+      "zh": "其他"
+    }
+  ],
+  "contactApps": [
+    "LINE",
+    "WhatsApp",
+    "WeChat"
+  ],
+  "countries": [
+    "Thailand",
+    "China",
+    "Hong Kong SAR",
+    "Taiwan",
+    "Japan",
+    "Korea",
+    "Vietnam",
+    "Lao PDR",
+    "Cambodia",
+    "Myanmar",
+    "Indonesia",
+    "Malaysia",
+    "Philippines",
+    "Singapore",
+    "India",
+    "Bangladesh",
+    "Australia",
+    "New Zealand",
+    "United States",
+    "Canada",
+    "Brazil",
+    "Colombia",
+    "Mexico",
+    "United Kingdom",
+    "Germany",
+    "Netherlands",
+    "France",
+    "Belgium",
+    "Italy",
+    "Spain",
+    "Russia",
+    "Türkiye",
+    "Saudi Arabia",
+    "United Arab Emirates",
+    "Egypt",
+    "Nigeria",
+    "South Africa",
+    "Other"
+  ],
+  "languages": [
+    {
+      "id": "en",
+      "th": "อังกฤษ",
+      "en": "English",
+      "zh": "英语"
+    },
+    {
+      "id": "zh",
+      "th": "จีน",
+      "en": "Chinese",
+      "zh": "中文"
+    },
+    {
+      "id": "th",
+      "th": "ไทย",
+      "en": "Thai",
+      "zh": "泰语"
+    },
+    {
+      "id": "other",
+      "th": "อื่น ๆ",
+      "en": "Other",
+      "zh": "其他"
+    }
+  ],
+  "interpreter": [
+    {
+      "id": "none",
+      "th": "ไม่ต้องการล่าม",
+      "en": "No interpreter needed",
+      "zh": "不需要翻译"
+    },
+    {
+      "id": "th-en",
+      "th": "ไทย - อังกฤษ",
+      "en": "Thai - English",
+      "zh": "泰语 - 英语"
+    },
+    {
+      "id": "th-zh",
+      "th": "ไทย - จีน",
+      "en": "Thai - Chinese",
+      "zh": "泰语 - 中文"
+    },
+    {
+      "id": "other",
+      "th": "ภาษาอื่น ๆ",
+      "en": "Other language",
+      "zh": "其他语言"
+    }
+  ],
+  "titles": [
+    {
+      "id": "mr",
+      "th": "นาย",
+      "en": "Mr.",
+      "zh": "先生"
+    },
+    {
+      "id": "mrs",
+      "th": "นาง",
+      "en": "Mrs.",
+      "zh": "女士"
+    },
+    {
+      "id": "ms",
+      "th": "นางสาว",
+      "en": "Ms.",
+      "zh": "小姐"
+    },
+    {
+      "id": "dr",
+      "th": "ดร.",
+      "en": "Dr.",
+      "zh": "博士"
+    }
+  ],
+  "diets": [
+    {
+      "id": "none",
+      "th": "ไม่มี",
+      "en": "None",
+      "zh": "无"
+    },
+    {
+      "id": "halal",
+      "th": "ฮาลาล",
+      "en": "Halal",
+      "zh": "清真"
+    },
+    {
+      "id": "veg",
+      "th": "มังสวิรัติ",
+      "en": "Vegetarian",
+      "zh": "素食"
+    },
+    {
+      "id": "vegan",
+      "th": "วีแกน",
+      "en": "Vegan",
+      "zh": "纯素"
+    },
+    {
+      "id": "allergy",
+      "th": "แพ้อาหาร (โปรดแจ้งเจ้าหน้าที่)",
+      "en": "Food allergy (please inform staff)",
+      "zh": "食物过敏（请告知工作人员）"
+    }
+  ],
+  "vipTitles": [
+    "H.E.",
+    "Mr.",
+    "Mrs.",
+    "Ms.",
+    "Dr.",
+    "Prof.",
+    "Hon."
+  ],
+  "vipRoles": [
+    {
+      "id": "head",
+      "th": "หัวหน้าคณะ"
+    },
+    {
+      "id": "member",
+      "th": "สมาชิกคณะ"
+    },
+    {
+      "id": "official",
+      "th": "เจ้าหน้าที่ติดตาม"
+    },
+    {
+      "id": "spouse",
+      "th": "คู่สมรส / ผู้ติดตาม"
+    }
+  ],
+  "vipDiets": [
+    {
+      "id": "none",
+      "th": "ไม่มีข้อจำกัด"
+    },
+    {
+      "id": "halal",
+      "th": "ฮาลาล"
+    },
+    {
+      "id": "veg",
+      "th": "มังสวิรัติ"
+    },
+    {
+      "id": "vegan",
+      "th": "วีแกน"
+    },
+    {
+      "id": "nopork",
+      "th": "ไม่ทานหมู"
+    },
+    {
+      "id": "nobeef",
+      "th": "ไม่ทานเนื้อวัว"
+    },
+    {
+      "id": "other",
+      "th": "อื่น ๆ (ระบุในหมายเหตุ)"
+    }
+  ],
+  "vipRooms": [
+    "Presidential Suite",
+    "Executive Suite",
+    "Junior Suite",
+    "Deluxe King",
+    "Deluxe Twin",
+    "Superior"
+  ],
+  "vipStatus": [
+    {
+      "id": "pending",
+      "th": "รอยืนยัน",
+      "cls": ""
+    },
+    {
+      "id": "confirmed",
+      "th": "ยืนยันแล้ว",
+      "cls": "g"
+    },
+    {
+      "id": "arrived",
+      "th": "เดินทางถึงแล้ว",
+      "cls": "ok"
+    }
+  ]
+}

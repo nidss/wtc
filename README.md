@@ -1,0 +1,128 @@
+# World Tapioca Conference 2027 (WTC 2027): เว็บไซต์ต้นแบบ
+
+เว็บไซต์ต้นแบบ (prototype) ของงานประชุมมันสำปะหลังโลก 2027
+- จัดโดยกรมการค้าต่างประเทศ กระทรวงพาณิชย์
+- รองรับ 3 ภาษา: ไทย, English, 中文
+- ครอบคลุมหน้าเว็บสาธารณะ ระบบลงทะเบียน Business Networking หลังบ้านสำหรับเจ้าหน้าที่ และระบบเช็กอินหน้างาน
+
+**ดูเว็บจริง:** https://nidss.github.io/wtc/web/
+
+> **ต้นแบบนี้ยังไม่มี backend**
+> - ข้อมูลทั้งหมดเก็บใน `localStorage` และ `IndexedDB` ของเบราว์เซอร์แต่ละเครื่อง ข้อมูลจึงไม่ใช้ร่วมกันข้ามเครื่อง
+> - อีเมลยืนยันเป็นการจำลอง ไม่ได้ส่งจริง
+> - ข้อมูลบุคคลและบริษัททั้งหมดเป็นข้อมูลสมมติ
+> - ก่อนใช้งานจริงดู [คู่มือส่งต่อทีม Frontend](docs/FRONTEND_HANDOFF.md) หัวข้อ 8
+
+---
+
+## หน้าเว็บ
+
+| หน้า | ลิงก์ | รายละเอียด |
+|---|---|---|
+| หน้าแรก | [`web/index.html`](https://nidss.github.io/wtc/web/) | Hero, นับถอยหลัง, ไฮไลต์กิจกรรม, กำหนดการ, นิทรรศการ 3 โซน, ข่าว, หน่วยงานร่วม |
+| ลงทะเบียน | [`web/register.html`](https://nidss.github.io/wtc/web/register.html) | ฟอร์ม 4 ขั้น, PDPA, E-Ticket + QR Code, ลิงก์แก้ไขข้อมูล |
+| Business Networking | [`web/networking.html`](https://nidss.github.io/wtc/web/networking.html) | ทำเนียบบริษัท ค้นหา/กรอง, สร้างโปรไฟล์ + อัปโหลดเอกสาร, ขอนัดหมายเจรจา |
+| หลังบ้าน (Dashboard) | [`web/admin.html`](https://nidss.github.io/wtc/web/admin.html) | ภาพรวม, ผู้ลงทะเบียน, คณะผู้แทน VIP, BN, เช็กอิน, CMS, คลังไฟล์, รายงาน Excel / PDF |
+| เช็กอินหน้างาน | [`web/checkin.html`](https://nidss.github.io/wtc/web/checkin.html) | สแกน QR ด้วยกล้องหรือกรอกรหัส แยกตามกิจกรรม พร้อมยอดแบบ real-time |
+| แนวคิดการออกแบบ | [`web/brand.html`](https://nidss.github.io/wtc/web/brand.html) | Big Idea, สี, ฟอนต์, องค์ประกอบกราฟิก, Responsive, ตัวอย่างหน้าจอแต่ละระบบ |
+
+**บัญชีเจ้าหน้าที่สำหรับสาธิต:** `admin` / `wtc2027`
+- รหัสนี้เขียนไว้ในโค้ดฝั่งเบราว์เซอร์ จึงไม่ปลอดภัย ใช้สาธิตเท่านั้น
+- ระบบจริงต้องเปลี่ยนเป็นระบบล็อกอินฝั่ง server
+- ปุ่ม "สร้างข้อมูลตัวอย่าง" ในหลังบ้านจะสร้างผู้ลงทะเบียน โปรไฟล์ BN นัดหมาย VIP และประวัติเช็กอินจำลองให้ทดลองได้ทันที
+
+### สื่อประกอบ (ปุ่ม dock มุมขวาล่างของเว็บ)
+
+| ไฟล์ | รายละเอียด |
+|---|---|
+| `web/presentation/wtc2027-presentation-th.pptx` | PowerPoint แนวคิดการออกแบบ 18 สไลด์ (มี `-preview.pdf` คู่กัน) |
+| `web/brand-infographic/wtc2027-design-concept-th.jpg` | Brand Infographic ภาพยาวของหน้า brand.html |
+| `web/motion/wtc2027-motion-{th,en,zh}.mp4` | วิดีโอ motion graphic 30 วินาที 3 ภาษา |
+
+---
+
+## เปิดใช้งานบนเครื่อง
+
+เว็บเป็นไฟล์ static ไม่ต้อง build เปิดผ่าน web server ตัวไหนก็ได้ (ห้ามเปิดแบบ `file://` เพราะ IndexedDB และกล้องจะใช้ไม่ได้)
+
+```bash
+cd web
+```
+
+```bash
+python3 -m http.server 8080
+```
+
+แล้วเปิด http://localhost:8080
+
+- **กล้องสแกน QR:** ทำงานบน `localhost` หรือ HTTPS เท่านั้น
+- **ทดสอบบนมือถือ:** ใช้ URL ของ GitHub Pages
+
+---
+
+## โครงสร้างโปรเจกต์
+
+```
+.
+├── index.html                  # redirect ไป web/index.html (สำหรับ GitHub Pages)
+├── web/
+│   ├── *.html                  # หน้าเว็บทั้งหมด
+│   ├── assets/
+│   │   ├── css/style.css       # สไตล์ทั้งเว็บ (สี / ฟอนต์อยู่ใน :root)
+│   │   ├── js/
+│   │   │   ├── common.js       # header/footer, ภาษา, Store (localStorage), Checkin, FileStore (IndexedDB)
+│   │   │   ├── data.js         # ข้อมูลเนื้อหา 3 ภาษา: กิจกรรม, กำหนดการ, ข่าว, นิทรรศการ, ตัวเลือกฟอร์ม
+│   │   │   ├── i18n.js         # คำแปล UI ภาษาอังกฤษและจีน
+│   │   │   ├── home.js | register.js | networking.js | checkin.js
+│   │   │   ├── admin.js | admin-vip.js | admin-cms.js | admin-report.js
+│   │   │   └── vendor/jsQR.min.js   # ตัวอ่าน QR สำรอง (Apache-2.0)
+│   │   └── img/                # โลโก้, ภาพข่าว, ภาพสินค้า, ภาพหน้าจอระบบ (WebP)
+│   ├── presentation/  brand-infographic/  motion/
+├── docs/
+│   ├── FRONTEND_HANDOFF.md     # คู่มือส่งต่อทีม frontend (ข้อมูล, กติกา, API, ตัวอย่างโค้ด)
+│   ├── types.ts                # TypeScript types ของทุก entity
+│   └── data/                   # ข้อมูลตั้งต้นเป็น JSON + samples/ ตัวอย่างข้อมูลแต่ละ entity
+└── tools/
+    └── export-data.js          # สร้าง docs/data/*.json ใหม่จากโค้ดต้นแบบ
+```
+
+**เทคโนโลยี:** HTML, CSS, JavaScript ล้วน ไม่มี framework และไม่มีขั้นตอน build
+- โหลดสคริปต์ตามลำดับ `i18n.js` → `common.js` → `data.js` → สคริปต์ของหน้านั้น
+- ข้อความภาษาไทยอยู่ใน HTML ส่วนภาษาอื่นสลับผ่าน `data-i18n="key"`
+
+---
+
+## แก้เนื้อหา
+
+- **ผ่านหน้าเว็บ:** เข้า `admin.html` แท็บ "จัดการเนื้อหา (CMS)"
+  - แก้ข่าว กำหนดการ และข้อมูลติดต่อได้
+  - ค่าที่แก้จะเก็บในเบราว์เซอร์เครื่องนั้นเท่านั้น
+- **แก้ค่าตั้งต้นถาวร:**
+  - ข้อมูลเนื้อหา: แก้ใน `web/assets/js/data.js`
+  - วันงานและช่องทางติดต่อ: แก้ `WTC_CONFIG` ใน `web/assets/js/common.js`
+  - เสร็จแล้วรัน `node tools/export-data.js` เพื่ออัปเดตไฟล์ JSON ใน `docs/data/`
+
+---
+
+## สำหรับทีมพัฒนาต่อ
+
+อ่าน [docs/FRONTEND_HANDOFF.md](docs/FRONTEND_HANDOFF.md) มีเนื้อหาดังนี้
+- แผนผังข้อมูล: localStorage ในต้นแบบ เทียบกับตารางในระบบจริง
+- TypeScript types ([docs/types.ts](docs/types.ts)) และข้อมูล JSON พร้อมใช้ ([docs/data/](docs/data/))
+- กติกาธุรกิจ: validation, กิจกรรม VIP, โควตา Field Trip, รูปแบบ QR, ลำดับการตรวจเช็กอิน
+- REST API ที่แนะนำ ทั้งฝั่งสาธารณะและเจ้าหน้าที่
+- ตัวอย่างโค้ด: React (TanStack Query), Vue 3, API client ด้วย `fetch`, Zod schema, ตัวแยกข้อความ QR, mock API
+- รายการที่ต้องทำก่อนใช้งานจริง: backend, ระบบล็อกอินจริง, ส่งอีเมลจริง, ที่เก็บไฟล์บน server, PDPA
+
+---
+
+## Deploy
+
+GitHub Pages ใช้ branch `main` จากโฟลเดอร์ root ไฟล์ `index.html` ที่ root จะ redirect ไปที่ `web/`
+- push ขึ้น `main` แล้วเว็บจะอัปเดตภายในประมาณ 1 นาที
+- มีไฟล์ `.nojekyll` ไว้ให้ GitHub Pages ไม่ประมวลผลไฟล์ด้วย Jekyll
+
+## สัญญาอนุญาตของไลบรารีภายนอก
+
+- [jsQR](https://github.com/cozmo/jsQR) 1.4.0: Apache License 2.0 (`web/assets/js/vendor/jsQR.min.js`)
+- ฟอนต์จาก Google Fonts (Anuphan, Oswald, Anton, Noto Sans SC): SIL Open Font License
