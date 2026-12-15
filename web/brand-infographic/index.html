@@ -88,6 +88,9 @@
   .font .demo { background: linear-gradient(135deg, var(--navy-3), var(--navy) 75%); color: #fff; padding: 30px 34px; display: flex; flex-direction: column; justify-content: center; min-height: 200px; }
   .font .demo .big { font-size: 66px; line-height: 1.08; }
   .font .demo small { font-size: 19px; color: #aebbe3; margin-top: 10px; }
+  .l3 { display: grid; gap: 6px; margin-top: 14px; font-size: 21px; color: #dfe6ff; }
+  .l3 span { display: flex; gap: 12px; align-items: baseline; }
+  .l3 i { font: 500 14px "Oswald", sans-serif; font-style: normal; letter-spacing: .12em; color: var(--gold); min-width: 34px; flex: none; }
   .font .info { padding: 26px 28px; }
   .font .info h3 { font-size: 34px; color: var(--navy-2); line-height: 1.15; }
   .font .info .use { font-size: 19px; color: var(--gold-dd); font-weight: 600; margin-top: 6px; }
@@ -116,8 +119,6 @@
   .vc h4 { font-size: 27px; font-weight: 700; margin-top: 10px; }
   .vc p { font-size: 18.5px; color: #c3cff5; line-height: 1.5; margin-top: 6px; }
   .vc .say { margin-top: 14px; padding: 12px 14px; border-radius: 12px; background: rgba(255,255,255,.08); font-size: 18px; line-height: 1.45; }
-  .langs { display: flex; justify-content: center; gap: 16px; margin-top: 34px; }
-  .langs span { padding: 12px 28px; border-radius: 999px; background: var(--gold-grad); color: var(--navy); font-size: 24px; font-weight: 600; }
 
   #legal { background: var(--navy); color: #8fa0cf; font-size: 16px; padding: 22px 72px; display: flex; justify-content: space-between; border-top: 1px solid rgba(220,184,102,.3); }
 
@@ -168,19 +169,19 @@
     <div class="colors">
       <div class="col">
         <div class="chip" style="background:#061440;box-shadow:inset -1px 0 0 rgba(220,184,102,.3)"><small>PRIMARY · สีหลัก</small><div><b>#061440</b><div class="sh"><i style="background:#030a24"></i><i style="background:#0a1f5c"></i><i style="background:#0f2c80"></i></div></div></div>
-        <div class="txt"><h3>น้ำเงินราตรี</h3><div class="feel">มั่นคง · น่าเชื่อถือ · เป็นทางการ</div><p>สีที่คนทั่วโลกเชื่อมโยงกับภาครัฐและความน่าเชื่อถือ ความลึกเหมือนท้องฟ้ายามค่ำ ทำให้สีทองเปล่งประกายเหมือนดาว</p></div>
+        <div class="txt"><h3>Midnight Navy</h3><div class="feel">มั่นคง · น่าเชื่อถือ · เป็นทางการ</div><p>สีที่คนทั่วโลกเชื่อมโยงกับภาครัฐและความน่าเชื่อถือ ความลึกเหมือนท้องฟ้ายามค่ำ ทำให้สีทองเปล่งประกายเหมือนดาว</p></div>
       </div>
       <div class="col">
         <div class="chip" style="background:var(--gold-grad);color:#061440"><small>ACCENT · สีเน้น</small><div><b>#DCB866</b><div class="sh"><i style="background:#f6e7b8"></i><i style="background:#a8802f"></i><i style="background:#7d5d1c"></i></div></div></div>
-        <div class="txt"><h3>ทองแป้งมัน</h3><div class="feel">มีคุณค่า · มั่งคั่ง · ความเป็นไทย</div><p>มันสำปะหลังคือ “ทองคำของเกษตรกรไทย” สีทองยังพบในศิลปะไทยและเป็นสีมงคลของจีน ใช้เฉพาะจุดสำคัญ</p></div>
+        <div class="txt"><h3>Tapioca Gold</h3><div class="feel">มีคุณค่า · มั่งคั่ง · ความเป็นไทย</div><p>มันสำปะหลังคือ “ทองคำของเกษตรกรไทย” สีทองยังพบในศิลปะไทยและเป็นสีมงคลของจีน ใช้เฉพาะจุดสำคัญ</p></div>
       </div>
       <div class="col">
         <div class="chip" style="background:linear-gradient(135deg,#1a47c4,#2a63e6 55%,#5fd3ff)"><small>DIGITAL · สีเทคโนโลยี</small><div><b>#5FD3FF</b><div class="sh"><i style="background:#1a47c4"></i><i style="background:#2a63e6"></i></div></div></div>
-        <div class="txt"><h3>ฟ้าดิจิทัล</h3><div class="feel">นวัตกรรม · ความเร็ว · อนาคต</div><p>สีของหน้าจอ แสง LED และข้อมูล ใช้กับเส้นแสงวิ่งและคำขวัญ เป็นประกายเล็ก ๆ ไม่ใช้ผืนใหญ่</p></div>
+        <div class="txt"><h3>Digital Cyan</h3><div class="feel">นวัตกรรม · ความเร็ว · อนาคต</div><p>สีของหน้าจอ แสง LED และข้อมูล ใช้กับเส้นแสงวิ่งและคำขวัญ เป็นประกายเล็ก ๆ ไม่ใช้ผืนใหญ่</p></div>
       </div>
       <div class="col">
         <div class="chip" style="background:#f4f6fc;color:#0a1f5c"><small>NEUTRAL · สีพื้น</small><div><b>#F4F6FC</b><div class="sh"><i style="background:#fff;box-shadow:0 0 0 1px #d7dcee"></i><i style="background:#e3e7f3"></i></div></div></div>
-        <div class="txt"><h3>ขาวแป้ง</h3><div class="feel">สะอาด · โปร่ง · อ่านง่าย</div><p>ขาวอมฟ้าเหมือนแป้งมันบริสุทธิ์ ใช้กับส่วนที่มีเนื้อหามาก ให้สายตาได้พัก</p></div>
+        <div class="txt"><h3>Starch White</h3><div class="feel">สะอาด · โปร่ง · อ่านง่าย</div><p>ขาวอมฟ้าเหมือนแป้งมันบริสุทธิ์ ใช้กับส่วนที่มีเนื้อหามาก ให้สายตาได้พัก</p></div>
       </div>
     </div>
     <div class="ratio">
@@ -202,27 +203,26 @@
 
   <!-- ===== 03 ตัวอักษร ===== -->
   <section class="sec">
-    <div class="h2"><div class="no">03</div><div><div class="kicker">Typography</div><h2>ฟอนต์ 3 ตระกูล หน้าที่ไม่ซ้ำกัน</h2></div></div>
+    <div class="h2"><div class="no">03</div><div><div class="kicker">Typography</div><h2>ฟอนต์ที่ใช้ภายใน Website</h2></div></div>
     <div class="fonts">
       <div class="font">
-        <div class="demo" style="font-family:Anuphan"><div class="big">มันสำปะหลังไทย</div><small>กขคง 0123456789 · Aa Bb Cc</small></div>
+        <div class="demo" style="font-family:Anuphan,'Noto Sans SC'"><div class="big">มันสำปะหลังไทย</div><div class="l3"><span><i>EN</i>Thai Tapioca, Innovating for the World</span><span><i>中文</i>泰国木薯 · 以创新走向世界</span></div></div>
         <div class="info"><h3>Anuphan</h3><div class="use">ฟอนต์หลัก · เนื้อหาและหัวข้อภาษาไทย</div><p>ฟอนต์ไทยไม่มีหัว อ่านง่ายบนจอ ทันสมัยแต่สุภาพ</p></div>
       </div>
       <div class="font">
-        <div class="demo" style="font-family:Oswald;letter-spacing:.08em"><div class="big">TAPIOCA BEYOND</div><small>3 DAYS · 600+ PARTICIPANTS</small></div>
+        <div class="demo" style="font-family:Oswald,'Noto Sans SC';letter-spacing:.06em"><div class="big">TAPIOCA BEYOND</div><div class="l3"><span><i>EN</i>3 DAYS · 600+ PARTICIPANTS</span><span><i>中文</i>木薯无限 · 创新世界</span></div></div>
         <div class="info"><h3 style="font-family:Oswald">Oswald</h3><div class="use">ฟอนต์รอง · คำขวัญ ตัวเลข ป้ายกำกับ</div><p>ผอมสูงแบบป้ายอีเวนต์ ใส่ตัวเลขได้มากในพื้นที่น้อย</p></div>
       </div>
       <div class="font">
-        <div class="demo" style="font-family:Anton"><div class="big gold-text" style="text-transform:uppercase">WORLD TAPIOCA</div><small style="font-family:Anton;letter-spacing:.06em">8TH EDITION · BANGKOK</small></div>
+        <div class="demo" style="font-family:Anton,'Noto Sans SC'"><div class="big gold-text" style="text-transform:uppercase">WORLD TAPIOCA</div><div class="l3"><span><i>EN</i>8TH EDITION · BANGKOK</span><span><i>中文</i>世界木薯大会 2027</span></div></div>
         <div class="info"><h3 style="font-family:Anton;font-weight:400">Anton</h3><div class="use">ฟอนต์แสดงผล · ชื่องานและตัวเลขเด่น</div><p>หนาแน่น เห็นชัดจากระยะไกล ใช้ตัวพิมพ์ใหญ่เสมอ</p></div>
       </div>
     </div>
-    <p class="lead" style="margin:22px 0 0;font-size:20px">ภาษาจีนใช้ Noto Sans SC · ทุกฟอนต์ฟรีจาก Google Fonts และฝังในไฟล์ PowerPoint แล้ว</p>
   </section>
 
   <!-- ===== 04 องค์ประกอบกราฟิก ===== -->
   <section class="sec sec-white">
-    <div class="h2"><div class="no">04</div><div><div class="kicker">Graphic Elements</div><h2>ชิ้นส่วนที่ทำให้ทุกสื่อเป็นชุดเดียวกัน</h2></div></div>
+    <div class="h2"><div class="no">04</div><div><div class="kicker">Graphic Elements</div><h2>ส่วนประกอบเสริมเพิ่มเติม</h2></div></div>
     <div class="elems">
       <div class="el"><div class="demo">
         <svg viewBox="0 0 260 120" width="250" height="116" fill="none" stroke-linecap="round" aria-hidden="true">
@@ -247,7 +247,6 @@
       <div class="vc"><div class="n">2</div><h4>สั้น ชัด ทำได้ทันที</h4><p>บอกสิ่งที่ต้องทำก่อน ปุ่มใช้คำกริยา</p><div class="say">“ดาวน์โหลดกำหนดการ (PDF)”</div></div>
       <div class="vc"><div class="n">3</div><h4>มั่นใจ มองไปข้างหน้า</h4><p>เน้นโอกาสและความร่วมมือ ไม่โอ้อวด</p><div class="say">“มันสำปะหลังไทย ก้าวไกลด้วยนวัตกรรม”</div></div>
     </div>
-    <div class="langs"><span>ไทย</span><span>English</span><span style="font-family:'Noto Sans SC'">中文</span></div>
   </section>
 
   <div id="legal"><span>World Tapioca Conference 2027 · Design Concept</span><span>กรมการค้าต่างประเทศ กระทรวงพาณิชย์</span></div>
