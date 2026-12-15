@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="assets/img/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="assets/img/favicon-64.png">
+  <link rel="apple-touch-icon" href="assets/img/favicon-64.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>แนวคิดการออกแบบ | World Tapioca Conference 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@300;400;500;600;700&family=Anton&family=Noto+Sans+SC:wght@400;500;700&family=Oswald:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <style>
+    /* ---------- หน้าแนวคิดการออกแบบ (Brand Concept) ---------- */
+    .bc-hero { padding-bottom: 80px; overflow: hidden; }
+    .bc-hero .container { display: grid; grid-template-columns: 1.2fr .8fr; gap: 40px; align-items: center; }
+    .bc-hero h1 { font-size: clamp(2.2rem, 5vw, 3.6rem); }
+    .bc-hero .lead { font-size: 1.12rem; color: #c3cff5; max-width: 620px; }
+    .bc-hero .formula { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 26px; font-family: var(--font-display); letter-spacing: .06em; }
+    .bc-hero .formula span { padding: 8px 16px; border-radius: 999px; border: 1px solid rgba(220,184,102,.45); color: var(--gold-200); background: rgba(255,255,255,.04); }
+    .bc-hero .formula i { font-style: normal; color: var(--cyan-400); font-size: 1.3rem; }
+    .bc-hero img { width: 100%; max-width: 420px; margin-inline: auto; filter: drop-shadow(0 30px 60px rgba(0,0,0,.45)); }
+    .bc-toc { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 30px; }
+    .bc-toc a { font-size: .88rem; padding: 6px 14px; border-radius: 999px; background: rgba(255,255,255,.08); color: #fff; text-decoration: none; transition: background .15s; }
+    .bc-toc a:hover { background: rgba(220,184,102,.25); }
+
+    .bc-sec { padding: 84px 0; }
+    .bc-num { font-family: "Anton", var(--font-display); font-size: 1rem; color: var(--gold-600); letter-spacing: .12em; margin-bottom: 4px; }
+    .section-dark .bc-num { color: var(--gold-300); }
+    .bc-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+    .bc-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .bc-grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+    .bc-card { background: #fff; border-radius: var(--radius); padding: 26px; box-shadow: 0 14px 40px -26px rgba(6,20,64,.45); }
+    .bc-card h3 { color: var(--navy-800); font-size: 1.15rem; margin-bottom: 8px; }
+    .bc-card p { color: var(--muted); font-size: .95rem; margin: 0; }
+    .bc-card .ic { width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center; background: var(--navy-800); color: var(--gold-300); margin-bottom: 16px; font-size: 1.4rem; }
+    .section-dark .bc-card { background: rgba(255,255,255,.05); border: 1px solid rgba(220,184,102,.22); box-shadow: none; }
+    .section-dark .bc-card h3 { color: #fff; }
+    .section-dark .bc-card p { color: #c3cff5; }
+
+    /* แนวคิดหลัก: องค์ประกอบ 3 ชั้น */
+    .bc-idea { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 34px; }
+    .bc-idea .bc-card { position: relative; padding-top: 30px; }
+    .bc-idea .tag { position: absolute; top: -12px; left: 24px; font-family: var(--font-display); font-size: .8rem; letter-spacing: .14em; padding: 4px 12px; border-radius: 999px; background: var(--gold-grad); color: var(--navy-900); }
+
+    /* อารมณ์ (mood) */
+    .mood-scale { margin-top: 34px; display: grid; gap: 14px; }
+    .mood-row { display: grid; grid-template-columns: 140px 1fr 140px; gap: 16px; align-items: center; font-size: .95rem; }
+    .mood-row span:first-child { text-align: right; color: var(--muted); }
+    .mood-row span:last-child { color: var(--muted); }
+    .mood-track { position: relative; height: 10px; border-radius: 999px; background: #e3e7f3; }
+    .mood-track i { position: absolute; top: 50%; width: 22px; height: 22px; border-radius: 50%; background: var(--gold-grad); transform: translate(-50%, -50%); box-shadow: 0 0 0 4px #fff, 0 6px 14px rgba(6,20,64,.3); }
+    .mood-row b { color: var(--navy-800); }
+
+    /* สี */
+    .swatches { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 34px; }
+    .sw { border-radius: var(--radius); overflow: hidden; background: #fff; box-shadow: 0 14px 40px -26px rgba(6,20,64,.5); display: flex; flex-direction: column; }
+    .sw-chip { height: 150px; padding: 18px; display: flex; flex-direction: column; justify-content: space-between; cursor: pointer; border: 0; text-align: left; font: inherit; }
+    .sw-chip .role { font-size: .8rem; letter-spacing: .1em; text-transform: uppercase; opacity: .85; font-family: var(--font-display); }
+    .sw-chip .hex { font-family: var(--font-display); font-size: 1.05rem; letter-spacing: .05em; }
+    .sw-chip .copied { font-size: .78rem; opacity: 0; transition: opacity .2s; }
+    .sw-chip.ok .copied { opacity: 1; }
+    .sw-body { padding: 20px 22px 24px; flex: 1; }
+    .sw-body h3 { color: var(--navy-800); font-size: 1.15rem; margin-bottom: 4px; }
+    .sw-body .feel { color: var(--gold-700); font-size: .9rem; font-weight: 600; margin-bottom: 10px; }
+    .sw-body p { color: var(--muted); font-size: .93rem; margin: 0 0 8px; }
+    .sw-body ul { margin: 0; padding-left: 18px; color: var(--muted); font-size: .9rem; }
+    .shades { display: flex; height: 10px; }
+    .shades i { flex: 1; }
+
+    .ratio { margin-top: 40px; }
+    .ratio-bar { display: flex; height: 64px; border-radius: 16px; overflow: hidden; box-shadow: 0 14px 40px -26px rgba(6,20,64,.5); }
+    .ratio-bar div { display: flex; align-items: center; padding: 0 18px; font-family: var(--font-display); letter-spacing: .05em; font-size: 1rem; }
+    .ratio-note { display: grid; grid-template-columns: 60fr 30fr 10fr; gap: 0; margin-top: 10px; font-size: .88rem; color: var(--muted); }
+    .ratio-note span { padding-right: 12px; }
+
+    .grads { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 24px; }
+    .grad { height: 130px; border-radius: var(--radius); padding: 20px; display: flex; flex-direction: column; justify-content: flex-end; }
+    .grad b { font-size: 1.05rem; }
+    .grad small { opacity: .85; }
+
+    .culture { margin-top: 40px; }
+    .culture .bc-card { border-top: 4px solid var(--gold-400); }
+
+    /* ตัวอักษร */
+    .fonts { display: grid; gap: 22px; margin-top: 34px; }
+    .font-card { display: grid; grid-template-columns: 1.1fr 1fr; gap: 0; background: #fff; border-radius: var(--radius); overflow: hidden; box-shadow: 0 14px 40px -26px rgba(6,20,64,.45); }
+    .font-demo { padding: 30px; background: linear-gradient(135deg, #0f2c80, #061440 70%); border-right: 1px solid rgba(220,184,102,.3); color: #fff; display: flex; flex-direction: column; justify-content: center; min-height: 220px; }
+    .font-demo .big { font-size: clamp(2.4rem, 5vw, 4rem); line-height: 1.05; }
+    .font-demo .abc { margin-top: 12px; color: #aebbe3; font-size: 1rem; word-break: break-word; }
+    .font-info { padding: 28px 30px; }
+    .font-info h3 { color: var(--navy-800); margin-bottom: 2px; }
+    .font-info .use { color: var(--gold-700); font-weight: 600; font-size: .92rem; margin-bottom: 12px; }
+    .font-info p { color: var(--muted); font-size: .94rem; }
+    .weights { display: flex; flex-wrap: wrap; gap: 8px; }
+    .weights span { font-size: .85rem; padding: 4px 10px; border-radius: 8px; background: var(--bg-soft); color: var(--navy-800); }
+
+    .type-scale { margin-top: 34px; background: #fff; border-radius: var(--radius); padding: 10px 28px; box-shadow: 0 14px 40px -26px rgba(6,20,64,.45); }
+    .ts-row { display: grid; grid-template-columns: 160px 1fr; gap: 20px; align-items: baseline; padding: 16px 0; border-bottom: 1px solid #eef0f7; }
+    .ts-row:last-child { border-bottom: 0; }
+    .ts-row small { color: var(--muted); font-size: .82rem; line-height: 1.4; }
+    .ts-row div { color: var(--navy-800); overflow: hidden; text-overflow: ellipsis; }
+
+    /* องค์ประกอบกราฟิก */
+    .elem-demo { height: 150px; border-radius: 14px; margin-bottom: 18px; display: grid; place-items: center; overflow: hidden; position: relative; background: var(--navy-grad); }
+    .demo-btns { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+    .demo-circuit path { fill: none; stroke: var(--cyan-400); stroke-width: 2.5; stroke-linecap: round; }
+    .demo-circuit .base { opacity: .25; }
+    .demo-circuit .pulse { stroke-dasharray: 40 300; animation: bcPulse 2.6s linear infinite; filter: drop-shadow(0 0 4px var(--cyan-400)); }
+    .demo-circuit .pulse.p2 { animation-delay: -1.3s; stroke: var(--gold-300); filter: drop-shadow(0 0 4px var(--gold-300)); }
+    @keyframes bcPulse { from { stroke-dashoffset: 324; } to { stroke-dashoffset: 0; } }
+    .demo-card { width: 120px; padding: 12px; border-radius: 14px; background: rgba(255,255,255,.08); border: 1px solid rgba(220,184,102,.35); color: #fff; font-size: .8rem; text-align: center; backdrop-filter: blur(6px); animation: bcFloat 4s ease-in-out infinite; }
+    .demo-card img { width: 64px; height: 64px; object-fit: contain; margin: 0 auto 6px; }
+    @keyframes bcFloat { 50% { transform: translateY(-8px); } }
+    .demo-radius { display: flex; gap: 14px; align-items: flex-end; }
+    .demo-radius i { display: block; width: 54px; height: 54px; background: rgba(255,255,255,.1); border: 1.5px solid var(--gold-300); }
+    .demo-radius small { display: block; color: #c3cff5; font-size: .72rem; text-align: center; margin-top: 4px; }
+    .demo-icons { display: flex; gap: 14px; }
+    .demo-icons span { width: 46px; height: 46px; border-radius: 12px; display: grid; place-items: center; background: var(--gold-grad); color: var(--navy-900); }
+    .demo-icons svg { width: 24px; height: 24px; }
+
+    /* การเข้าถึง (contrast) */
+    .contrast { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 30px; }
+    .ct { border-radius: 14px; padding: 18px; min-height: 120px; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 10px 30px -22px rgba(6,20,64,.5); }
+    .ct b { font-size: 1.3rem; }
+    .ct small { font-size: .8rem; }
+    .ct .pass { display: inline-block; font-size: .75rem; padding: 2px 8px; border-radius: 999px; background: #e9f8ef; color: #1c6b3d; font-weight: 600; }
+    .ct .fail { display: inline-block; font-size: .75rem; padding: 2px 8px; border-radius: 999px; background: #fde8e8; color: #9b1c1c; font-weight: 600; }
+
+    /* ควรทำ / ไม่ควรทำ */
+    .dd { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 30px; }
+    .dd .bc-card { border-top: 5px solid #2f9e5b; }
+    .dd .bc-card.dont { border-top-color: #d03a3a; }
+    .dd ul { margin: 10px 0 0; padding-left: 20px; color: var(--muted); font-size: .95rem; }
+    .dd li { margin-bottom: 6px; }
+
+    .voice { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 30px; }
+    .say { margin-top: 12px; padding: 12px 14px; border-radius: 10px; background: var(--bg-soft); font-size: .9rem; color: var(--navy-800); }
+    .say.no { background: #fff4f4; color: #9b1c1c; text-decoration: line-through; text-decoration-color: rgba(155,28,28,.5); }
+    .section-dark .say { background: rgba(255,255,255,.07); color: #fff; }
+    .section-dark .say.no { background: rgba(208,58,58,.14); color: #ffc9c9; }
+
+    @media (max-width: 1000px) {
+      .bc-hero .container, .bc-grid-2, .font-card, .grads, .dd { grid-template-columns: 1fr; }
+      .bc-grid-3, .bc-idea, .swatches, .voice { grid-template-columns: 1fr 1fr; }
+      .bc-grid-4, .contrast { grid-template-columns: 1fr 1fr; }
+      .bc-hero img { max-width: 300px; }
+    }
+    @media (max-width: 640px) {
+      .bc-grid-3, .bc-idea, .swatches, .voice, .bc-grid-4, .contrast { grid-template-columns: 1fr; }
+      .mood-row { grid-template-columns: 90px 1fr 90px; font-size: .85rem; gap: 10px; }
+      .ts-row { grid-template-columns: 1fr; gap: 4px; }
+      .ratio-bar div { font-size: .8rem; padding: 0 10px; }
+      .bc-sec { padding: 64px 0; }
+    }
+    @media (prefers-reduced-motion: reduce) { .demo-circuit .pulse, .demo-card { animation: none; } }
+  </style>
+</head>
+<body>
+<header id="site-header"></header>
+
+<main>
+  <!-- ===== HERO ===== -->
+  <section class="page-hero bc-hero">
+    <div class="container">
+      <div>
+        <div class="crumb"><a href="index.html">WTC 2027</a> / แนวคิดการออกแบบ</div>
+        <h1 class="gold-text">แนวคิดการออกแบบ<br>WTC 2027</h1>
+        <p class="lead">คู่มือฉบับเข้าใจง่ายว่าเว็บไซต์และสื่อทั้งหมดของงาน “ดูแบบนี้” เพราะอะไร ตั้งแต่ความรู้สึกที่อยากให้ผู้ชมได้รับ สีที่เลือกใช้และความหมายของแต่ละสี ไปจนถึงตัวอักษรและองค์ประกอบกราฟิก ใช้เป็นแนวทางเดียวกันเมื่อทำสื่อชิ้นใหม่</p>
+        <div class="formula" aria-label="สูตรแนวคิด">
+          <span>รากเหง้าเกษตรไทย</span><i>+</i><span>นวัตกรรมดิจิทัล</span><i>=</i><span>มูลค่าระดับโลก</span>
+        </div>
+        <nav class="bc-toc" aria-label="สารบัญ">
+          <a href="#idea">แนวคิดหลัก</a><a href="#mood">Mood &amp; Tone</a><a href="#color">สี</a><a href="#type">ตัวอักษร</a>
+          <a href="#elements">องค์ประกอบกราฟิก</a><a href="#voice">น้ำเสียงการเขียน</a><a href="#access">การอ่านง่าย</a><a href="#dodont">ควรทำ / ไม่ควรทำ</a>
+        </nav>
+      </div>
+      <img src="assets/img/hero-leaf-th.webp" alt="ใบมันสำปะหลังลายเส้นเรืองแสงสีน้ำเงิน มีแผนที่ประเทศไทยสีทองอยู่กลางใบ" width="420" height="420">
+    </div>
+  </section>
+
+  <!-- ===== 01 แนวคิดหลัก ===== -->
+  <section class="bc-sec section-white" id="idea">
+    <div class="container">
+      <div class="bc-num">01</div>
+      <div class="kicker">แนวคิดหลัก (Big Idea)</div>
+      <h2 class="section-title">“Tapioca Beyond · Innovate for the World”</h2>
+      <p class="section-lead">มันสำปะหลังไม่ได้เป็นแค่พืชไร่ แต่คือวัตถุดิบที่ไปไกลกว่าที่คิด ทั้งอาหาร ไบโอพลาสติก กระดาษ เครื่องสำอาง และพลังงาน งานออกแบบทั้งหมดจึงเล่าเรื่องการเดินทางของ “ใบมันไทย” ที่ถูกต่อยอดด้วยเทคโนโลยี จนกลายเป็นสินค้าที่โลกต้องการ</p>
+      <div class="bc-idea">
+        <div class="bc-card"><span class="tag">ราก</span><div class="ic" aria-hidden="true">🌿</div><h3>ใบมันกับแผนที่ไทย</h3><p>สัญลักษณ์หลักของงาน ใบมันสำปะหลังลายเส้นเรืองแสงสีน้ำเงิน มีแผนที่ประเทศไทยสีทองอยู่กลางใบ บอกตรง ๆ ว่านี่คือ “มันสำปะหลังของไทย” ลายเส้นละเอียดทำให้ดูประณีตและทันสมัย ไม่ใช่ภาพเกษตรแบบชนบท</p></div>
+        <div class="bc-card"><span class="tag">นวัตกรรม</span><div class="ic" aria-hidden="true">⚡</div><h3>เส้นวงจรที่มีแสงวิ่ง</h3><p>เส้นเลือดใบถูกแปลงเป็นลายวงจรอิเล็กทรอนิกส์ มีจุดแสงวิ่งไปตามเส้น สื่อว่าเกษตรกรรมไทยกำลังขับเคลื่อนด้วยข้อมูล เทคโนโลยี และ Smart Farming</p></div>
+        <div class="bc-card"><span class="tag">โลก</span><div class="ic" aria-hidden="true">🌏</div><h3>สินค้าที่ลอยรอบใบ</h3><p>การ์ดสินค้า 13 ชนิด ตั้งแต่มันเส้น แป้ง สาคู ไปจนถึงไบโอพลาสติกและเครื่องสำอาง ลอยเป็นวงโคจรรอบใบ เหมือนห่วงโซ่มูลค่าที่ขยายออกไปสู่ตลาดโลก</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 02 MOOD & TONE ===== -->
+  <section class="bc-sec" id="mood">
+    <div class="container">
+      <div class="bc-num">02</div>
+      <div class="kicker">Mood &amp; Tone</div>
+      <h2 class="section-title">อยากให้คนดูรู้สึกอย่างไร</h2>
+      <p class="section-lead">ผู้ชมหลักคือผู้นำเข้าต่างประเทศ ผู้ประกอบการ หน่วยงานรัฐ และนักวิชาการ เราจึงต้องการภาพลักษณ์ของ “งานประชุมระดับนานาชาติที่จัดโดยภาครัฐ” ที่ดูน่าเชื่อถือแต่ไม่น่าเบื่อ</p>
+      <div class="bc-grid-4" style="margin-top:34px">
+        <div class="bc-card"><div class="ic" aria-hidden="true">🏛️</div><h3>น่าเชื่อถือ</h3><p>จัดโดยกระทรวงพาณิชย์ ต้องดูมั่นคง เป็นทางการ ข้อมูลชัดเจน คู่ค้ากล้าตัดสินใจเจรจาธุรกิจ</p></div>
+        <div class="bc-card"><div class="ic" aria-hidden="true">✨</div><h3>พรีเมียม สง่างาม</h3><p>ยกระดับภาพมันสำปะหลังจาก “พืชราคาถูก” เป็น “วัตถุดิบมูลค่าสูง” ด้วยโทนน้ำเงินเข้มคู่ทอง</p></div>
+        <div class="bc-card"><div class="ic" aria-hidden="true">🚀</div><h3>ทันสมัย มีพลัง</h3><p>ลายวงจร แสงวิ่ง และการเคลื่อนไหวเล็ก ๆ บอกว่าอุตสาหกรรมนี้กำลังก้าวหน้าด้วยนวัตกรรม</p></div>
+        <div class="bc-card"><div class="ic" aria-hidden="true">🤝</div><h3>เปิดกว้าง เป็นมิตร</h3><p>รองรับ 3 ภาษา ไทย อังกฤษ จีน ใช้ภาษาง่าย ปุ่มชัด ทุกคนเข้าถึงได้ ไม่ว่ามาจากประเทศไหน</p></div>
+      </div>
+
+      <h3 style="margin-top:50px;color:var(--navy-800)">ตำแหน่งของเราอยู่ตรงไหน</h3>
+      <p style="color:var(--muted)">จุดสีทองแสดงว่างานออกแบบของ WTC 2027 เอียงไปทางไหนระหว่างสองขั้ว</p>
+      <div class="mood-scale">
+        <div class="mood-row"><span>เป็นกันเอง</span><div class="mood-track"><i style="left:70%"></i></div><span><b>เป็นทางการ</b></span></div>
+        <div class="mood-row"><span>ดั้งเดิม</span><div class="mood-track"><i style="left:72%"></i></div><span><b>ล้ำสมัย</b></span></div>
+        <div class="mood-row"><span>สนุกสดใส</span><div class="mood-track"><i style="left:66%"></i></div><span><b>หรูหรา</b></span></div>
+        <div class="mood-row"><span><b>เรียบง่าย</b></span><div class="mood-track"><i style="left:38%"></i></div><span>หวือหวา</span></div>
+        <div class="mood-row"><span>ท้องถิ่น</span><div class="mood-track"><i style="left:78%"></i></div><span><b>สากล</b></span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 03 สี ===== -->
+  <section class="bc-sec section-white" id="color">
+    <div class="container">
+      <div class="bc-num">03</div>
+      <div class="kicker">ชุดสี (Color Palette)</div>
+      <h2 class="section-title">สีหลัก 4 สี และความหมาย</h2>
+      <p class="section-lead">ทุกสีถูกเลือกให้มีเหตุผลทั้งในแง่ความรู้สึก ความหมายทางวัฒนธรรม และการอ่านง่าย คลิกที่แถบสีเพื่อคัดลอกรหัสสีไปใช้ได้ทันที</p>
+
+      <div class="swatches">
+        <article class="sw">
+          <button class="sw-chip" data-hex="#061440" style="background:#061440;color:#fff"><span class="role">สีหลัก · Primary</span><span><span class="hex">#061440</span><br><span class="copied">คัดลอกแล้ว ✓</span></span></button>
+          <div class="shades"><i style="background:#030a24"></i><i style="background:#061440"></i><i style="background:#0a1f5c"></i><i style="background:#0f2c80"></i></div>
+          <div class="sw-body">
+            <h3>น้ำเงินราตรี (Midnight Navy)</h3>
+            <div class="feel">มั่นคง · น่าเชื่อถือ · เป็นทางการ</div>
+            <p>สีพื้นหลักของเว็บและสื่อทุกชิ้น เป็นสีที่คนทั่วโลกเชื่อมโยงกับความน่าเชื่อถือ ภาครัฐ และการเงิน ช่วยให้งานดูจริงจังระดับนานาชาติ</p>
+            <ul><li>ความลึกของท้องฟ้ายามค่ำ ทำให้สีทองและแสงวิ่ง “เปล่งประกาย” เหมือนดาว</li><li>ใช้กับพื้นหลังใหญ่ แถบเมนู และหัวข้อบนพื้นขาว</li></ul>
+          </div>
+        </article>
+        <article class="sw">
+          <button class="sw-chip" data-hex="#DCB866" style="background:var(--gold-grad);color:#061440"><span class="role">สีเน้น · Accent</span><span><span class="hex">#DCB866</span><br><span class="copied">คัดลอกแล้ว ✓</span></span></button>
+          <div class="shades"><i style="background:#f6e7b8"></i><i style="background:#ecd290"></i><i style="background:#dcb866"></i><i style="background:#a8802f"></i><i style="background:#7d5d1c"></i></div>
+          <div class="sw-body">
+            <h3>ทองแป้งมัน (Tapioca Gold)</h3>
+            <div class="feel">มีคุณค่า · มั่งคั่ง · ความเป็นไทย</div>
+            <p>สีของมูลค่าเพิ่ม บอกว่ามันสำปะหลังคือ “ทองคำของเกษตรกรไทย” และเป็นสีที่พบในศิลปะไทย วัด และงานพระราชพิธี</p>
+            <ul><li>ในวัฒนธรรมจีน (ผู้นำเข้ารายใหญ่) ทองหมายถึงความมั่งคั่งและโชคดี</li><li>ใช้กับปุ่มสำคัญ หัวข้อใหญ่ ตัวเลข และเส้นตกแต่ง ไม่ใช้เป็นพื้นผืนใหญ่</li></ul>
+          </div>
+        </article>
+        <article class="sw">
+          <button class="sw-chip" data-hex="#5FD3FF" style="background:linear-gradient(135deg,#1a47c4,#2a63e6 55%,#5fd3ff);color:#fff"><span class="role">สีเทคโนโลยี · Digital</span><span><span class="hex">#5FD3FF</span><br><span class="copied">คัดลอกแล้ว ✓</span></span></button>
+          <div class="shades"><i style="background:#1a47c4"></i><i style="background:#2a63e6"></i><i style="background:#5fd3ff"></i></div>
+          <div class="sw-body">
+            <h3>ฟ้าดิจิทัล (Digital Cyan &amp; Royal Blue)</h3>
+            <div class="feel">นวัตกรรม · ความเร็ว · อนาคต</div>
+            <p>สีของหน้าจอ แสงไฟ LED และข้อมูล ใช้กับเส้นแสงวิ่ง คำขวัญ และจุดที่ต้องการบอกว่า “นี่คือเรื่องเทคโนโลยี”</p>
+            <ul><li>น้ำเงินสด (#2A63E6) ใช้ไล่เฉดในพื้นหลังให้มีมิติ</li><li>ฟ้าสว่างใช้น้อยมาก เป็นแค่ประกายแสง</li></ul>
+          </div>
+        </article>
+        <article class="sw">
+          <button class="sw-chip" data-hex="#F4F6FC" style="background:#f4f6fc;color:#0a1f5c;box-shadow:inset 0 0 0 1px #e3e7f3"><span class="role">สีพื้น · Neutral</span><span><span class="hex">#F4F6FC</span><br><span class="copied">คัดลอกแล้ว ✓</span></span></button>
+          <div class="shades"><i style="background:#ffffff"></i><i style="background:#f4f6fc"></i><i style="background:#e3e7f3"></i></div>
+          <div class="sw-body">
+            <h3>ขาวแป้ง (Starch White)</h3>
+            <div class="feel">สะอาด · โปร่ง · อ่านง่าย</div>
+            <p>ขาวอมฟ้าอ่อน ๆ เหมือนสีของแป้งมันสำปะหลังบริสุทธิ์ ใช้เป็นพื้นของส่วนที่มีเนื้อหามาก เช่น แบบฟอร์มและตาราง ให้สายตาได้พัก</p>
+            <ul><li>ทำให้หน้าเว็บมีจังหวะสลับ มืด–สว่าง ไม่อึดอัด</li></ul>
+          </div>
+        </article>
+        <article class="sw">
+          <button class="sw-chip" data-hex="#0B1433" style="background:#0b1433;color:#fff"><span class="role">สีตัวอักษร · Ink</span><span><span class="hex">#0B1433</span><br><span class="copied">คัดลอกแล้ว ✓</span></span></button>
+          <div class="shades"><i style="background:#0b1433"></i><i style="background:#5b678c"></i></div>
+          <div class="sw-body">
+            <h3>หมึกน้ำเงิน (Ink) และเทาหมอก (Muted)</h3>
+            <div class="feel">ชัดเจน · นุ่มนวลกว่าสีดำ</div>
+            <p>ตัวอักษรบนพื้นขาวไม่ใช้สีดำสนิท แต่ใช้น้ำเงินเข้มเกือบดำ ให้กลมกลืนกับชุดสี และใช้เทาอมน้ำเงิน (#5B678C) กับคำอธิบายรอง</p>
+          </div>
+        </article>
+        <article class="sw">
+          <div class="sw-chip" style="background:#fff;color:#0a1f5c;cursor:default;box-shadow:inset 0 0 0 1px #e3e7f3"><span class="role">สีสถานะ · Status</span><span style="display:flex;gap:8px"><i style="width:34px;height:34px;border-radius:8px;background:#2f9e5b"></i><i style="width:34px;height:34px;border-radius:8px;background:#e0a526"></i><i style="width:34px;height:34px;border-radius:8px;background:#d03a3a"></i></span></div>
+          <div class="sw-body">
+            <h3>เขียว · เหลือง · แดง</h3>
+            <div class="feel">ใช้เฉพาะเมื่อต้องสื่อสถานะ</div>
+            <p>สำเร็จ / ข้อควรระวัง / ผิดพลาด ใช้ในแบบฟอร์มและหน้าเจ้าหน้าที่เท่านั้น ไม่นำมาใช้ตกแต่ง เพื่อไม่ให้แย่งความสนใจจากสีหลัก</p>
+          </div>
+        </article>
+      </div>
+
+      <div class="ratio">
+        <h3 style="color:var(--navy-800)">สัดส่วนการใช้สี 60 : 30 : 10</h3>
+        <p style="color:var(--muted)">กฎง่าย ๆ ที่นักออกแบบใช้ให้ภาพดูสมดุล ถ้าทุกอย่างเป็นสีทอง สีทองก็จะไม่พิเศษอีกต่อไป</p>
+        <div class="ratio-bar" role="img" aria-label="น้ำเงิน 60 เปอร์เซ็นต์ ขาว 30 เปอร์เซ็นต์ ทองและฟ้า 10 เปอร์เซ็นต์">
+          <div style="flex:60;background:var(--navy-grad);color:#fff">60% น้ำเงิน</div>
+          <div style="flex:30;background:#f4f6fc;color:#0a1f5c">30% ขาว</div>
+          <div style="flex:7;background:var(--gold-grad);color:#061440;justify-content:center">ทอง</div>
+          <div style="flex:3;background:#5fd3ff"></div>
+        </div>
+        <div class="ratio-note"><span>พื้นหลัก บรรยากาศ ความน่าเชื่อถือ</span><span>พื้นที่เนื้อหา อ่านสบาย</span><span>จุดเน้น</span></div>
+      </div>
+
+      <h3 style="margin-top:46px;color:var(--navy-800)">การไล่เฉดสี (Gradient)</h3>
+      <div class="grads">
+        <div class="grad" style="background:var(--gold-grad);color:#061440"><b>ทองโลหะ (Metallic Gold)</b><small>ไล่ 4 จังหวะ สว่าง–เข้ม–สว่าง ให้ดูเหมือนแผ่นทองสะท้อนแสง ใช้กับปุ่มและหัวข้อ</small></div>
+        <div class="grad" style="background:var(--navy-grad);color:#fff"><b>แสงสปอตไลต์ (Navy Spotlight)</b><small>แสงสีน้ำเงินสดจากมุมขวาบน จางลงสู่น้ำเงินเข้ม เหมือนเวทีงานประชุมที่มีไฟส่อง</small></div>
+      </div>
+
+      <div class="culture">
+        <h3 style="color:var(--navy-800)">ความหมายของสีในสายตาผู้ชมต่างชาติ</h3>
+        <div class="bc-grid-3" style="margin-top:18px">
+          <div class="bc-card"><h3>🇹🇭 ไทย</h3><p>น้ำเงินเกี่ยวข้องกับสถาบันและความมั่นคง ทองคือความรุ่งเรืองและศิลปะชั้นสูง ทั้งสองสีจึงให้ความรู้สึก “เกียรติยศ” เหมาะกับงานที่จัดโดยภาครัฐ</p></div>
+          <div class="bc-card"><h3>🇨🇳 จีน</h3><p>ทองเป็นสีมงคล สื่อถึงความร่ำรวยและความสำเร็จทางธุรกิจ ผู้นำเข้าจีนเป็นกลุ่มสำคัญที่สุดของมันสำปะหลังไทย สีนี้จึงสื่อสารได้ตรงใจ</p></div>
+          <div class="bc-card"><h3>🌐 สากล</h3><p>น้ำเงินเข้มเป็นสีที่ “ปลอดภัย” ที่สุดในเชิงธุรกิจระหว่างประเทศ ไม่มีความหมายด้านลบในวัฒนธรรมหลัก และเป็นสีของงานประชุมและองค์กรระดับโลก</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 04 ตัวอักษร ===== -->
+  <section class="bc-sec section-dark" id="type">
+    <div class="container">
+      <div class="bc-num">04</div>
+      <div class="kicker">ตัวอักษร (Typography)</div>
+      <h2 class="section-title">ฟอนต์ 3 ตระกูล หน้าที่ไม่ซ้ำกัน</h2>
+      <p class="section-lead">ฟอนต์ทั้งหมดเป็นฟอนต์ฟรีจาก Google Fonts (ใช้ได้ทั้งงานส่วนตัวและเชิงพาณิชย์) และถูกฝังไว้ในไฟล์ PowerPoint แล้ว เปิดเครื่องไหนก็แสดงผลเหมือนกัน</p>
+      <div class="fonts">
+        <div class="font-card">
+          <div class="font-demo" style="font-family:Anuphan"><div class="big">มันสำปะหลังไทย</div><div class="abc">กขฃคฅฆง 0123456789 · Aa Bb Cc · 木薯</div></div>
+          <div class="font-info">
+            <h3 style="font-family:Anuphan">Anuphan (อนุพันธ์)</h3>
+            <div class="use">ฟอนต์หลัก · เนื้อหา หัวข้อภาษาไทย ปุ่ม แบบฟอร์ม</div>
+            <p>ฟอนต์ไทยแบบ “ไม่มีหัว” ที่ออกแบบให้อ่านง่ายบนหน้าจอ ดูทันสมัยแต่ยังสุภาพ ไม่แข็งกระด้างเหมือนฟอนต์ราชการแบบเก่า และมีตัวอังกฤษในชุดเดียวกัน ทำให้ข้อความไทยปนอังกฤษดูกลมกลืน</p>
+            <div class="weights"><span style="font-weight:300">Light 300</span><span>Regular 400</span><span style="font-weight:500">Medium 500</span><span style="font-weight:600">SemiBold 600</span><span style="font-weight:700">Bold 700</span></div>
+          </div>
+        </div>
+        <div class="font-card">
+          <div class="font-demo" style="font-family:Oswald;letter-spacing:.08em"><div class="big">TAPIOCA BEYOND</div><div class="abc">3 DAYS · 600+ PARTICIPANTS · 0123456789</div></div>
+          <div class="font-info">
+            <h3 style="font-family:Oswald;letter-spacing:.04em">Oswald</h3>
+            <div class="use">ฟอนต์รอง · คำขวัญ ตัวเลข นับถอยหลัง ป้ายกำกับ</div>
+            <p>ตัวอักษรอังกฤษแบบผอมสูง ได้แรงบันดาลใจจากป้ายประกาศและโปสเตอร์ยุคคลาสสิก ใส่ตัวเลขและคำภาษาอังกฤษได้มากในพื้นที่น้อย ให้ความรู้สึกเป็นงานอีเวนต์และกีฬาระดับโลก มักเว้นระยะตัวอักษรกว้างให้ดูหรู</p>
+            <div class="weights"><span style="font-family:Oswald">Regular 400</span><span style="font-family:Oswald;font-weight:500">Medium 500</span><span style="font-family:Oswald;font-weight:600">SemiBold 600</span></div>
+          </div>
+        </div>
+        <div class="font-card">
+          <div class="font-demo" style="font-family:Anton"><div class="big gold-text" style="text-transform:uppercase">World Tapioca 2027</div><div class="abc" style="font-family:Anton;letter-spacing:.05em">8TH EDITION · BANGKOK</div></div>
+          <div class="font-info">
+            <h3 style="font-family:Anton;font-weight:400;letter-spacing:.03em">Anton</h3>
+            <div class="use">ฟอนต์แสดงผล · ชื่องานขนาดใหญ่ ตัวเลขเด่นใน Infographic</div>
+            <p>หนาและแน่นที่สุดในชุด ใช้เฉพาะคำสั้น ๆ ขนาดใหญ่มาก เช่น ชื่องานบนหน้าแรก เพื่อให้มองเห็นได้ทันทีแม้จากระยะไกล คล้ายตัวอักษรบนป้ายเวที ใช้เป็นตัวพิมพ์ใหญ่ทั้งหมดเสมอ</p>
+            <div class="weights"><span style="font-family:Anton">Regular 400 (น้ำหนักเดียว)</span></div>
+          </div>
+        </div>
+      </div>
+      <p style="margin-top:18px;color:#c3cff5;font-size:.92rem">ภาษาจีนใช้ <b style="font-family:'Noto Sans SC'">Noto Sans SC (思源黑体)</b> ซึ่งมีโครงสร้างเรียบ ไม่มีหัว เข้าชุดกับ Anuphan</p>
+
+      <div class="type-scale" aria-label="ขนาดตัวอักษร">
+        <div class="ts-row"><small>ชื่องาน<br>Anton · 64–96 px</small><div style="font-family:Anton;font-size:clamp(2rem,5vw,3.6rem);line-height:1;text-transform:uppercase">World Tapioca</div></div>
+        <div class="ts-row"><small>หัวข้อหลัก<br>Anuphan Bold · 36–44 px</small><div style="font-size:clamp(1.6rem,3.4vw,2.6rem);font-weight:700">กำหนดการจัดงาน</div></div>
+        <div class="ts-row"><small>หัวข้อรอง<br>Anuphan SemiBold · 20–24 px</small><div style="font-size:1.4rem;font-weight:600">Business Networking</div></div>
+        <div class="ts-row"><small>ป้ายกำกับ<br>Oswald · 14–16 px · เว้นระยะกว้าง</small><div style="font-family:Oswald;letter-spacing:.2em;color:var(--gold-600)">HIGHLIGHTS</div></div>
+        <div class="ts-row"><small>เนื้อหา<br>Anuphan Regular · 17 px · บรรทัด 1.65</small><div style="font-size:17px;white-space:normal">เวทีสัมมนาระดับโลก พร้อมนิทรรศการครบวงจรตั้งแต่ต้นน้ำถึงปลายน้ำ</div></div>
+        <div class="ts-row"><small>คำอธิบายเล็ก<br>Anuphan · 13–14 px · สีเทาหมอก</small><div style="font-size:14px;color:var(--muted)">* กำหนดการเบื้องต้น อาจมีการเปลี่ยนแปลง</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 05 องค์ประกอบกราฟิก ===== -->
+  <section class="bc-sec section-white" id="elements">
+    <div class="container">
+      <div class="bc-num">05</div>
+      <div class="kicker">องค์ประกอบกราฟิก</div>
+      <h2 class="section-title">ชิ้นส่วนที่ทำให้ทุกสื่อ “เป็นชุดเดียวกัน”</h2>
+      <div class="bc-grid-3" style="margin-top:34px">
+        <div class="bc-card">
+          <div class="elem-demo">
+            <svg class="demo-circuit" viewBox="0 0 260 120" width="260" height="120" aria-hidden="true">
+              <path class="base" d="M10 100 H80 L110 60 H170 L200 20 H250"/><path class="base" d="M10 30 H60 L90 70 H250"/>
+              <path class="pulse" d="M10 100 H80 L110 60 H170 L200 20 H250"/><path class="pulse p2" d="M10 30 H60 L90 70 H250"/>
+            </svg>
+          </div>
+          <h3>เส้นแสงวิ่ง</h3><p>เส้นบางสีฟ้าโปร่ง มีจุดแสงวิ่งช้า ๆ ตามเส้น ใช้แทน “การไหลของข้อมูล” เคลื่อนไหวนุ่มนวล ไม่กะพริบเร็ว</p>
+        </div>
+        <div class="bc-card">
+          <div class="elem-demo"><div class="demo-card"><img src="assets/img/products/bubble-tea.webp" alt="" width="64" height="64">ชานมไข่มุก</div></div>
+          <h3>การ์ดแก้วลอยตัว</h3><p>การ์ดโปร่งแสงขอบทอง ลอยขึ้นลงเบา ๆ เหมือนกระจกฝ้า (Glassmorphism) ใช้แสดงสินค้าและข้อมูลสั้น ๆ บนพื้นเข้ม</p>
+        </div>
+        <div class="bc-card">
+          <div class="elem-demo"><div class="demo-btns"><a class="btn btn-gold btn-sm" href="register.html">ลงทะเบียน</a><span class="btn btn-ghost btn-sm" style="background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.5)">ดูกำหนดการ</span></div></div>
+          <h3>ปุ่มทรงแคปซูล</h3><p>ปุ่มหลักสีทองโลหะ ปุ่มรองเป็นเส้นขอบ มุมโค้งมนเต็มที่ ให้ความรู้สึกเป็นมิตรและกดง่ายบนมือถือ</p>
+        </div>
+        <div class="bc-card">
+          <div class="elem-demo"><div class="demo-radius"><div><i style="border-radius:8px"></i><small>8–12</small></div><div><i style="border-radius:18px"></i><small>18</small></div><div><i style="border-radius:999px"></i><small>วงกลม</small></div></div></div>
+          <h3>มุมโค้ง</h3><p>การ์ดใช้มุมโค้ง 18 px เป็นหลัก ช่องกรอกข้อมูล 8–12 px ปุ่มและป้ายใช้ทรงแคปซูล ไม่มีมุมแหลมเลย ให้ภาพรวมนุ่มนวล</p>
+        </div>
+        <div class="bc-card">
+          <div class="elem-demo"><div class="demo-icons" id="demo-icons"></div></div>
+          <h3>ไอคอนลายเส้น</h3><p>ไอคอนเส้นบางขนาดเท่ากัน วางในกล่องสีทองหรือน้ำเงิน ไม่ใช้ไอคอนการ์ตูนหรือภาพ 3 มิติ ให้ดูเป็นระเบียบ</p>
+        </div>
+        <div class="bc-card">
+          <div class="elem-demo" style="background:#061440;gap:18px;display:flex;align-items:center;justify-content:center">
+            <img src="assets/img/logo-moc.png" alt="ตรากระทรวงพาณิชย์" style="height:64px;width:auto;filter:drop-shadow(0 0 10px rgba(255,255,255,.35))">
+            <span style="width:1px;height:50px;background:rgba(220,184,102,.6)"></span>
+            <img src="assets/img/logo-dft.png" alt="ตรากรมการค้าต่างประเทศ" style="height:56px;width:auto;filter:brightness(0) invert(1)">
+          </div>
+          <h3>ตราหน่วยงาน</h3><p>เรียงกระทรวงพาณิชย์ก่อน ตามด้วยกรมการค้าต่างประเทศ คั่นด้วยเส้นทองบาง บนพื้นเข้มใช้ตรากรมฯ เป็นสีขาว ให้เห็นชัดและไม่จม</p>
+        </div>
+      </div>
+
+      <div class="bc-grid-2" style="margin-top:28px">
+        <div class="bc-card"><h3>📷 ภาพประกอบ</h3><p>ใช้ภาพสินค้าจริงตัดพื้นหลังโปร่งใส วางบนพื้นเข้มให้ดูเหมือนสินค้าลอยอยู่ในพื้นที่จัดแสดง หลีกเลี่ยงภาพสต็อกคนจับมือหรือภาพไร่ที่ดูเก่า</p></div>
+        <div class="bc-card"><h3>🎞️ การเคลื่อนไหว</h3><p>เคลื่อนไหวช้า นุ่ม และมีจุดประสงค์ เช่น ค่อย ๆ ปรากฏเมื่อเลื่อนลง ลอยขึ้นลงเบา ๆ ถ้าผู้ใช้ตั้งค่าเครื่องให้ “ลดการเคลื่อนไหว” เว็บจะหยุดแอนิเมชันให้อัตโนมัติ</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 06 น้ำเสียง ===== -->
+  <section class="bc-sec section-dark" id="voice">
+    <div class="container">
+      <div class="bc-num">06</div>
+      <div class="kicker">น้ำเสียงการเขียน (Voice)</div>
+      <h2 class="section-title">เขียนอย่างไรให้เป็น WTC 2027</h2>
+      <div class="voice">
+        <div class="bc-card"><h3>สุภาพแต่ไม่แข็ง</h3><p>เป็นทางการพอให้เกียรติผู้อ่าน แต่ไม่ใช้ภาษาราชการยาว ๆ</p><div class="say">ลงทะเบียนวันนี้ รับ E-Ticket ทางอีเมลทันที</div><div class="say no">ขอความกรุณาท่านดำเนินการกรอกแบบฟอร์มเพื่อการลงทะเบียน</div></div>
+        <div class="bc-card"><h3>สั้น ชัด ทำได้ทันที</h3><p>บอกสิ่งที่ผู้อ่านต้องทำก่อน รายละเอียดตามหลัง ปุ่มใช้คำกริยา</p><div class="say">ดาวน์โหลดกำหนดการ (PDF)</div><div class="say no">คลิกที่นี่</div></div>
+        <div class="bc-card"><h3>มั่นใจ มองไปข้างหน้า</h3><p>เน้นโอกาส นวัตกรรม และความร่วมมือ ไม่โอ้อวดเกินจริง</p><div class="say">มันสำปะหลังไทย ก้าวไกลด้วยนวัตกรรม สร้างมูลค่าสู่ตลาดโลก</div><div class="say no">งานที่ยิ่งใหญ่ที่สุดในโลก!!!</div></div>
+      </div>
+      <p style="margin-top:24px;color:#c3cff5">ทุกข้อความมี 3 ภาษา ไทย · English · 中文 ชื่อเฉพาะ เช่น Business Networking และ Field Trip ใช้ทับศัพท์อังกฤษได้ เพราะเป็นคำที่ผู้ร่วมงานคุ้นเคย</p>
+    </div>
+  </section>
+
+  <!-- ===== 07 การเข้าถึง ===== -->
+  <section class="bc-sec section-white" id="access">
+    <div class="container">
+      <div class="bc-num">07</div>
+      <div class="kicker">อ่านง่ายสำหรับทุกคน</div>
+      <h2 class="section-title">ความต่างของสีที่วัดได้จริง</h2>
+      <p class="section-lead">มาตรฐานสากล WCAG กำหนดว่าข้อความทั่วไปควรมีค่าความต่างของสี (contrast) อย่างน้อย 4.5 : 1 ชุดสีของเราผ่านเกณฑ์สบาย ๆ ยกเว้นทองสว่างบนพื้นขาว ซึ่งเราจึงไม่ใช้กับตัวอักษร</p>
+      <div class="contrast">
+        <div class="ct" style="background:#061440;color:#dcb866"><b>ทองบนน้ำเงิน</b><small>9.4 : 1 <span class="pass">ผ่าน AAA</span></small></div>
+        <div class="ct" style="background:#ffffff;color:#0a1f5c;box-shadow:inset 0 0 0 1px #e3e7f3"><b>น้ำเงินบนขาว</b><small>15.4 : 1 <span class="pass">ผ่าน AAA</span></small></div>
+        <div class="ct" style="background:#061440;color:#5fd3ff"><b>ฟ้าบนน้ำเงิน</b><small>10.4 : 1 <span class="pass">ผ่าน AAA</span></small></div>
+        <div class="ct" style="background:#ffffff;color:#5b678c;box-shadow:inset 0 0 0 1px #e3e7f3"><b>เทาหมอกบนขาว</b><small>5.6 : 1 <span class="pass">ผ่าน AA</span></small></div>
+        <div class="ct" style="background:#ffffff;color:#7d5d1c;box-shadow:inset 0 0 0 1px #e3e7f3"><b>ทองเข้มบนขาว</b><small>6.1 : 1 <span class="pass">ผ่าน AA</span></small></div>
+        <div class="ct" style="background:#ffffff;color:#c9a24a;box-shadow:inset 0 0 0 1px #e3e7f3"><b>ทองสว่างบนขาว</b><small>2.4 : 1 <span class="fail">ไม่ผ่าน · ห้ามใช้กับข้อความ</span></small></div>
+        <div class="ct" style="background:#dcb866;color:#061440"><b>น้ำเงินบนปุ่มทอง</b><small>9.4 : 1 <span class="pass">ผ่าน AAA</span></small></div>
+        <div class="ct" style="background:#061440;color:#ffffff"><b>ขาวบนน้ำเงิน</b><small>17.8 : 1 <span class="pass">ผ่าน AAA</span></small></div>
+      </div>
+      <p style="margin-top:20px;color:var(--muted);font-size:.94rem">นอกจากสี เว็บยังรองรับการใช้คีย์บอร์ด มีกรอบไฮไลต์เมื่อเลือกปุ่ม และมีคำอธิบายภาพสำหรับโปรแกรมอ่านหน้าจอ</p>
+    </div>
+  </section>
+
+  <!-- ===== 08 ควรทำ / ไม่ควรทำ ===== -->
+  <section class="bc-sec" id="dodont">
+    <div class="container">
+      <div class="bc-num">08</div>
+      <div class="kicker">สรุปสั้น ๆ</div>
+      <h2 class="section-title">ควรทำ / ไม่ควรทำ</h2>
+      <div class="dd">
+        <div class="bc-card"><h3>✓ ควรทำ</h3><ul>
+          <li>ใช้พื้นน้ำเงินเข้มเป็นหลัก แล้วเน้นด้วยทองเพียงจุดสำคัญ</li>
+          <li>ใช้ใบมันกับแผนที่ไทยเป็นภาพหลักของสื่อทุกชิ้น</li>
+          <li>ใช้ Anuphan กับภาษาไทย Oswald กับตัวเลขและคำขวัญ</li>
+          <li>เว้นพื้นที่ว่างให้มาก ให้เนื้อหาหายใจได้</li>
+          <li>ใช้ภาพสินค้าจริงตัดพื้นหลัง</li>
+          <li>ทำข้อความครบ 3 ภาษาเสมอ</li>
+        </ul></div>
+        <div class="bc-card dont"><h3>✕ ไม่ควรทำ</h3><ul>
+          <li>ใช้สีทองเป็นพื้นผืนใหญ่ หรือใช้ทองสว่างเป็นตัวอักษรบนพื้นขาว</li>
+          <li>เพิ่มสีใหม่ เช่น เขียวสด ส้ม ชมพู เพื่อตกแต่ง</li>
+          <li>ใช้ฟอนต์มีหัวแบบราชการ หรือฟอนต์ลายมือ</li>
+          <li>ยืด บีบ หรือเปลี่ยนสีตราหน่วยงาน</li>
+          <li>ใส่แอนิเมชันกะพริบเร็ว หรือเคลื่อนไหวพร้อมกันหลายอย่าง</li>
+          <li>ใช้ภาพการ์ตูนหรือภาพสต็อกที่ไม่เกี่ยวกับมันสำปะหลัง</li>
+        </ul></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="site-footer"></footer>
+
+<script src="assets/js/i18n.js"></script>
+<script src="assets/js/common.js"></script>
+<script src="assets/js/data.js"></script>
+<script>
+  /* หน้านี้เป็นภาษาไทย: คลิกแถบสีเพื่อคัดลอกรหัสสี และแสดงตัวอย่างไอคอนจากชุดไอคอนของเว็บ */
+  document.addEventListener("DOMContentLoaded", () => {
+    initPage({ active: "brand" });
+    document.getElementById("demo-icons").innerHTML = ["mic", "booth", "shake"].map((k) => `<span>${icon(k)}</span>`).join("");
+    document.querySelectorAll(".sw-chip[data-hex]").forEach((b) => b.addEventListener("click", async () => {
+      try { await navigator.clipboard.writeText(b.dataset.hex); } catch { /* เบราว์เซอร์ไม่อนุญาตคลิปบอร์ด */ }
+      b.classList.add("ok"); setTimeout(() => b.classList.remove("ok"), 1400);
+    }));
+  });
+</script>
+</body>
+</html>

@@ -311,6 +311,7 @@ function renderFooter() {
           <li><a href="networking.html" data-i18n="nav.bn">Business Networking</a></li>
           <li><a href="index.html#agenda" data-i18n="nav.agenda">กำหนดการ</a></li>
           <li><a href="index.html#exhibition" data-i18n="nav.exhibition">นิทรรศการ</a></li>
+          <li><a href="brand.html" data-i18n="foot.brand">แนวคิดการออกแบบ</a></li>
           <li><a href="admin.html" data-i18n="foot.staff">สำหรับเจ้าหน้าที่</a></li>
         </ul>
       </div>
