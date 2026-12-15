@@ -34,7 +34,7 @@ function allProfiles() {
   const regs = Store.regs();
   const mine = Store.bn().map((p) => {
     const r = regs.find((x) => x.id === p.reg) || {};
-    return { ...p, org: r.org || "-", country: r.country || "-", roles: r.role || [], products: r.products || [], mine: true };
+    return { ...p, org: r.org || "-", country: r.country || "-", roles: r.role || [], products: r.products || [], mine: !(r.org || "").endsWith(" (Sample)") };
   });
   return [...mine, ...SAMPLE_BN];
 }

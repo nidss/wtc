@@ -6,7 +6,7 @@ window.I18N = {
   en: {
     "nav.about": "About", "nav.agenda": "Agenda", "nav.exhibition": "Exhibition", "nav.bn": "Business Networking",
     "nav.news": "News", "nav.register": "Register",
-    "md.title": "Media Kit", "md.admin": "Staff (Admin)", "md.brand": "Design concept, colours and fonts", "md.motion": "30-second event video", "md.deck": "Design concept, 13 slides (Thai)",
+    "md.title": "Media Kit", "md.admin": "Staff (Admin)", "md.brand": "Design concept, colours and fonts", "md.motion": "30-second event video", "md.deck": "Design concept, 14 slides (Thai)",
     "foot.about": "The 8th World Tapioca Conference, organized by the Department of Foreign Trade, Ministry of Commerce, Thailand, together with public, private and farming sectors.",
     "foot.links": "Quick Links", "foot.staff": "Staff Dashboard", "foot.brand": "Design Concept", "foot.contact": "Contact Us",
     "foot.org": "General Commodities Trade Administration Division, Department of Foreign Trade",
@@ -101,7 +101,7 @@ window.I18N = {
   },
 
   zh: {
-    "md.title": "宣传资料", "md.admin": "工作人员入口（Admin）", "md.brand": "设计理念、色彩与字体", "md.motion": "30 秒活动视频", "md.deck": "设计理念 13 页演示文稿（泰语）",
+    "md.title": "宣传资料", "md.admin": "工作人员入口（Admin）", "md.brand": "设计理念、色彩与字体", "md.motion": "30 秒活动视频", "md.deck": "设计理念 14 页演示文稿（泰语）",
     "nav.about": "关于大会", "nav.agenda": "日程", "nav.exhibition": "展览", "nav.bn": "商务对接",
     "nav.news": "新闻", "nav.register": "注册",
     "foot.about": "第八届世界木薯大会，由泰国商务部对外贸易厅联合政府、企业及农业界共同举办。",

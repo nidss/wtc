@@ -175,6 +175,27 @@
     .sys-grid ul { list-style: none; padding: 0; margin: 14px 0 0; display: grid; gap: 7px; }
     .sys-grid li { position: relative; padding-left: 22px; font-size: .92rem; color: var(--ink); line-height: 1.5; }
     .sys-grid li::before { content: ""; position: absolute; left: 2px; top: .5em; width: 10px; height: 10px; border-radius: 50%; background: var(--gold-grad); box-shadow: 0 0 0 3px rgba(220,184,102,.18); }
+    .sd-head { margin-top: 72px; text-align: center; }
+    .sd-head h3 { font-family: var(--font-display); font-size: 1.6rem; color: var(--navy-800); margin: 0 0 6px; }
+    .sd-head p { margin: 0; color: var(--muted, #5a6488); font-size: .95rem; }
+    .sd-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: 52px; align-items: center; margin-top: 56px; }
+    .sd-row.rev .sd-text { order: 2; }
+    .sd-no { display: inline-block; font-family: "Anton", var(--font-display); font-size: 2.4rem; line-height: 1; color: var(--gold-600); }
+    .sd-text h4 { font-family: var(--font-display); font-size: 1.35rem; color: var(--navy-800); margin: 8px 0 8px; }
+    .sd-text > p { margin: 0; color: #4a5378; line-height: 1.65; }
+    .sd-text ul { list-style: none; padding: 0; margin: 16px 0 0; display: grid; gap: 9px; }
+    .sd-text li { position: relative; padding-left: 24px; font-size: .94rem; color: var(--ink); line-height: 1.55; }
+    .sd-text li::before { content: ""; position: absolute; left: 2px; top: .5em; width: 10px; height: 10px; border-radius: 50%; background: var(--gold-grad); box-shadow: 0 0 0 3px rgba(220,184,102,.18); }
+    .sd-shot { position: relative; margin: 0; }
+    .sd-browser { background: #fff; border-radius: 14px; overflow: hidden; box-shadow: 0 24px 60px -24px rgba(10,31,92,.45), 0 0 0 1px #e3e7f3; }
+    .sd-bar { display: flex; align-items: center; gap: 6px; height: 34px; padding: 0 14px; background: #eef1f8; border-bottom: 1px solid #e3e7f3; }
+    .sd-bar i { width: 10px; height: 10px; border-radius: 50%; background: #d3d9e8; }
+    .sd-bar i:nth-child(1) { background: #f26b5b; } .sd-bar i:nth-child(2) { background: #f5c04f; } .sd-bar i:nth-child(3) { background: #5fc77a; }
+    .sd-bar span { margin-left: 12px; flex: 1; max-width: 360px; padding: 3px 12px; border-radius: 999px; background: #fff; font-size: .74rem; color: #6a7396; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .sd-browser img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; }
+    .sd-paper { position: absolute; right: -22px; bottom: -34px; width: 34%; border-radius: 4px; background: #fff; box-shadow: 0 18px 40px -12px rgba(10,31,92,.45), 0 0 0 1px #e3e7f3; transform: rotate(3deg); }
+    .sd-paper img { display: block; width: 100%; height: auto; border-radius: 4px; }
+    .sd-paper b { position: absolute; left: -12px; top: -12px; padding: 4px 10px; border-radius: 999px; background: #c8372d; color: #fff; font-size: .72rem; letter-spacing: .06em; font-family: var(--font-body); }
     .sys-flow { margin-top: 28px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; font-size: .9rem; color: var(--navy-800); }
     .sys-flow span { padding: 8px 16px; border-radius: 999px; background: #fff; box-shadow: inset 0 0 0 1px #e3e7f3; }
     .sys-flow b { color: var(--gold-600); font-weight: 600; }
@@ -186,6 +207,9 @@
       .bc-hero img { max-width: 300px; }
       .devices { grid-template-columns: 1fr 1fr; }
       .sys-grid { grid-template-columns: 1fr 1fr; }
+      .sd-row, .sd-row.rev { grid-template-columns: 1fr; gap: 26px; margin-top: 48px; }
+      .sd-row.rev .sd-text { order: 0; }
+      .sd-paper { right: 0; bottom: -22px; width: 38%; }
       .sys-grid .bc-card, .sys-grid .bc-card.wide { grid-column: auto; }
       .dev-desktop { grid-column: 1 / -1; }
       .dev-desktop .dev-frame { max-width: 520px; }
@@ -548,6 +572,32 @@
         <div class="bc-card"><span class="sys-no">06</span><div class="ic" aria-hidden="true">🗂️</div><h3>รายงาน PDF และที่เก็บไฟล์อัปโหลด</h3><p>เอกสารพร้อมส่งต่อ ไฟล์อยู่รวมที่เดียว</p><ul><li>รายงาน PDF ขนาด A4: ภาพรวม ผู้ลงทะเบียน เช็กอิน จับคู่ธุรกิจ และ VIP</li><li>รายชื่อผู้ที่ยังไม่มาในแต่ละกิจกรรม</li><li>คลังไฟล์เก็บโบรชัวร์บริษัท รูปข่าว และเอกสารของเจ้าหน้าที่</li><li>ค้นหา เปิดดู และดาวน์โหลดได้จาก Dashboard</li></ul></div>
       </div>
       <div class="sys-flow" aria-label="ลำดับการใช้งานระบบ"><span>ลงทะเบียนออนไลน์</span><b>→</b><span>อีเมลยืนยัน + QR Code</span><b>→</b><span>จับคู่ธุรกิจ</span><b>→</b><span>สแกนเช็กอินหน้างาน</span><b>→</b><span>รายงาน PDF / Excel</span></div>
+      <div class="sd-head"><h3>ตัวอย่างหน้าจอแต่ละระบบ</h3><p>ภาพจากระบบจริงบนเว็บไซต์ ใช้ข้อมูลตัวอย่าง (สมมติ)</p></div>
+      <article class="sd-row">
+        <div class="sd-text"><span class="sd-no">01</span><h4>ระบบจัดการเนื้อหา (CMS)</h4><p>เจ้าหน้าที่แก้ข่าว กำหนดการ และข้อมูลงานได้เองจากหลังบ้าน กดบันทึกแล้วหน้าเว็บเปลี่ยนทันที</p><ul><li>เพิ่ม แก้ไข ลบ และเรียงลำดับข่าว พร้อมอัปโหลดรูปปก</li><li>กรอกเนื้อหาแยกภาษา ไทย · English · 中文</li><li>แก้กำหนดการแต่ละวัน เวลา หมวด และกิจกรรมเฉพาะ VIP</li><li>ปรับเบอร์โทร อีเมล โควตา และวันเริ่มงาน คืนค่าเริ่มต้นได้</li></ul></div>
+        <figure class="sd-shot"><div class="sd-browser"><div class="sd-bar" aria-hidden="true"><i></i><i></i><i></i><span>admin.html · จัดการเนื้อหา (CMS)</span></div><img src="assets/img/systems/cms.webp" alt="ตัวอย่างหน้าจอระบบจัดการเนื้อหา (CMS)" loading="lazy" width="1600" height="1000"></div></figure>
+      </article>
+      <article class="sd-row rev">
+        <div class="sd-text"><span class="sd-no">02</span><h4>ระบบลงทะเบียนออนไลน์</h4><p>ฟอร์ม 4 ขั้นตอน ใช้งานง่ายทั้งบนคอมพิวเตอร์และมือถือ</p><ul><li>กรอกข้อมูลส่วนตัว ประเภทผู้เข้าร่วม และเลือกกิจกรรม</li><li>ตรวจสอบข้อมูลก่อนยืนยัน และขอความยินยอมตาม PDPA</li><li>ได้รับอีเมลยืนยันพร้อม E-Ticket / QR Code</li><li>มีลิงก์กลับมาแก้ไขข้อมูลได้เอง</li></ul></div>
+        <figure class="sd-shot"><div class="sd-browser"><div class="sd-bar" aria-hidden="true"><i></i><i></i><i></i><span>register.html · ลงทะเบียน</span></div><img src="assets/img/systems/register.webp" alt="ตัวอย่างหน้าจอระบบลงทะเบียนออนไลน์" loading="lazy" width="1600" height="1000"></div></figure>
+      </article>
+      <article class="sd-row">
+        <div class="sd-text"><span class="sd-no">03</span><h4>ระบบ Dashboard หลังบ้าน</h4><p>เห็นตัวเลขสำคัญของงานในหน้าเดียว สำหรับเจ้าหน้าที่ที่มีบัญชีเข้าใช้งาน</p><ul><li>ยอดผู้ลงทะเบียน ไทย / ต่างประเทศ คณะ VIP และยอดเช็กอิน</li><li>สัดส่วนประเภทผู้เข้าร่วม ประเทศ และสินค้าที่สนใจ</li><li>ตารางผู้ลงทะเบียน ค้นหาและกรองได้</li><li>ดาวน์โหลดเป็น Excel หรือรายงาน PDF</li></ul></div>
+        <figure class="sd-shot"><div class="sd-browser"><div class="sd-bar" aria-hidden="true"><i></i><i></i><i></i><span>admin.html · ภาพรวม</span></div><img src="assets/img/systems/dashboard.webp" alt="ตัวอย่างหน้าจอระบบ Dashboard หลังบ้าน" loading="lazy" width="1600" height="1000"></div></figure>
+      </article>
+      <article class="sd-row rev">
+        <div class="sd-text"><span class="sd-no">04</span><h4>ระบบ Business Networking</h4><p>ทำเนียบบริษัทสำหรับจับคู่ธุรกิจระหว่างผู้ซื้อและผู้ขาย</p><ul><li>โปรไฟล์บริษัท พร้อมโลโก้และเอกสารแนะนำ (รูปภาพ / PDF)</li><li>ค้นหาและกรองตามประเทศ บทบาท สินค้า และภาษา</li><li>ส่งคำขอนัดหมายเจรจาธุรกิจล่วงหน้า</li><li>ติดตามโปรไฟล์และนัดหมายใน Dashboard แยก</li></ul></div>
+        <figure class="sd-shot"><div class="sd-browser"><div class="sd-bar" aria-hidden="true"><i></i><i></i><i></i><span>networking.html · Business Networking</span></div><img src="assets/img/systems/networking.webp" alt="ตัวอย่างหน้าจอระบบ Business Networking" loading="lazy" width="1600" height="1000"></div></figure>
+      </article>
+      <article class="sd-row">
+        <div class="sd-text"><span class="sd-no">05</span><h4>ระบบ Check-in หน้างาน</h4><p>สแกน QR Code บน E-Ticket ด้วยกล้องมือถือหรือแท็บเล็ต รู้ผลภายในวินาที</p><ul><li>เลือกกิจกรรม แล้วสแกน ระบบตรวจกับฐานข้อมูลทันที</li><li>แจ้งเตือนเมื่อสแกนซ้ำ ไม่ได้ลงทะเบียน หรือ QR ไม่ถูกต้อง</li><li>ยอดเช็กอินแล้ว / ยังไม่มา อัปเดตแบบ Real-time</li><li>กรอกรหัสแทนได้เมื่อสแกนไม่ติด</li></ul></div>
+        <figure class="sd-shot"><div class="sd-browser"><div class="sd-bar" aria-hidden="true"><i></i><i></i><i></i><span>checkin.html · เช็กอินหน้างาน</span></div><img src="assets/img/systems/checkin.webp" alt="ตัวอย่างหน้าจอระบบ Check-in หน้างาน" loading="lazy" width="1600" height="1000"></div></figure>
+      </article>
+      <article class="sd-row rev">
+        <div class="sd-text"><span class="sd-no">06</span><h4>รายงาน PDF และที่เก็บไฟล์อัปโหลด</h4><p>ออกรายงานพร้อมพิมพ์ และเก็บไฟล์ที่อัปโหลดทั้งหมดไว้ที่เดียว</p><ul><li>รายงาน PDF ขนาด A4: ภาพรวม ผู้ลงทะเบียน เช็กอิน จับคู่ธุรกิจ และ VIP</li><li>รายงานเช็กอินมีรายชื่อผู้ที่ยังไม่มาแยกตามกิจกรรม</li><li>คลังไฟล์รวมโบรชัวร์บริษัท รูปข่าว และเอกสารเจ้าหน้าที่</li><li>ค้นหา เปิดดู และดาวน์โหลดได้จาก Dashboard</li></ul></div>
+        <figure class="sd-shot"><div class="sd-browser"><div class="sd-bar" aria-hidden="true"><i></i><i></i><i></i><span>admin.html · คลังไฟล์</span></div><img src="assets/img/systems/files.webp" alt="ตัวอย่างหน้าจอรายงาน PDF และที่เก็บไฟล์อัปโหลด" loading="lazy" width="1600" height="1000"></div><div class="sd-paper"><b>PDF</b><img src="assets/img/systems/report.webp" alt="ตัวอย่างรายงาน PDF สรุปภาพรวม" loading="lazy" width="700" height="690"></div></figure>
+      </article>
+
     </div>
   </section>
 
