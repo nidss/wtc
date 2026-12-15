@@ -558,7 +558,11 @@ html[lang="th"] .hero-venue, html[lang="zh"] .hero-venue { font-family: var(--fo
   display: flex; flex-direction: column; gap: 10px; border-top: 4px solid var(--navy-700);
 }
 .biz.imp { border-top-color: var(--gold-500); }
-.biz-head { display: flex; gap: 12px; align-items: center; }
+.biz-head, #meet-with { display: flex; gap: 12px; align-items: center; }
+.company-logo { width: 52px; height: 52px; flex: none; }
+.sample-wordmark { flex: 0 0 52px; text-align: center; color: var(--navy-800); font: 600 1.2rem/1.2 var(--font-display); }
+.sample-wordmark small { display: block; color: var(--gold-700); font-size: .75rem; }
+#meet-with .company-logo { width: 36px; height: 36px; }
 .avatar { width: 46px; height: 46px; border-radius: 12px; background: var(--navy-800); color: var(--gold-300); display: grid; place-items: center; font-family: var(--font-display); font-size: 1.1rem; flex: none; }
 .biz h4 { margin: 0; color: var(--navy-800); font-size: 1.02rem; }
 .biz .country { font-size: .82rem; color: var(--muted); }

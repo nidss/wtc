@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="46 49 344 344">
+  <title>Golden Root Starch</title>
+  <g fill="#efa20a">
+    <path id="ray" d="M196 61Q221 56 247 61L232 112Q221 110 209 112Z"/>
+    <use href="#ray" transform="rotate(-24 221 220)"/>
+    <use href="#ray" transform="rotate(24 221 220)"/>
+    <use href="#ray" transform="rotate(-48 221 220)"/>
+    <use href="#ray" transform="rotate(48 221 220)"/>
+    <use href="#ray" transform="rotate(-72 221 220)"/>
+    <use href="#ray" transform="rotate(72 221 220)"/>
+    <path d="M155 163A70 70 0 0 1 282 163Q238 170 218 206Q200 171 155 163"/>
+  </g>
+  <g fill="#00612f">
+    <g id="crop">
+      <path d="M218 241Q209 173 124 172Q134 231 188 228Q214 226 214 259Q214 284 189 280Q135 269 75 286A155 155 0 0 0 218 383V352Q215 364 208 375Q198 364 214 330Q198 341 186 370Q183 350 203 326L211 312Q182 336 166 363Q167 343 191 317Q158 329 150 350Q150 327 173 317Q204 302 209 293Q191 301 159 309Q130 317 123 339Q123 312 162 299Q134 297 111 316Q116 297 151 292Q109 292 97 307Q105 285 157 287Q218 301 218 264Z"/>
+      <path d="M63 225Q146 226 201 265Q132 238 64 244ZM66 251Q125 247 185 268Q128 260 72 278Z"/>
+    </g>
+    <use href="#crop" transform="translate(436 0) scale(-1 1)"/>
+    <path d="M216 232H220V274H216ZM214 367L218 348L222 367V383H214Z"/>
+  </g>
+</svg>
