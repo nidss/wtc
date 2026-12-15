@@ -187,7 +187,6 @@
       .devices { grid-template-columns: 1fr 1fr; }
       .sys-grid { grid-template-columns: 1fr 1fr; }
       .sys-grid .bc-card, .sys-grid .bc-card.wide { grid-column: auto; }
-      .sys-grid .bc-card:first-child { grid-column: 1 / -1; }
       .dev-desktop { grid-column: 1 / -1; }
       .dev-desktop .dev-frame { max-width: 520px; }
     }
@@ -541,13 +540,14 @@
       <h2 class="section-title">ระบบจัดการข้อมูล</h2>
       <p class="section-lead">นอกจากหน้าตาที่สวยงาม เว็บไซต์ยังเป็นเครื่องมือทำงานของงานประชุม ตั้งแต่ก่อนงานจนถึงหน้างาน ทุกระบบเชื่อมข้อมูลถึงกัน</p>
       <div class="sys-grid">
-        <div class="bc-card"><span class="sys-no">01</span><div class="ic" aria-hidden="true">📝</div><h3>ระบบจัดการเนื้อหา (CMS)</h3><p>เจ้าหน้าที่แก้ไขข้อมูลบนเว็บได้เองโดยไม่ต้องเขียนโค้ด</p><ul><li>อัปเดตข่าว กำหนดการ และวิทยากร</li><li>เปลี่ยนรูปภาพและเอกสารดาวน์โหลด</li><li>จัดการเนื้อหาทั้ง 3 ภาษา ไทย · English · 中文</li></ul></div>
+        <div class="bc-card"><span class="sys-no">01</span><div class="ic" aria-hidden="true">📝</div><h3>ระบบจัดการเนื้อหา (CMS)</h3><p>เจ้าหน้าที่แก้ไขข้อมูลบนเว็บได้เองโดยไม่ต้องเขียนโค้ด</p><ul><li>เพิ่ม แก้ไข เรียงลำดับข่าว พร้อมอัปโหลดรูปปก</li><li>แก้ไขกำหนดการแต่ละวัน และกิจกรรมเฉพาะ VIP</li><li>ปรับข้อมูลติดต่อ โควตา และวันเริ่มงาน</li><li>จัดการเนื้อหาทั้ง 3 ภาษา ไทย · English · 中文</li></ul></div>
         <div class="bc-card"><span class="sys-no">02</span><div class="ic" aria-hidden="true">🎫</div><h3>ระบบลงทะเบียนออนไลน์</h3><p>ลงทะเบียนจบในหน้าเดียว ได้รับยืนยันทันที</p><ul><li>เก็บข้อมูลผู้เข้าร่วมและเลือกกิจกรรมที่สนใจ</li><li>ขอความยินยอมตาม PDPA ก่อนเก็บข้อมูล</li><li>ส่งอีเมลยืนยันอัตโนมัติ พร้อม E-Ticket / QR Code</li><li>มีลิงก์ให้ผู้ลงทะเบียนกลับมาแก้ไขข้อมูลเอง</li></ul></div>
         <div class="bc-card"><span class="sys-no">03</span><div class="ic" aria-hidden="true">📊</div><h3>ระบบ Dashboard หลังบ้าน</h3><p>ภาพรวมทั้งหมดของงานสำหรับเจ้าหน้าที่</p><ul><li>เข้าใช้งานด้วย Account และ Password ของเจ้าหน้าที่</li><li>ตรวจสอบข้อมูลผู้ลงทะเบียนแบบตาราง ค้นหาได้</li><li>ดาวน์โหลดรายงานเป็น Excel และ PDF</li></ul></div>
-        <div class="bc-card wide"><span class="sys-no">04</span><div class="ic" aria-hidden="true">🤝</div><h3>ระบบ Business Networking</h3><p>จับคู่ธุรกิจระหว่างผู้ซื้อและผู้ขายก่อนวันงาน</p><ul><li>สร้างโปรไฟล์บริษัท อัปโหลดรูปภาพหรือ PDF</li><li>ค้นหาและกรองคู่ค้าตามประเภทสินค้าและประเทศ</li><li>Dashboard แยกสำหรับติดตามกิจกรรมนี้โดยเฉพาะ</li></ul></div>
-        <div class="bc-card wide"><span class="sys-no">05</span><div class="ic" aria-hidden="true">📱</div><h3>ระบบ Check-in หน้างาน</h3><p>ลดคิวหน้างาน รู้ยอดผู้เข้าร่วมทันที</p><ul><li>สแกน QR Code จาก E-Ticket ของผู้เข้าร่วม</li><li>เชื่อมโยงและตรวจสอบกับฐานข้อมูลแบบ Real-time</li><li>แยกการเช็กอินตามแต่ละกิจกรรม</li></ul></div>
+        <div class="bc-card"><span class="sys-no">04</span><div class="ic" aria-hidden="true">🤝</div><h3>ระบบ Business Networking</h3><p>จับคู่ธุรกิจระหว่างผู้ซื้อและผู้ขายก่อนวันงาน</p><ul><li>สร้างโปรไฟล์บริษัท อัปโหลดรูปภาพหรือ PDF</li><li>ค้นหาและกรองคู่ค้าตามประเภทสินค้าและประเทศ</li><li>Dashboard แยกสำหรับติดตามกิจกรรมนี้โดยเฉพาะ</li></ul></div>
+        <div class="bc-card"><span class="sys-no">05</span><div class="ic" aria-hidden="true">📱</div><h3>ระบบ Check-in หน้างาน</h3><p>ลดคิวหน้างาน รู้ยอดผู้เข้าร่วมทันที</p><ul><li>สแกน QR Code จาก E-Ticket ด้วยกล้องมือถือหรือแท็บเล็ต</li><li>ตรวจสอบกับฐานข้อมูลแบบ Real-time กันสแกนซ้ำและ QR ปลอม</li><li>แยกการเช็กอินตามแต่ละกิจกรรม พร้อมยอดผู้มาและยังไม่มา</li><li>กรอกรหัสแทนได้เมื่อสแกนไม่ติด</li></ul></div>
+        <div class="bc-card"><span class="sys-no">06</span><div class="ic" aria-hidden="true">🗂️</div><h3>รายงาน PDF และที่เก็บไฟล์อัปโหลด</h3><p>เอกสารพร้อมส่งต่อ ไฟล์อยู่รวมที่เดียว</p><ul><li>รายงาน PDF ขนาด A4: ภาพรวม ผู้ลงทะเบียน เช็กอิน จับคู่ธุรกิจ และ VIP</li><li>รายชื่อผู้ที่ยังไม่มาในแต่ละกิจกรรม</li><li>คลังไฟล์เก็บโบรชัวร์บริษัท รูปข่าว และเอกสารของเจ้าหน้าที่</li><li>ค้นหา เปิดดู และดาวน์โหลดได้จาก Dashboard</li></ul></div>
       </div>
-      <div class="sys-flow" aria-label="ลำดับการใช้งานระบบ"><span>ลงทะเบียนออนไลน์</span><b>→</b><span>อีเมลยืนยัน + QR Code</span><b>→</b><span>จับคู่ธุรกิจ</span><b>→</b><span>สแกนเช็กอินหน้างาน</span><b>→</b><span>รายงานใน Dashboard</span></div>
+      <div class="sys-flow" aria-label="ลำดับการใช้งานระบบ"><span>ลงทะเบียนออนไลน์</span><b>→</b><span>อีเมลยืนยัน + QR Code</span><b>→</b><span>จับคู่ธุรกิจ</span><b>→</b><span>สแกนเช็กอินหน้างาน</span><b>→</b><span>รายงาน PDF / Excel</span></div>
     </div>
   </section>
 
