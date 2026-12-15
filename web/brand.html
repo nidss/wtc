@@ -22,6 +22,9 @@
     .bc-hero .formula span { padding: 8px 16px; border-radius: 999px; border: 1px solid rgba(220,184,102,.45); color: var(--gold-200); background: rgba(255,255,255,.04); }
     .bc-hero .formula i { font-style: normal; color: var(--cyan-400); font-size: 1.3rem; }
     .bc-hero img { width: 100%; max-width: 420px; margin-inline: auto; filter: drop-shadow(0 30px 60px rgba(0,0,0,.45)); }
+    .bc-ig { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+    .bc-ig-dl { background: transparent; color: #fff; border: 1.5px solid rgba(255,255,255,.5); }
+    .bc-ig-dl:hover { border-color: var(--gold-300); color: var(--gold-200); }
     .bc-toc { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 30px; }
     .bc-toc a { font-size: .88rem; padding: 6px 14px; border-radius: 999px; background: rgba(255,255,255,.08); color: #fff; text-decoration: none; transition: background .15s; }
     .bc-toc a:hover { background: rgba(220,184,102,.25); }
@@ -129,12 +132,6 @@
     .ct .pass { display: inline-block; font-size: .75rem; padding: 2px 8px; border-radius: 999px; background: #e9f8ef; color: #1c6b3d; font-weight: 600; }
     .ct .fail { display: inline-block; font-size: .75rem; padding: 2px 8px; border-radius: 999px; background: #fde8e8; color: #9b1c1c; font-weight: 600; }
 
-    /* ควรทำ / ไม่ควรทำ */
-    .dd { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 30px; }
-    .dd .bc-card { border-top: 5px solid #2f9e5b; }
-    .dd .bc-card.dont { border-top-color: #d03a3a; }
-    .dd ul { margin: 10px 0 0; padding-left: 20px; color: var(--muted); font-size: .95rem; }
-    .dd li { margin-bottom: 6px; }
 
     .voice { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 30px; }
     .say { margin-top: 12px; padding: 12px 14px; border-radius: 10px; background: var(--bg-soft); font-size: .9rem; color: var(--navy-800); }
@@ -143,7 +140,7 @@
     .section-dark .say.no { background: rgba(208,58,58,.14); color: #ffc9c9; }
 
     @media (max-width: 1000px) {
-      .bc-hero .container, .bc-grid-2, .font-card, .grads, .dd { grid-template-columns: 1fr; }
+      .bc-hero .container, .bc-grid-2, .font-card, .grads { grid-template-columns: 1fr; }
       .bc-grid-3, .bc-idea, .swatches, .voice { grid-template-columns: 1fr 1fr; }
       .bc-grid-4, .contrast { grid-template-columns: 1fr 1fr; }
       .bc-hero img { max-width: 300px; }
@@ -172,9 +169,13 @@
         <div class="formula" aria-label="สูตรแนวคิด">
           <span>รากเหง้าเกษตรไทย</span><i>+</i><span>นวัตกรรมดิจิทัล</span><i>=</i><span>มูลค่าระดับโลก</span>
         </div>
+        <div class="bc-ig">
+          <a class="btn btn-gold btn-sm" href="brand-infographic/" target="_blank" rel="noopener">ดูแบบ Infographic</a>
+          <a class="btn btn-sm bc-ig-dl" href="brand-infographic/wtc2027-design-concept-th.jpg" download>ดาวน์โหลด JPG</a>
+        </div>
         <nav class="bc-toc" aria-label="สารบัญ">
           <a href="#idea">แนวคิดหลัก</a><a href="#mood">Mood &amp; Tone</a><a href="#color">สี</a><a href="#type">ตัวอักษร</a>
-          <a href="#elements">องค์ประกอบกราฟิก</a><a href="#voice">น้ำเสียงการเขียน</a><a href="#access">การอ่านง่าย</a><a href="#dodont">ควรทำ / ไม่ควรทำ</a>
+          <a href="#elements">องค์ประกอบกราฟิก</a><a href="#voice">น้ำเสียงการเขียน</a><a href="#access">การอ่านง่าย</a>
         </nav>
       </div>
       <img src="assets/img/hero-leaf-th.webp" alt="ใบมันสำปะหลังลายเส้นเรืองแสงสีน้ำเงิน มีแผนที่ประเทศไทยสีทองอยู่กลางใบ" width="420" height="420">
@@ -453,32 +454,6 @@
     </div>
   </section>
 
-  <!-- ===== 08 ควรทำ / ไม่ควรทำ ===== -->
-  <section class="bc-sec" id="dodont">
-    <div class="container">
-      <div class="bc-num">08</div>
-      <div class="kicker">สรุปสั้น ๆ</div>
-      <h2 class="section-title">ควรทำ / ไม่ควรทำ</h2>
-      <div class="dd">
-        <div class="bc-card"><h3>✓ ควรทำ</h3><ul>
-          <li>ใช้พื้นน้ำเงินเข้มเป็นหลัก แล้วเน้นด้วยทองเพียงจุดสำคัญ</li>
-          <li>ใช้ใบมันกับแผนที่ไทยเป็นภาพหลักของสื่อทุกชิ้น</li>
-          <li>ใช้ Anuphan กับภาษาไทย Oswald กับตัวเลขและคำขวัญ</li>
-          <li>เว้นพื้นที่ว่างให้มาก ให้เนื้อหาหายใจได้</li>
-          <li>ใช้ภาพสินค้าจริงตัดพื้นหลัง</li>
-          <li>ทำข้อความครบ 3 ภาษาเสมอ</li>
-        </ul></div>
-        <div class="bc-card dont"><h3>✕ ไม่ควรทำ</h3><ul>
-          <li>ใช้สีทองเป็นพื้นผืนใหญ่ หรือใช้ทองสว่างเป็นตัวอักษรบนพื้นขาว</li>
-          <li>เพิ่มสีใหม่ เช่น เขียวสด ส้ม ชมพู เพื่อตกแต่ง</li>
-          <li>ใช้ฟอนต์มีหัวแบบราชการ หรือฟอนต์ลายมือ</li>
-          <li>ยืด บีบ หรือเปลี่ยนสีตราหน่วยงาน</li>
-          <li>ใส่แอนิเมชันกะพริบเร็ว หรือเคลื่อนไหวพร้อมกันหลายอย่าง</li>
-          <li>ใช้ภาพการ์ตูนหรือภาพสต็อกที่ไม่เกี่ยวกับมันสำปะหลัง</li>
-        </ul></div>
-      </div>
-    </div>
-  </section>
 </main>
 
 <footer id="site-footer"></footer>
