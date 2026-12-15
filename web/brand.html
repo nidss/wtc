@@ -150,6 +150,12 @@
       .bc-sec { padding: 64px 0; }
     }
     @media (prefers-reduced-motion: reduce) { .demo-circuit .pulse, .demo-card { animation: none; } }
+    /* โหมด render (?render=1) สำหรับส่งออกหน้านี้เป็นภาพ Infographic: ซ่อนเมนู ปุ่มลอย สารบัญ และส่วนท้าย */
+    body.render #site-header, body.render #site-footer, body.render .media-dock, body.render .bc-toc, body.render .crumb, body.render .no-render { display: none !important; }
+    body.render .bc-hero { padding-top: 80px; }
+    body.render * { animation: none !important; }
+    body.render .demo-circuit .pulse { stroke-dashoffset: 210; }
+    body.render .demo-circuit .pulse.p2 { stroke-dashoffset: 120; }
   </style>
 </head>
 <body>
@@ -180,7 +186,7 @@
       <h2 class="section-title">“Tapioca Beyond · Innovate for the World”</h2>
       <p class="section-lead">มันสำปะหลังไม่ได้เป็นแค่พืชไร่ แต่คือวัตถุดิบที่ไปไกลกว่าที่คิด ทั้งอาหาร ไบโอพลาสติก กระดาษ เครื่องสำอาง และพลังงาน งานออกแบบทั้งหมดจึงเล่าเรื่องการเดินทางของ “ใบมันไทย” ที่ถูกต่อยอดด้วยเทคโนโลยี จนกลายเป็นสินค้าที่โลกต้องการ</p>
       <div class="bc-idea">
-        <div class="bc-card"><span class="tag">ราก</span><div class="ic" aria-hidden="true">🌿</div><h3>ใบมันกับแผนที่ไทย</h3><p>สัญลักษณ์หลักของงาน ใบมันสำปะหลังลายเส้นเรืองแสงสีน้ำเงิน มีแผนที่ประเทศไทยสีทองอยู่กลางใบ บอกตรง ๆ ว่านี่คือ “มันสำปะหลังของไทย” ลายเส้นละเอียดทำให้ดูประณีตและทันสมัย ไม่ใช่ภาพเกษตรแบบชนบท</p></div>
+        <div class="bc-card"><span class="tag">รากฐาน</span><div class="ic" aria-hidden="true">🌿</div><h3>ใบมันกับแผนที่ไทย</h3><p>สัญลักษณ์หลักของงาน ใบมันสำปะหลังลายเส้นเรืองแสงสีน้ำเงิน มีแผนที่ประเทศไทยสีทองอยู่กลางใบ บอกตรง ๆ ว่านี่คือ “มันสำปะหลังของไทย” ลายเส้นละเอียดทำให้ดูประณีตและทันสมัย ไม่ใช่ภาพเกษตรแบบชนบท</p></div>
         <div class="bc-card"><span class="tag">นวัตกรรม</span><div class="ic" aria-hidden="true">⚡</div><h3>เส้นวงจรที่มีแสงวิ่ง</h3><p>เส้นเลือดใบถูกแปลงเป็นลายวงจรอิเล็กทรอนิกส์ มีจุดแสงวิ่งไปตามเส้น สื่อว่าเกษตรกรรมไทยกำลังขับเคลื่อนด้วยข้อมูล เทคโนโลยี และ Smart Farming</p></div>
         <div class="bc-card"><span class="tag">โลก</span><div class="ic" aria-hidden="true">🌏</div><h3>สินค้าที่ลอยรอบใบ</h3><p>การ์ดสินค้า 13 ชนิด ตั้งแต่มันเส้น แป้ง สาคู ไปจนถึงไบโอพลาสติกและเครื่องสำอาง ลอยเป็นวงโคจรรอบใบ เหมือนห่วงโซ่มูลค่าที่ขยายออกไปสู่ตลาดโลก</p></div>
       </div>
@@ -219,7 +225,7 @@
       <div class="bc-num">03</div>
       <div class="kicker">ชุดสี (Color Palette)</div>
       <h2 class="section-title">สีหลัก 4 สี และความหมาย</h2>
-      <p class="section-lead">ทุกสีถูกเลือกให้มีเหตุผลทั้งในแง่ความรู้สึก ความหมายทางวัฒนธรรม และการอ่านง่าย คลิกที่แถบสีเพื่อคัดลอกรหัสสีไปใช้ได้ทันที</p>
+      <p class="section-lead">ทุกสีถูกเลือกให้มีเหตุผลทั้งในแง่ความรู้สึก ความหมายทางวัฒนธรรม และการอ่านง่าย <span class="no-render">คลิกที่แถบสีเพื่อคัดลอกรหัสสีไปใช้ได้ทันที</span></p>
 
       <div class="swatches">
         <article class="sw">
@@ -451,6 +457,7 @@
 <script src="assets/js/data.js"></script>
 <script>
   /* หน้านี้เป็นภาษาไทย: คลิกแถบสีเพื่อคัดลอกรหัสสี และแสดงตัวอย่างไอคอนจากชุดไอคอนของเว็บ */
+  if (new URLSearchParams(location.search).has("render")) document.body.classList.add("render");
   document.addEventListener("DOMContentLoaded", () => {
     initPage({ active: "brand" });
     document.getElementById("demo-icons").innerHTML = ["mic", "booth", "shake"].map((k) => `<span>${icon(k)}</span>`).join("");
