@@ -136,11 +136,45 @@
     .section-dark .say { background: rgba(255,255,255,.07); color: #fff; }
     .section-dark .say.no { background: rgba(208,58,58,.14); color: #ffc9c9; }
 
+
+    /* รองรับทุกอุปกรณ์ (responsive): ภาพจำลองหน้าจอ 3 ขนาด */
+    .devices { display: grid; grid-template-columns: 1.55fr 1fr .62fr; gap: 26px; align-items: end; margin-top: 38px; }
+    .dev { text-align: center; }
+    .dev-frame { margin: 0 auto 18px; border-radius: 14px; background: #0b1433; padding: 10px; box-shadow: 0 0 0 1px rgba(220,184,102,.35), 0 24px 50px -24px rgba(0,0,0,.7); }
+    .dev-desktop .dev-frame { aspect-ratio: 16 / 10; border-radius: 12px 12px 4px 4px; }
+    .dev-desktop .dev-stand { width: 34%; height: 12px; margin: -18px auto 18px; background: linear-gradient(#1a2a66, #0b1433); border-radius: 0 0 10px 10px; }
+    .dev-tablet .dev-frame { aspect-ratio: 3 / 4; border-radius: 18px; padding: 12px; max-width: 250px; }
+    .dev-mobile .dev-frame { aspect-ratio: 9 / 18.5; border-radius: 22px; padding: 9px; max-width: 150px; }
+    .dev-screen { height: 100%; border-radius: 6px; overflow: hidden; background: radial-gradient(120% 80% at 80% 0%, #1b3fae, #061440 60%); display: flex; flex-direction: column; gap: 6%; padding: 5%; }
+    .dev-mobile .dev-screen { border-radius: 14px; }
+    .dv-bar { display: flex; align-items: center; gap: 6%; height: 7%; }
+    .dv-logo { width: 22%; height: 60%; border-radius: 3px; background: rgba(255,255,255,.75); }
+    .dv-nav { flex: 1; display: flex; justify-content: flex-end; align-items: center; gap: 5%; height: 100%; }
+    .dv-nav em { width: 10%; height: 3px; border-radius: 2px; background: rgba(255,255,255,.4); }
+    .dv-nav em.cta { width: 16%; height: 70%; border-radius: 999px; background: var(--gold-grad); }
+    .dv-burger { margin-left: auto; width: 12%; height: 60%; background: repeating-linear-gradient(rgba(255,255,255,.8) 0 2px, transparent 2px 5px); }
+    .dv-hero { flex: 0 0 24%; display: flex; flex-direction: column; justify-content: center; gap: 9%; }
+    .dv-hero em { display: block; width: 78%; height: 6%; border-radius: 2px; background: rgba(255,255,255,.35); }
+    .dv-hero em.t1 { width: 58%; height: 18%; background: var(--gold-grad); }
+    .dv-hero em.t2 { width: 52%; }
+    .dv-cols { flex: 1; display: grid; gap: 5%; }
+    .dv-cols em { border-radius: 4px; background: rgba(255,255,255,.1); border: 1px solid rgba(220,184,102,.35); }
+    .dev-desktop .dv-cols { grid-template-columns: repeat(3, 1fr); }
+    .dev-tablet .dv-cols { grid-template-columns: repeat(2, 1fr); }
+    .dev-mobile .dv-cols { grid-template-columns: 1fr; }
+    .dev h3 { color: #fff; font-size: 1.15rem; margin: 0 0 2px; }
+    .dev .bp { font-family: var(--font-display); color: var(--gold-300); letter-spacing: .1em; font-size: .85rem; margin-bottom: 8px; }
+    .dev p { color: #c3cff5; font-size: .93rem; margin: 0 auto; max-width: 300px; }
+    .devices + .rwd-points { margin-top: 40px; grid-template-columns: repeat(3, 1fr); }
+
     @media (max-width: 1000px) {
       .bc-hero .container, .bc-grid-2, .font-card, .grads { grid-template-columns: 1fr; }
       .bc-grid-3, .bc-idea, .swatches, .voice { grid-template-columns: 1fr 1fr; }
       .bc-grid-4, .contrast { grid-template-columns: 1fr 1fr; }
       .bc-hero img { max-width: 300px; }
+      .devices { grid-template-columns: 1fr 1fr; }
+      .dev-desktop { grid-column: 1 / -1; }
+      .dev-desktop .dev-frame { max-width: 520px; }
     }
     @media (max-width: 640px) {
       .bc-grid-3, .bc-idea, .swatches, .voice, .bc-grid-4, .contrast { grid-template-columns: 1fr; }
@@ -148,6 +182,8 @@
       .ts-row { grid-template-columns: 1fr; gap: 4px; }
       .ratio-bar div { font-size: .8rem; padding: 0 10px; }
       .bc-sec { padding: 64px 0; }
+      .devices { gap: 34px 16px; }
+      .devices + .rwd-points { grid-template-columns: 1fr; }
     }
     @media (prefers-reduced-motion: reduce) { .demo-circuit .pulse, .demo-card { animation: none; } }
     /* โหมด render (?render=1) สำหรับส่งออกหน้านี้เป็นภาพ Infographic: ซ่อนเมนู ปุ่มลอย สารบัญ และส่วนท้าย */
@@ -171,7 +207,7 @@
         <p class="lead">คู่มือฉบับเข้าใจง่ายว่าเว็บไซต์และสื่อทั้งหมดของงาน “ดูแบบนี้” เพราะอะไร ตั้งแต่ความรู้สึกที่อยากให้ผู้ชมได้รับ สีที่เลือกใช้และความหมายของแต่ละสี ไปจนถึงตัวอักษรและองค์ประกอบกราฟิก ใช้เป็นแนวทางเดียวกันเมื่อทำสื่อชิ้นใหม่</p>
         <nav class="bc-toc" aria-label="สารบัญ">
           <a href="#idea">แนวคิดหลัก</a><a href="#mood">Mood &amp; Tone</a><a href="#color">สี</a><a href="#type">ตัวอักษร</a>
-          <a href="#elements">ส่วนประกอบเสริม</a><a href="#voice">แนวทางการสื่อสาร</a><a href="#access">การอ่านง่าย</a>
+          <a href="#elements">ส่วนประกอบเสริม</a><a href="#voice">แนวทางการสื่อสาร</a><a href="#access">การอ่านง่าย</a><a href="#responsive">รองรับทุกอุปกรณ์</a>
         </nav>
       </div>
       <img src="assets/img/hero-leaf-th.webp" alt="ใบมันสำปะหลังลายเส้นเรืองแสงสีน้ำเงิน มีแผนที่ประเทศไทยสีทองอยู่กลางใบ" width="420" height="420">
@@ -445,6 +481,38 @@
         <div class="ct" style="background:#061440;color:#ffffff"><b>ขาวบนน้ำเงิน</b><small>17.8 : 1 <span class="pass">ผ่าน AAA</span></small></div>
       </div>
       <p style="margin-top:20px;color:var(--muted);font-size:.94rem">นอกจากสี เว็บยังรองรับการใช้คีย์บอร์ด มีกรอบไฮไลต์เมื่อเลือกปุ่ม และมีคำอธิบายภาพสำหรับโปรแกรมอ่านหน้าจอ</p>
+    </div>
+  </section>
+
+  <!-- ===== 08 รองรับทุกอุปกรณ์ ===== -->
+  <section class="bc-sec section-dark" id="responsive">
+    <div class="container">
+      <div class="bc-num">08</div>
+      <div class="kicker">Responsive Design</div>
+      <h2 class="section-title">รองรับทุกอุปกรณ์</h2>
+      <p class="section-lead" style="color:#c3cff5">เว็บไซต์ออกแบบเป็นแบบ Responsive คือหน้าเดียวกันปรับเลย์เอาต์ให้พอดีกับขนาดหน้าจออัตโนมัติ ไม่ต้องซูมหรือเลื่อนซ้ายขวา ไม่ว่าผู้ร่วมงานจะเปิดจากคอมพิวเตอร์ในสำนักงาน แท็บเล็ตระหว่างเดินชมนิทรรศการ หรือมือถือหน้างาน</p>
+      <div class="devices">
+        <div class="dev dev-desktop">
+          <div class="dev-frame"><div class="dev-screen" aria-hidden="true"><div class="dv-bar"><span class="dv-logo"></span><span class="dv-nav"><em></em><em></em><em></em><em></em><em class="cta"></em></span></div><div class="dv-hero"><em class="t1"></em><em></em><em class="t2"></em></div><div class="dv-cols"><em></em><em></em><em></em><em></em><em></em><em></em></div></div></div><div class="dev-stand"></div>
+          <h3>Desktop</h3><div class="bp">กว้างกว่า 1080 PX</div>
+          <p>เมนูเต็มแถวพร้อมปุ่มลงทะเบียน เนื้อหาเรียง 3–4 คอลัมน์ ใช้พื้นที่กว้างแสดงภาพและข้อมูลได้ครบในหน้าเดียว</p>
+        </div>
+        <div class="dev dev-tablet">
+          <div class="dev-frame"><div class="dev-screen" aria-hidden="true"><div class="dv-bar"><span class="dv-logo"></span><span class="dv-burger"></span></div><div class="dv-hero"><em class="t1"></em><em></em><em class="t2"></em></div><div class="dv-cols"><em></em><em></em><em></em><em></em></div></div></div>
+          <h3>Tablet</h3><div class="bp">641 – 1080 PX</div>
+          <p>เมนูย่อเป็นปุ่ม ☰ เนื้อหาเหลือ 2 คอลัมน์ ปุ่มและการ์ดยังกดง่ายด้วยนิ้ว</p>
+        </div>
+        <div class="dev dev-mobile">
+          <div class="dev-frame"><div class="dev-screen" aria-hidden="true"><div class="dv-bar"><span class="dv-logo"></span><span class="dv-burger"></span></div><div class="dv-hero"><em class="t1"></em><em></em><em class="t2"></em></div><div class="dv-cols"><em></em><em></em><em></em></div></div></div>
+          <h3>Mobile</h3><div class="bp">ไม่เกิน 640 PX</div>
+          <p>เรียง 1 คอลัมน์ อ่านจากบนลงล่าง ตัวอักษรไม่เล็กเกินไป</p>
+        </div>
+      </div>
+      <div class="bc-grid-3 rwd-points">
+        <div class="bc-card"><div class="ic" aria-hidden="true">🔠</div><h3>ตัวอักษรปรับขนาดเอง</h3><p>หัวข้อใหญ่ย่อลงตามความกว้างจอ แต่เนื้อหาไม่เล็กกว่า 16 px บนมือถือ อ่านได้โดยไม่ต้องซูม</p></div>
+        <div class="bc-card"><div class="ic" aria-hidden="true">👆</div><h3>กดง่ายด้วยนิ้ว</h3><p>ปุ่มและลิงก์มีพื้นที่กดอย่างน้อย 44 × 44 px เว้นระยะห่างพอ ไม่กดผิดปุ่ม</p></div>
+        <div class="bc-card"><div class="ic" aria-hidden="true">⚡</div><h3>โหลดเร็วบนมือถือ</h3><p>ใช้ภาพ WebP ขนาดเหมาะกับจอ และโหลดภาพเมื่อเลื่อนถึง ประหยัดอินเทอร์เน็ตมือถือ</p></div>
+      </div>
     </div>
   </section>
 
