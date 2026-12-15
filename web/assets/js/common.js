@@ -216,6 +216,7 @@ function icon(name) {
 /* ---------------- ปุ่มลอย: สื่อประชาสัมพันธ์ (Infographic / Motion / PowerPoint) ---------------- */
 const MEDIA_ICONS = {
   media: '<rect x="3" y="4" width="18" height="14" rx="2"/><path d="M10 8.5v5l4.5-2.5z"/><path d="M8 21h8"/>',
+  brand: '<path d="M12 3a9 9 0 1 0 0 18c1.2 0 1.8-.8 1.8-1.7 0-.5-.2-.9-.5-1.2-.3-.4-.5-.8-.5-1.3 0-.9.8-1.6 1.7-1.6H16a5 5 0 0 0 5-5c0-4-4-7.2-9-7.2z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10" cy="7" r="1.2"/><circle cx="14.5" cy="7" r="1.2"/>',
   info: '<rect x="5" y="2" width="14" height="20" rx="2"/><path d="M9 7h6M9 11h6M9 15h3"/>',
   play: '<circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l6-3.5z"/>',
   deck: '<rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M12 16v4M8 20h8M7 12l3-3 2 2 4-4"/>',
@@ -226,7 +227,7 @@ const mIcon = (k) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
 function renderMediaDock() {
   if (document.getElementById("media-dock")) return;
   const items = [
-    { k: "info", href: () => `infographic/?lang=${LANG}`, t: "Infographic", d: ["md.info", "ภาพสรุปข้อมูลงาน 3 ภาษา"] },
+    { k: "brand", href: () => "brand-infographic/", t: "Brand Infographic", d: ["md.brand", "แนวคิดการออกแบบ สี และฟอนต์"] },
     { k: "play", href: () => `motion/?lang=${LANG}`, t: "Motion Graphics", d: ["md.motion", "วิดีโอแนะนำงาน 30 วินาที"] },
     { k: "deck", href: () => "presentation/wtc2027-presentation-th.pptx", t: "PowerPoint", d: ["md.deck", "สไลด์นำเสนอ 10 หน้า (ภาษาไทย)"], dl: true },
   ];
