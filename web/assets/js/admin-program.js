@@ -41,7 +41,7 @@ function renderProgram() {
     const f = (r.files || []).find((x) => x.kind === "slides");
     return `<tr><td><b>${esc(fullName(r))}</b><br><small class="hint">${esc(r.position)} · ${esc(r.org)}</small></td><td>${esc(r.country)}</td>
       <td>${esc(r.talk || "-")}</td><td>${esc(sessionLabel(r.session))}</td>
-      <td>${f ? `<a data-file-link="${esc(f.id)}" target="_blank" rel="noopener">📎 ${esc(f.name)}</a>` : '<span class="badge">ยังไม่ส่ง</span>'}</td>
+      <td>${f ? `<a data-file-link="${esc(f.id)}" target="_blank" rel="noopener">${lc("paperclip")} ${esc(f.name)}</a>` : '<span class="badge">ยังไม่ส่ง</span>'}</td>
       <td>${esc(r.email)}<br><small class="hint">${esc(r.phone)}</small></td></tr>`;
   }).join("") || `<tr><td colspan="6" class="hint" style="text-align:center;padding:30px">ยังไม่มีวิทยากรลงทะเบียน (เลือกประเภท "วิทยากร" ในหน้าลงทะเบียน)</td></tr>`;
   hydrateFiles(document.getElementById("pg-spk"));

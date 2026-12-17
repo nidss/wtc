@@ -138,7 +138,7 @@ function renderDir() {
       <p>${esc(p.desc)}</p>
       <div class="hint">${esc(t("bnp.langs", "ภาษาที่ใช้ในการเจรจา"))}: ${esc(p.langs.map((l) => tr(LANGS_SPOKEN.find((o) => o.id === l))).join(", "))}</div>
       <div class="biz-foot">
-        <span class="biz-more">${esc(tr(TXT.more))} →</span>
+        <span class="biz-more">${esc(tr(TXT.more))} ${lc("arrow-right")}</span>
         ${p.mine ? "" : `<button class="btn btn-navy btn-sm" data-meet="${p.id}">${esc(tr(TXT.meetShort))}</button>`}
       </div>
     </article>`;
@@ -404,7 +404,7 @@ function openBiz(id, logos) {
       <div class="bd-logo">${companyLogo(p, logo)}</div>
       <div>
         <h3 id="biz-title">${esc(p.org)}</h3>
-        <div class="bd-country">📍 ${esc(p.country)}</div>
+        <div class="bd-country">${lc("map-pin")} ${esc(p.country)}</div>
         <div class="tags">${tags(BIZ_ROLES, p.roles, "g")}</div>
       </div>
     </header>
@@ -427,10 +427,10 @@ function openBiz(id, logos) {
       </aside>
     </div>
     <div class="bd-bar">
-      <span class="bd-bar-info">${p.mine ? esc(tr(TXT.own)) : `📅 ${esc(tr(TXT.slot))} · 13:30 - 16:30`}</span>
+      <span class="bd-bar-info">${p.mine ? esc(tr(TXT.own)) : `${lc("calendar")} ${esc(tr(TXT.slot))} · 13:30 - 16:30`}</span>
       <div class="bd-actions">
-        ${p.fileId ? `<a class="btn btn-ghost" data-file-link="${esc(p.fileId)}" target="_blank" rel="noopener">📎 ${esc(tr(TXT.doc))}</a>` : ""}
-        <button type="button" class="btn btn-ghost" id="bd-pdf">⬇ ${esc(tr(TXT.dl))}</button>
+        ${p.fileId ? `<a class="btn btn-ghost" data-file-link="${esc(p.fileId)}" target="_blank" rel="noopener">${lc("paperclip")} ${esc(tr(TXT.doc))}</a>` : ""}
+        <button type="button" class="btn btn-ghost" id="bd-pdf">${lc("download")} ${esc(tr(TXT.dl))}</button>
         ${p.mine
           ? `<a class="btn btn-navy" href="networking.html?reg=${esc(p.reg)}#join">${esc(tr(TXT.edit))}</a>`
           : `<button type="button" class="btn btn-gold" id="bd-meet">${esc(tr(TXT.meet))}</button>`}

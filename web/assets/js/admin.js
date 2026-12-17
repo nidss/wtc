@@ -129,13 +129,13 @@ const actShort = (id) => L(ACTIVITIES, id).replace(/\s*\(.*\)/, "");
 // ข้อมูลเพิ่มเติมสำหรับการรับรอง: เที่ยวบิน ผู้ติดตาม อาหาร ไฟล์แนบ บัตรที่พิมพ์ซ้ำ
 function extraCell(r) {
   const x = [];
-  if (r.arrFlight || r.arrAt) x.push(`✈ ${esc(r.arrFlight || "")} ${esc((r.arrAt || "").replace("T", " ").slice(5))}${r.depFlight ? ` / ${esc(r.depFlight)} ${esc((r.depAt || "").replace("T", " ").slice(5))}` : ""}`);
-  if (r.hotel) x.push(`🏨 ${esc(r.hotel === "marriott" ? "Marriott Marquis" : r.hotel === "other" ? r.hotelOther || "อื่น ๆ" : "ไม่พัก")}`);
-  if (r.companion === "yes") x.push(`👥 ${esc(r.compName)}${r.compRel ? ` (${esc(r.compRel)})` : ""}`);
-  if (r.diet && r.diet !== "none") x.push(`🍽 ${esc(DIET_TH[r.diet] || r.diet)}${r.dietNote ? `: ${esc(r.dietNote)}` : ""}`);
-  if (r.type === "speaker") x.push(`🎤 ${esc(r.talk || "")}`);
-  (r.files || []).forEach((f) => x.push(`<a data-file-link="${esc(f.id)}" target="_blank" rel="noopener">📎 ${esc(f.name)}</a>`));
-  if (r.badgePrints) x.push(`🖨 พิมพ์บัตร ${r.badgePrints} ครั้ง`);
+  if (r.arrFlight || r.arrAt) x.push(`${lc("plane")} ${esc(r.arrFlight || "")} ${esc((r.arrAt || "").replace("T", " ").slice(5))}${r.depFlight ? ` / ${esc(r.depFlight)} ${esc((r.depAt || "").replace("T", " ").slice(5))}` : ""}`);
+  if (r.hotel) x.push(`${lc("hotel")} ${esc(r.hotel === "marriott" ? "Marriott Marquis" : r.hotel === "other" ? r.hotelOther || "อื่น ๆ" : "ไม่พัก")}`);
+  if (r.companion === "yes") x.push(`${lc("users")} ${esc(r.compName)}${r.compRel ? ` (${esc(r.compRel)})` : ""}`);
+  if (r.diet && r.diet !== "none") x.push(`${lc("utensils")} ${esc(DIET_TH[r.diet] || r.diet)}${r.dietNote ? `: ${esc(r.dietNote)}` : ""}`);
+  if (r.type === "speaker") x.push(`${lc("mic")} ${esc(r.talk || "")}`);
+  (r.files || []).forEach((f) => x.push(`<a data-file-link="${esc(f.id)}" target="_blank" rel="noopener">${lc("paperclip")} ${esc(f.name)}</a>`));
+  if (r.badgePrints) x.push(`${lc("printer")} พิมพ์บัตร ${r.badgePrints} ครั้ง`);
   return x.length ? x.map((v) => `<small>${v}</small>`).join("") : `<span class="hint">-</span>`;
 }
 // มอบ / ยกเลิกสิทธิ์งานที่ต้องได้รับเชิญ
@@ -203,7 +203,7 @@ function renderBn() {
     <td>${esc(p.r.org)}</td><td>${esc(p.r.country)}</td>
     <td>${esc(LS(BIZ_ROLES, p.r.role))}</td><td>${esc(LS(PRODUCTS, p.r.products))}</td>
     <td>${esc(LS(LANGS_SPOKEN, p.langs))}<br><small class="hint">${esc(L(INTERPRETER, p.interp))}</small></td>
-    <td>${p.fileId ? `<a data-file-link="${esc(p.fileId)}" target="_blank" rel="noopener">📎 ${esc(p.file)}</a>` : esc(p.file || "-")}</td><td><small>${esc(fmtDate(p.updatedAt))}</small></td></tr>`).join("")
+    <td>${p.fileId ? `<a data-file-link="${esc(p.fileId)}" target="_blank" rel="noopener">${lc("paperclip")} ${esc(p.file)}</a>` : esc(p.file || "-")}</td><td><small>${esc(fmtDate(p.updatedAt))}</small></td></tr>`).join("")
     || `<tr><td colspan="8" class="hint" style="text-align:center;padding:30px">ไม่มีข้อมูล</td></tr>`;
   document.getElementById("meet-body").innerHTML = meets.slice().reverse().map((m) => `<tr>
     <td>${esc(m.from)}</td><td>${esc(m.toOrg)}</td><td>${esc(m.slot)}</td><td><small>${esc(fmtDate(m.at))}</small></td></tr>`).join("")

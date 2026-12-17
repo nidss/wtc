@@ -34,7 +34,7 @@ function renderAgenda() {
 
   document.getElementById("agenda-panels").innerHTML = HOME_AGENDA.map((d) => `
     <div class="timeline day-panel ${d.day === activeDay ? "on" : ""}" data-title="${esc(tr(d.title))} - ${esc(tr(d.sub))}">
-      ${VENUES[d.day] ? `<div class="tl-venue"><span aria-hidden="true">📅</span> ${esc(dayDate(d.day, true))} <span aria-hidden="true">📍</span> ${esc(tr(VENUES[d.day]))}</div>` : ""}
+      ${VENUES[d.day] ? `<div class="tl-venue">${lc("calendar")} ${esc(dayDate(d.day, true))} ${lc("map-pin")} ${esc(tr(VENUES[d.day]))}</div>` : ""}
       ${d.items.map((it) => `
         <div class="tl-item">
           <div class="tl-time">${it.time === "All day" ? tr({ th: "ตลอดวัน", en: "All day", zh: "全天" }) : it.time}</div>

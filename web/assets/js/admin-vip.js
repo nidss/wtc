@@ -57,7 +57,13 @@ const vipStatus = (id) => VIP_STATUS.find((s) => s.id === id) || VIP_STATUS[0];
 const dt = (s) => (s ? s.replace("T", " ") : "");
 
 function buildVipForm() {
-  const body = VIP_FORM.map(([head, fields]) => `
+  // ส่วนผู้ติดตาม: วางต่อจากหัวข้อ "คณะผู้แทน" ใช้ได้ทั้งตอนเพิ่ม VIP ใหม่และตอนแก้ไข
+  const comps = `<div id="vip-comp-sec"><h4 class="vip-sec">ผู้ติดตาม (เจ้าหน้าที่ติดตาม / คู่สมรส)</h4>
+    <p class="hint" style="margin:0 0 8px">เพิ่มผู้ติดตามพร้อมกับ VIP ได้เลย ระบบบันทึกผู้ติดตามแต่ละคนเป็นอีกรายการในตาราง (คณะ ประเทศ เที่ยวบิน และกิจกรรม ใช้ตามรายการหลัก) แล้วแก้ไขรถ ห้องพัก และผู้ช่วยรายคนได้ภายหลัง</p>
+    <div id="vf-comps" class="vc-list free"></div>
+    <button type="button" class="btn btn-ghost btn-sm" id="vf-comp-add">${lc("user-plus")} เพิ่มผู้ติดตาม</button></div>
+    <p class="alert alert-info" id="vip-comp-of" style="display:none;margin-top:16px"></p>`;
+  const body = VIP_FORM.map(([head, fields], n) => `
     <h4 class="vip-sec">${esc(head)}</h4>
     <div class="vip-grid">${fields.map(([name, label, type, opt, cls]) => {
       const req = opt === "req";
@@ -65,13 +71,8 @@ function buildVipForm() {
         ? `<select id="vf-${name}" name="${name}">${opt.map((o) => `<option value="${esc(optVal(o))}">${esc(optLabel(o) || "-")}</option>`).join("")}</select>`
         : `<input id="vf-${name}" name="${name}" type="${type}" ${req ? "required" : ""}>`;
       return `<div class="field ${cls || ""}"><label for="vf-${name}" class="${req ? "req" : ""}">${esc(label)}</label>${input}</div>`;
-    }).join("")}</div>`).join("");
-  const comps = `<div id="vip-comp-sec"><h4 class="vip-sec">ผู้ติดตาม (เจ้าหน้าที่ติดตาม / คู่สมรส)</h4>
-    <p class="hint" style="margin:0 0 8px">ผู้ติดตามแต่ละคนบันทึกเป็นอีกรายการในตาราง (คณะ ประเทศ เที่ยวบิน และกิจกรรม ใช้ตามรายการหลัก) แล้วแก้ไขรถ ห้องพัก และผู้ช่วยรายคนได้ภายหลัง</p>
-    <div id="vf-comps" class="vc-list free"></div>
-    <button type="button" class="btn btn-ghost btn-sm" id="vf-comp-add">+ เพิ่มผู้ติดตาม</button></div>
-    <p class="alert alert-info" id="vip-comp-of" style="display:none;margin-top:16px"></p>`;
-  const acts = comps + `<h4 class="vip-sec">กิจกรรมที่เข้าร่วม</h4>
+    }).join("")}</div>${n === 1 ? comps : ""}`).join("");
+  const acts = `<h4 class="vip-sec">กิจกรรมที่เข้าร่วม</h4>
     <div class="chips">${ACTIVITIES.map((a) => `<label class="chip"><input type="checkbox" name="acts" value="${a.id}"><span>${esc(a.th)}</span></label>`).join("")}</div>
     <div class="field" style="margin-top:14px"><label for="vf-notes">หมายเหตุ</label><textarea id="vf-notes" name="notes" style="min-height:70px"></textarea></div>`;
   document.getElementById("vip-fields").innerHTML = body + acts;

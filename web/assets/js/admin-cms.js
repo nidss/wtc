@@ -55,7 +55,7 @@ function renderNewsList() {
     <td><b>${esc(n.t.th || "")}</b><br><small class="hint">${esc((n.d.th || "").slice(0, 90))}${(n.d.th || "").length > 90 ? "…" : ""}</small></td>
     <td>${["th", "en", "zh"].map((l) => `<span class="badge ${n.t[l] ? "ok" : ""}">${l.toUpperCase()}</span>`).join(" ")}</td>
     <td class="no-print" style="white-space:nowrap">
-      <button class="btn btn-ghost btn-sm" data-nup="${i}" ${i ? "" : "disabled"} title="เลื่อนขึ้น" aria-label="เลื่อนขึ้น">↑</button>
+      <button class="btn btn-ghost btn-sm" data-nup="${i}" ${i ? "" : "disabled"} title="เลื่อนขึ้น" aria-label="เลื่อนขึ้น">${lc("arrow-up")}</button>
       <button class="btn btn-ghost btn-sm" data-nedit="${i}">แก้ไข</button>
       <button class="btn btn-ghost btn-sm" data-ndel="${i}">ลบ</button></td></tr>`).join("")
     || `<tr><td colspan="6" class="hint" style="text-align:center;padding:30px">ยังไม่มีข่าว</td></tr>`;
@@ -130,8 +130,8 @@ function renderAgendaEditor() {
         <select data-k="tag" aria-label="ประเภท">${tags.map(([k, v]) => `<option value="${k}" ${k === it.tag ? "selected" : ""}>${esc(v.th)}</option>`).join("")}</select>
         <label class="cms-chk"><input type="checkbox" data-k="vip" ${it.vip ? "checked" : ""}> VIP (ไม่แสดงสาธารณะ)</label>
         <span style="flex:1"></span>
-        <button type="button" class="btn btn-ghost btn-sm" data-mv="-1" ${i ? "" : "disabled"} aria-label="เลื่อนขึ้น">↑</button>
-        <button type="button" class="btn btn-ghost btn-sm" data-mv="1" ${i < day.items.length - 1 ? "" : "disabled"} aria-label="เลื่อนลง">↓</button>
+        <button type="button" class="btn btn-ghost btn-sm" data-mv="-1" ${i ? "" : "disabled"} aria-label="เลื่อนขึ้น">${lc("arrow-up")}</button>
+        <button type="button" class="btn btn-ghost btn-sm" data-mv="1" ${i < day.items.length - 1 ? "" : "disabled"} aria-label="เลื่อนลง">${lc("arrow-down")}</button>
         <button type="button" class="btn btn-ghost btn-sm" data-rm>ลบ</button>
       </div>
       ${langInputs(`t${i}`, "หัวข้อ", it.t)}${langInputs(`d${i}`, "รายละเอียด", it.d, true)}

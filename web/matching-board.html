@@ -124,10 +124,10 @@ function row(m, table, full = true) {
   const ok = !!Checkin.of(m.buyer).networking;
   return full
     ? `<div class="mb-row"><div class="tb">${table}<small>โต๊ะ / TABLE</small></div>
-        <div><b>${esc(clean(m.buyer.org))}</b><small>${esc(m.buyer.country)} · ผู้นำเข้า</small></div><div class="vs">⇄</div>
+        <div><b>${esc(clean(m.buyer.org))}</b><small>${esc(m.buyer.country)} · ผู้นำเข้า</small></div><div class="vs">${lc("arrow-left-right")}</div>
         <div class="sel"><b>${esc(clean(m.toOrg))}</b><small>Thailand · ผู้ประกอบการ</small></div>
-        <span class="mb-st ${ok ? "ok" : ""}">${ok ? "✓ พร้อม" : "รอผู้เจรจา"}</span></div>`
-    : `<div class="mb-row"><div class="tb">${table}</div><div><b>${esc(clean(m.buyer.org))} ⇄ ${esc(clean(m.toOrg))}</b><small>${esc(m.buyer.country)}</small></div></div>`;
+        <span class="mb-st ${ok ? "ok" : ""}">${ok ? `${lc("check")} พร้อม` : "รอผู้เจรจา"}</span></div>`
+    : `<div class="mb-row"><div class="tb">${table}</div><div><b>${esc(clean(m.buyer.org))} ${lc("arrow-left-right")} ${esc(clean(m.toOrg))}</b><small>${esc(m.buyer.country)}</small></div></div>`;
 }
 
 function render() {

@@ -46,22 +46,22 @@ function beep(ok) {
 function showResult(kind, title, html, extra = "") {
   const el = document.getElementById("ci-result");
   el.className = `ci-result ${kind}`;
-  const ic = { ok: "✓", dup: "!", err: "✕", warn: "?", idle: "⌁" }[kind];
+  const ic = lc({ ok: "check", dup: "circle-alert", err: "x", warn: "circle-help", idle: "scan-line" }[kind]);
   el.innerHTML = `<div class="ci-res-ic" aria-hidden="true">${ic}</div><div><h2>${esc(title)}</h2>${html}${extra}</div>`;
 }
 const personHtml = (r) => {
   const notes = [
-    r.diet && r.diet !== "none" && `🍽 ${DIET_TH[r.diet] || r.diet}${r.dietNote ? `: ${r.dietNote}` : ""}`,
-    r.companion === "yes" && `👥 ผู้ติดตาม: ${r.compName || "-"}`,
-    r.room && r.acts.includes("breakout") && `ห้องย่อย ${r.room}`,
+    r.diet && r.diet !== "none" && `${lc("utensils")} ${esc(`${DIET_TH[r.diet] || r.diet}${r.dietNote ? `: ${r.dietNote}` : ""}`)}`,
+    r.companion === "yes" && `${lc("users")} ${esc(`ผู้ติดตาม: ${r.compName || "-"}`)}`,
+    r.room && r.acts.includes("breakout") && esc(`ห้องย่อย ${r.room}`),
     r.badgePrints && `พิมพ์บัตรแล้ว ${r.badgePrints} ครั้ง`,
   ].filter(Boolean);
   return `<p class="ci-name">${esc(fullName(r))}</p><p>${esc(r.position || "")} · ${esc(r.org)}</p>
   <p><span class="badge">${esc(r.id)}</span> <span class="badge g">${esc(r.country)}</span> <span class="badge">${esc(L(PARTICIPANT_TYPES, r.type))}</span></p>
   <p class="ci-rights">${Checkin.allowed(r).map((a) => `<span class="${Checkin.of(r)[a] ? "in" : ""}">${esc(actName(a))}</span>`).join("")}</p>
-  ${notes.length ? `<p class="ci-notes">${notes.map(esc).join(" · ")}</p>` : ""}`;
+  ${notes.length ? `<p class="ci-notes">${notes.join(" · ")}</p>` : ""}`;
 };
-const printBtn = (r) => `<button class="btn btn-ghost btn-sm ci-print" data-print="${esc(r.id)}">🖨 พิมพ์บัตร (Badge)</button>`;
+const printBtn = (r) => `<button class="btn btn-ghost btn-sm ci-print" data-print="${esc(r.id)}">${lc("printer")} พิมพ์บัตร (Badge)</button>`;
 
 /* ---------- พิมพ์บัตรหน้างาน (กรณีลืม / ทำบัตรหาย) ---------- */
 function printBadge(id) {
