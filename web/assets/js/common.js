@@ -37,6 +37,8 @@ const Store = {
    ประวัติการสแกนเก็บที่ "wtc27_ci" (ใหม่สุดก่อน) ใช้แสดงรายการล่าสุดและยกเลิกรายการ */
 const Checkin = {
   of(r) { return r.checkins || (r.checkedIn ? { opening: r.updatedAt || r.createdAt } : {}); },
+  // สิทธิ์เข้าร่วม = กิจกรรมที่ลงทะเบียน + สิทธิ์ที่เจ้าหน้าที่มอบ (งานเลี้ยงต้อนรับ / กาล่า ฯลฯ)
+  allowed(r) { return [...new Set([...(r.acts || []), ...(r.invites || [])])]; },
   history() { return Store.get("wtc27_ci", []); },
   // บันทึกการเช็กอิน คืนค่า { ok, code, r, at } code: ok | dup | notfound | badtoken | notreg
   mark({ id, tok, act, method = "qr", force = false }) {
@@ -46,7 +48,7 @@ const Checkin = {
     if (tok != null && tok !== r.token) return { ok: false, code: "badtoken", r };
     const cis = this.of(r);
     if (cis[act]) return { ok: false, code: "dup", r, at: cis[act] };
-    if (!r.acts.includes(act) && !force) return { ok: false, code: "notreg", r };
+    if (!this.allowed(r).includes(act) && !force) return { ok: false, code: "notreg", r };
     const at = new Date().toISOString();
     r.checkins = { ...cis, [act]: at };
     r.checkedIn = true;

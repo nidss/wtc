@@ -32,10 +32,13 @@ function renderAgenda() {
 
   document.getElementById("agenda-panels").innerHTML = PUBLIC_AGENDA.map((d) => `
     <div class="timeline day-panel ${d.day === activeDay ? "on" : ""}" data-title="${esc(tr(d.title))} - ${esc(tr(d.sub))}">
+      ${VENUES[d.day] ? `<div class="tl-venue"><span aria-hidden="true">📍</span> ${esc(tr(VENUES[d.day]))}</div>` : ""}
       ${d.items.map((it) => `
         <div class="tl-item">
           <div class="tl-time">${it.time === "All day" ? tr({ th: "ตลอดวัน", en: "All day", zh: "全天" }) : it.time}</div>
-          <div><h4>${tr(it.t)}</h4>${tr(it.d) ? `<p>${tr(it.d)}</p>` : ""}</div>
+          <div><h4>${tr(it.t)}</h4>${/breakout/i.test((it.t && it.t.en) || "")
+            ? `<div class="tl-rooms">${BREAKOUTS.map((r) => `<span><i>${r.id}</i>${esc(tr(r.t))}</span>`).join("")}</div>`
+            : tr(it.d) ? `<p>${tr(it.d)}</p>` : ""}</div>
           <span class="tl-tag ${it.tag === "event" || it.tag === "bn" ? "gold" : ""}">${tr(AGENDA_TAGS[it.tag])}</span>
         </div>`).join("")}
     </div>`).join("");

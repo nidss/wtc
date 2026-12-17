@@ -39,7 +39,16 @@
       "exhibition": "2026-12-15T05:05:42.558Z",
       "networking": "2026-12-15T03:50:56.194Z"
     },
-    "checkedIn": true
+    "checkedIn": true,
+    "market": "existing",
+    "companyDesc": "",
+    "website": "",
+    "room": "",
+    "invites": [],
+    "travel": "local",
+    "companion": "no",
+    "dietNote": "",
+    "files": []
   },
   {
     "id": "WTC27-CUFF6Y",
@@ -72,7 +81,24 @@
     "diet": "veg",
     "source": "news",
     "pdpa": true,
-    "createdAt": "2026-11-18T16:31:50.810Z"
+    "createdAt": "2026-11-18T16:31:50.810Z",
+    "market": "existing",
+    "companyDesc": "",
+    "website": "",
+    "room": "",
+    "invites": [
+      "reception",
+      "gala"
+    ],
+    "travel": "intl",
+    "companion": "no",
+    "dietNote": "",
+    "files": [],
+    "arrFlight": "TG 615",
+    "arrAt": "2027-03-13T15:30",
+    "depFlight": "TG 614",
+    "depAt": "2027-03-17T10:20",
+    "hotel": "marriott"
   },
   {
     "id": "WTC27-YZKTPG",
@@ -105,7 +131,16 @@
       "opening": "2026-12-15T04:04:31.653Z",
       "exhibition": "2026-12-15T03:53:34.923Z"
     },
-    "checkedIn": true
+    "checkedIn": true,
+    "market": "",
+    "companyDesc": "",
+    "website": "",
+    "room": "B",
+    "invites": [],
+    "travel": "local",
+    "companion": "no",
+    "dietNote": "",
+    "files": []
   },
   {
     "id": "WTC27-3JEBKV",
@@ -134,6 +169,62 @@
     "diet": "none",
     "source": "news",
     "pdpa": true,
-    "createdAt": "2026-11-17T17:45:10.002Z"
+    "createdAt": "2026-11-17T17:45:10.002Z",
+    "market": "",
+    "companyDesc": "",
+    "website": "",
+    "room": "B",
+    "invites": [],
+    "travel": "local",
+    "companion": "no",
+    "dietNote": "",
+    "files": []
+  },
+  {
+    "id": "WTC27-9F2SXJ",
+    "token": "1kjznzvlgcxp",
+    "title": "dr",
+    "first": "Speaker A1",
+    "middle": "",
+    "last": "(Sample)",
+    "position": "Keynote Speaker",
+    "org": "Kasetsart University (Sample)",
+    "country": "Thailand",
+    "phone": "+66 2 000 0000",
+    "email": "speaker83@example.com",
+    "app": "",
+    "appid": "",
+    "type": "speaker",
+    "role": [],
+    "products": [],
+    "downstream": [],
+    "market": "",
+    "acts": [
+      "opening",
+      "breakout"
+    ],
+    "room": "A",
+    "talk": "Market & Trade: Insight 1",
+    "session": "A",
+    "bio": "Sample speaker profile for demonstration.",
+    "travel": "local",
+    "hotel": "",
+    "companion": "no",
+    "diet": "none",
+    "source": "dft",
+    "pdpa": true,
+    "invites": [
+      "reception",
+      "gala"
+    ],
+    "createdAt": "2026-12-07T05:25:23.013Z",
+    "files": [
+      {
+        "id": "FILE-RGLW55",
+        "kind": "slides",
+        "name": "slides_9F2SXJ.pdf",
+        "size": 784
+      }
+    ]
   }
 ]

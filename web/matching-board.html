@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="assets/img/favicon.ico" sizes="any">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Business Matching Live | WTC 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&family=Anton&family=Oswald:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <style>
+    /* จอแสดงผลหน้างาน (16:9) ตัวอักษรใหญ่ อ่านได้จากระยะไกล */
+    body.mb { margin: 0; min-height: 100vh; background: radial-gradient(1200px 600px at 80% -10%, #1b3a9a 0, transparent 60%), #050f33; color: #fff; font-family: var(--font-th); overflow: hidden; }
+    .mb-top { display: flex; align-items: center; gap: 24px; padding: 2.2vh 3vw; border-bottom: 2px solid rgba(220, 184, 102, .5); }
+    .mb-top .brand-text b { font-family: Anton, sans-serif; font-size: 1.5vw; letter-spacing: .04em; }
+    .mb-title { font-family: Anton, sans-serif; font-size: 2.6vw; letter-spacing: .06em; line-height: 1; }
+    .mb-title small { display: block; font-family: var(--font-th); font-size: .95vw; color: var(--gold-300); letter-spacing: 0; margin-top: .5vh; }
+    .mb-live { display: inline-flex; align-items: center; gap: 8px; font-size: .95vw; color: #7dffb0; margin-left: 12px; vertical-align: middle; }
+    .mb-live::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: #34c77b; animation: mbp 1.4s infinite; }
+    @keyframes mbp { 50% { opacity: .25; } }
+    .mb-clock { margin-left: auto; text-align: right; font-family: Oswald, sans-serif; font-size: 3.2vw; line-height: 1; }
+    .mb-clock small { display: block; font-size: .9vw; color: #9fb0e6; font-family: var(--font-th); }
+    .mb-main { display: grid; grid-template-columns: 1.7fr 1fr; gap: 2vw; padding: 2.5vh 3vw; height: calc(100vh - 19vh); }
+    .mb-col h2 { font-family: Anton, sans-serif; font-size: 1.7vw; letter-spacing: .08em; margin: 0 0 1.4vh; display: flex; align-items: baseline; gap: 14px; color: var(--gold-300); }
+    .mb-col h2 span { font-family: Oswald, sans-serif; color: #fff; font-size: 1.5vw; }
+    .mb-col h2 em { font-style: normal; font-family: var(--font-th); font-size: .9vw; color: #9fb0e6; margin-left: auto; }
+    .mb-list { display: grid; gap: 1vh; }
+    .mb-row { display: grid; grid-template-columns: 5vw 1fr 2.4vw 1fr 8vw; align-items: center; gap: 1vw; padding: 1.3vh 1.2vw; border-radius: 14px; background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .08); animation: mbin .5s ease both; }
+    @keyframes mbin { from { opacity: 0; transform: translateY(8px); } }
+    .mb-row .tb { font-family: Oswald, sans-serif; font-size: 2vw; color: var(--gold-300); text-align: center; line-height: 1; }
+    .mb-row .tb small { display: block; font-family: var(--font-th); font-size: .7vw; color: #9fb0e6; }
+    .mb-row b { display: block; font-size: 1.15vw; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .mb-row small { color: #9fb0e6; font-size: .8vw; }
+    .mb-row .vs { text-align: center; color: var(--gold-400); font-size: 1.3vw; }
+    .mb-st { justify-self: end; font-size: .85vw; padding: .5vh .8vw; border-radius: 999px; background: rgba(255, 255, 255, .1); color: #c3cff5; white-space: nowrap; }
+    .mb-st.ok { background: #1f9d55; color: #fff; }
+    .mb-next .mb-row { grid-template-columns: 4vw 1fr; padding: 1vh 1vw; background: rgba(255, 255, 255, .035); }
+    .mb-next .mb-row b { font-size: .95vw; }
+    .mb-next .mb-row .tb { font-size: 1.5vw; }
+    .mb-empty { color: #9fb0e6; font-size: 1.2vw; padding: 4vh 0; }
+    .mb-foot { position: fixed; left: 0; right: 0; bottom: 0; display: flex; gap: 3vw; align-items: center; padding: 1.6vh 3vw; background: rgba(0, 0, 0, .35); font-size: 1vw; color: #c3cff5; }
+    .mb-foot b { color: #fff; font-family: Oswald, sans-serif; font-size: 1.4vw; margin-right: 6px; }
+    .mb-foot .pg { margin-left: auto; }
+    .mb-demo { color: #ffe39a; }
+    @media (max-width: 900px) {
+      body.mb { overflow: auto; }
+      .mb-main { grid-template-columns: 1fr; height: auto; padding-bottom: 80px; }
+      .mb-title { font-size: 6vw; } .mb-title small, .mb-live, .mb-clock small, .mb-col h2 em, .mb-foot { font-size: 3vw; }
+      .mb-clock { font-size: 7vw; } .mb-col h2 { font-size: 4.5vw; } .mb-col h2 span { font-size: 4vw; }
+      .mb-row { grid-template-columns: 12vw 1fr; } .mb-row .vs, .mb-row .sel, .mb-st { grid-column: 2; justify-self: start; }
+      .mb-row b { font-size: 3.6vw; white-space: normal; } .mb-row small { font-size: 2.8vw; } .mb-row .tb { font-size: 6vw; } .mb-row .tb small { font-size: 2.4vw; } .mb-st { font-size: 2.8vw; }
+      .mb-next .mb-row b { font-size: 3.2vw; } .mb-next .mb-row .tb { font-size: 5vw; } .mb-next .mb-row { grid-template-columns: 12vw 1fr; }
+      .mb-foot b { font-size: 4vw; } .mb-top .brand-text { display: none; }
+    }
+  </style>
+</head>
+<body class="mb">
+  <header class="mb-top">
+    <span class="brand" id="mb-brand"></span>
+    <div class="mb-title">BUSINESS MATCHING <span class="mb-live">LIVE</span>
+      <small>ตารางเจรจาธุรกิจ · วันที่ 2 · ศูนย์การประชุมแห่งชาติสิริกิติ์ · Table assignments update in real time</small></div>
+    <div class="mb-clock"><span id="mb-time">--:--</span><small id="mb-slot"></small></div>
+  </header>
+  <main class="mb-main">
+    <section class="mb-col">
+      <h2>NOW <span id="now-slot"></span><em id="now-count"></em></h2>
+      <div class="mb-list" id="now-list"></div>
+    </section>
+    <section class="mb-col mb-next">
+      <h2>NEXT <span id="next-slot"></span><em id="next-count"></em></h2>
+      <div class="mb-list" id="next-list"></div>
+    </section>
+  </main>
+  <footer class="mb-foot">
+    <span><b id="f-total">0</b>นัดหมายทั้งหมด</span>
+    <span><b id="f-buyers">0</b>ผู้นำเข้า</span>
+    <span><b id="f-sellers">0</b>ผู้ประกอบการไทย</span>
+    <span><b id="f-ready">0</b>เช็กอินแล้ว</span>
+    <span class="mb-demo" id="f-demo"></span>
+    <span class="pg" id="f-pg"></span>
+  </footer>
+
+<script src="assets/js/i18n.js"></script>
+<script src="assets/js/common.js"></script>
+<script src="assets/js/data.js"></script>
+<script>
+/* =========================================================
+   WTC 2027 - จอแสดงผล Business Matching (เรียลไทม์)
+   อ่านนัดหมายจาก wtc27_meet แสดงคู่เจรจาของช่วงเวลาปัจจุบัน (NOW) และช่วงถัดไป (NEXT)
+   - หมายเลขโต๊ะ: กำหนดตามบริษัทไทย (ผู้ขายนั่งประจำโต๊ะ ผู้ซื้อเดินมาหา)
+   - สถานะ "พร้อม" เมื่อผู้นำเข้าเช็กอินกิจกรรม Business Networking แล้ว
+   - อัปเดตทันทีเมื่อมีข้อมูลใหม่ (storage event) และรีเฟรชทุก 5 วินาที
+   - แสดงเฉพาะชื่อบริษัทและประเทศ ไม่แสดงข้อมูลส่วนบุคคล
+   นอกช่วงเวลาเจรจาจริง (13:30 - 16:30) จะเข้าโหมดสาธิต: เลื่อนช่วงเวลาให้ดูทุก 20 วินาที
+   ========================================================= */
+LANG = "th";
+const SLOTS = ["13:30 - 14:00", "14:00 - 14:30", "14:30 - 15:00", "15:00 - 15:30", "15:30 - 16:00", "16:00 - 16:30"];
+let PER = 6; // แถวต่อหน้าของ NOW คำนวณใหม่ตามความสูงจอ (เกินนี้จะเลื่อนหน้าอัตโนมัติ)
+let page = 0;
+const mins = (hhmm) => { const [h, m] = hhmm.split(":").map(Number); return h * 60 + m; };
+
+function currentSlot() {
+  const q = new URLSearchParams(location.search).get("t"); // ทดสอบ: ?t=14:10
+  const now = new Date();
+  const m = q ? mins(q) : now.getHours() * 60 + now.getMinutes();
+  const i = SLOTS.findIndex((s) => m >= mins(s.slice(0, 5)) && m < mins(s.slice(8)));
+  if (i >= 0) return { i, demo: false };
+  return { i: Math.floor(Date.now() / 20000) % SLOTS.length, demo: true };
+}
+
+function data() {
+  const regs = Store.regs();
+  const byId = Object.fromEntries(regs.map((r) => [r.id, r]));
+  const meets = Store.get("wtc27_meet", []).map((m) => ({ ...m, buyer: byId[m.from] || { org: m.from, country: "" } }));
+  const sellers = [...new Set(meets.map((m) => m.toOrg))].sort();
+  const table = (org) => sellers.indexOf(org) + 1;
+  return { meets, sellers, table };
+}
+
+const clean = (s) => String(s || "").replace(/\s*\(Sample\)$/, "");
+function row(m, table, full = true) {
+  const ok = !!Checkin.of(m.buyer).networking;
+  return full
+    ? `<div class="mb-row"><div class="tb">${table}<small>โต๊ะ / TABLE</small></div>
+        <div><b>${esc(clean(m.buyer.org))}</b><small>${esc(m.buyer.country)} · ผู้นำเข้า</small></div><div class="vs">⇄</div>
+        <div class="sel"><b>${esc(clean(m.toOrg))}</b><small>Thailand · ผู้ประกอบการ</small></div>
+        <span class="mb-st ${ok ? "ok" : ""}">${ok ? "✓ พร้อม" : "รอผู้เจรจา"}</span></div>`
+    : `<div class="mb-row"><div class="tb">${table}</div><div><b>${esc(clean(m.buyer.org))} ⇄ ${esc(clean(m.toOrg))}</b><small>${esc(m.buyer.country)}</small></div></div>`;
+}
+
+function render() {
+  const { meets, sellers, table } = data();
+  const { i, demo } = currentSlot();
+  const now = meets.filter((m) => m.slot === SLOTS[i]).sort((a, b) => table(a.toOrg) - table(b.toOrg));
+  const nextI = (i + 1) % SLOTS.length;
+  const next = i + 1 < SLOTS.length ? meets.filter((m) => m.slot === SLOTS[nextI]).sort((a, b) => table(a.toOrg) - table(b.toOrg)) : [];
+  const pages = Math.max(1, Math.ceil(now.length / PER));
+  page %= pages;
+  document.getElementById("now-slot").textContent = SLOTS[i];
+  document.getElementById("now-count").textContent = `${now.length} คู่`;
+  document.getElementById("now-list").innerHTML = now.slice(page * PER, page * PER + PER).map((m) => row(m, table(m.toOrg))).join("")
+    || `<p class="mb-empty">ไม่มีนัดหมายในช่วงเวลานี้</p>`;
+  document.getElementById("next-slot").textContent = i + 1 < SLOTS.length ? SLOTS[nextI] : "-";
+  document.getElementById("next-count").textContent = next.length ? `${next.length} คู่` : "";
+  document.getElementById("next-list").innerHTML = next.slice(0, 12).map((m) => row(m, table(m.toOrg), false)).join("")
+    + (next.length > 12 ? `<p class="mb-empty">และอีก ${next.length - 12} คู่</p>` : "")
+    || `<p class="mb-empty">${i + 1 < SLOTS.length ? "ไม่มีนัดหมาย" : "ช่วงเวลาสุดท้ายของวัน"}</p>`;
+  document.getElementById("f-total").textContent = meets.length;
+  document.getElementById("f-buyers").textContent = new Set(meets.map((m) => m.from)).size;
+  document.getElementById("f-sellers").textContent = sellers.length;
+  document.getElementById("f-ready").textContent = new Set(meets.filter((m) => Checkin.of(m.buyer).networking).map((m) => m.from)).size;
+  document.getElementById("f-demo").textContent = demo ? "● โหมดสาธิต: นอกเวลาเจรจาจริง ระบบเลื่อนช่วงเวลาให้ดูอัตโนมัติ" : "";
+  document.getElementById("f-pg").textContent = pages > 1 ? `หน้า ${page + 1} / ${pages}` : "";
+  document.getElementById("mb-slot").textContent = `ช่วงเวลาปัจจุบัน ${SLOTS[i]}`;
+}
+// คำนวณจำนวนแถวที่พอดีจอ (ไม่ให้ทับแถบสรุปด้านล่าง)
+function fit() {
+  const list = document.getElementById("now-list");
+  const row = list.querySelector(".mb-row");
+  if (!row || innerWidth <= 900) return;
+  const gap = parseFloat(getComputedStyle(list).rowGap) || 8;
+  const room = document.querySelector(".mb-foot").getBoundingClientRect().top - list.getBoundingClientRect().top - 10;
+  const n = Math.max(3, Math.floor((room + gap) / (row.offsetHeight + gap)));
+  if (n !== PER) { PER = n; render(); }
+}
+function tick() {
+  document.getElementById("mb-time").textContent = new Date().toLocaleTimeString("th-TH", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+}
+
+document.getElementById("mb-brand").innerHTML = `${leafLogo(44)}<span class="brand-text"><b>WTC 2027</b></span>`;
+render(); fit(); tick();
+addEventListener("resize", fit);
+setInterval(tick, 1000);
+setInterval(render, 5000);
+setInterval(() => { page++; render(); }, 9000);
+window.addEventListener("storage", (e) => { if (["wtc27_meet", "wtc27_regs", "wtc27_bn"].includes(e.key)) render(); });
+</script>
+</body>
+</html>

@@ -42,10 +42,11 @@
 | หน้า | ผู้ใช้ | หน้าที่ | ไฟล์ต้นแบบ |
 |---|---|---|---|
 | `index.html` | ทุกคน | หน้าแรก: hero, ตัวนับถอยหลัง, กิจกรรม, กำหนดการ, นิทรรศการ, ข่าว, หน่วยงานร่วม | `assets/js/home.js` |
-| `register.html` | ผู้เข้าร่วม | ฟอร์มลงทะเบียน 4 ขั้น, E-Ticket + QR, ลิงก์แก้ไขข้อมูล | `assets/js/register.js` |
+| `register.html` | ผู้เข้าร่วม | ฟอร์มลงทะเบียน 5 ขั้น (เมนูขั้นตอนด้านบน), บันทึกร่างอัตโนมัติ, แนบไฟล์, E-Ticket + QR พร้อมสิทธิ์เข้าร่วม, ลิงก์แก้ไขข้อมูล | `assets/js/register.js` |
 | `networking.html` | ผู้ประกอบการ | ทำเนียบบริษัท ค้นหา/กรอง, สร้างโปรไฟล์ + อัปโหลดเอกสาร, ขอนัดหมาย | `assets/js/networking.js` |
-| `admin.html` | เจ้าหน้าที่ | Dashboard, ผู้ลงทะเบียน, VIP, BN, เช็กอิน, CMS, คลังไฟล์, log, Excel / PDF | `admin.js`, `admin-vip.js`, `admin-cms.js`, `admin-report.js` |
-| `checkin.html` | เจ้าหน้าที่หน้างาน | สแกน QR ด้วยกล้อง / กรอกรหัส, สถิติต่อกิจกรรมแบบ real-time | `assets/js/checkin.js` |
+| `admin.html` | เจ้าหน้าที่ | Dashboard, ผู้ลงทะเบียน (มอบสิทธิ์งานเลี้ยง, ตัวกรองเที่ยวบิน/ผู้ติดตาม/อาหาร), VIP, ห้องย่อยและวิทยากร, MOU / MOA, BN + e-Catalog, เช็กอิน, CMS, คลังไฟล์, log, Excel / PDF | `admin.js`, `admin-vip.js`, `admin-program.js`, `admin-cms.js`, `admin-report.js` |
+| `checkin.html` | เจ้าหน้าที่หน้างาน | สแกน QR ด้วยกล้อง / กรอกรหัส / ค้นหาชื่อ, รวมงานที่ต้องได้รับเชิญ, พิมพ์บัตรใหม่หน้างาน, สถิติต่อกิจกรรมแบบ real-time | `assets/js/checkin.js` |
+| `matching-board.html` | จอหน้างาน | จอ Business Matching แบบ real-time: คู่เจรจา NOW / NEXT และหมายเลขโต๊ะ (แสดงเฉพาะชื่อบริษัท) | ในไฟล์ |
 | `brand.html` | ทีมงาน / ผู้ตรวจรับ | แนวคิดการออกแบบ สี ฟอนต์ องค์ประกอบ | - |
 
 ไฟล์ร่วม:
@@ -65,6 +66,8 @@
 | `wtc27_meet` | `MeetingRequest[]` | `meeting_requests` |
 | `wtc27_vips` | `VipDelegate[]` | `vip_delegates` (แยกสิทธิ์ เข้ารหัสฟิลด์อ่อนไหว) |
 | `wtc27_ci` | `CheckinRecord[]` | `checkins` (unique: reg + act) |
+| `wtc27_mou` | `MouRecord[]` | `mou_agreements` |
+| `wtc27_draft` | `Partial<RegistrationInput>` | ร่างฟอร์มฝั่ง client (ไม่ต้องเก็บที่ server) |
 | `wtc27_cms` | `CmsContent` | `news`, `agenda_days` / `agenda_items`, `site_config` |
 | IndexedDB `wtc27_files` | `StoredFile` | Object storage (S3 / GCS / Azure Blob) + ตาราง `files` |
 | `wtc27_log` | `ActivityLog[]` | `audit_logs` |
@@ -94,12 +97,22 @@
 2. **ขั้น 2 ประเภทผู้เข้าร่วม**
    - ต้องเลือก `type`
    - ถ้า `type` เป็น `th_biz` หรือ `intl_biz` ต้องเลือก `role` และ `products` อย่างน้อย 1 รายการ
+     - ไม่บังคับ: `market`, `companyDesc` (สูงสุด 800 ตัวอักษร), `website`, ไฟล์ Company Profile (PDF / รูปภาพ ≤ 5 MB, `kind: "profile"`)
    - ฟิลด์ `downstream` แสดงเฉพาะเมื่อ `type` เป็น `intl_biz`
+   - ถ้า `type` เป็น `speaker` ต้องกรอก `talk` และ `session` · ไฟล์นำเสนอ PDF / PPT / PPTX / KEY ≤ 20 MB (`kind: "slides"`)
 3. **ขั้น 3 กิจกรรม**
-   - ต้องเลือก `acts` อย่างน้อย 1 รายการ และต้องเลือก `source`
-   - กิจกรรมที่ `vip: true` (`reception`, `gala`) ห้ามแสดงและห้ามรับลงทะเบียนจากหน้าสาธารณะ
+   - ต้องเลือก `acts` อย่างน้อย 1 รายการ
+   - ถ้าเลือก `breakout` ต้องเลือก `room` (A–D) ห้องเต็มเมื่อถึง `BreakoutRoom.cap` ต้องตรวจซ้ำที่ server
+   - กิจกรรมที่ `vip: true` (`reception`, `gala`) ห้ามแสดงและห้ามรับลงทะเบียนจากหน้าสาธารณะ เจ้าหน้าที่มอบสิทธิ์ผ่าน `invites`
    - Field Trip เต็มเมื่อจำนวนคนเลือก `fieldtrip` ถึง `config.fieldTripQuota` ต้องตรวจซ้ำที่ server
-4. **ขั้น 4 ยืนยัน:** `pdpa` ต้องเป็น `true` ก่อนบันทึก
+4. **ขั้น 4 การเดินทางและอาหาร**
+   - ต้องเลือก `source`
+   - `companion = "yes"` ต้องกรอก `compName` · `diet` เป็น `allergy` หรือ `other` ต้องกรอก `dietNote`
+   - ฟิลด์เที่ยวบินแสดงเมื่อ `travel = "intl"` (ประเทศที่ไม่ใช่ไทยจะเลือก `intl` ให้ก่อน) · `hotelOther` เมื่อ `hotel = "other"`
+   - ฟิลด์ที่ซ่อนอยู่ต้องล้างค่าก่อนบันทึก (ต้นแบบทำใน `collect()`)
+5. **ขั้น 5 ยืนยัน:** `pdpa` ต้องเป็น `true` ก่อนบันทึก · หน้าสรุปแบ่งตามขั้น กด "แก้ไข" กลับไปขั้นนั้นได้
+   - เมนูขั้นตอนด้านบนกดได้เฉพาะขั้นที่ไปถึงแล้ว ไปข้างหน้าต้องผ่านการตรวจของทุกขั้นก่อนหน้า
+   - ร่างฟอร์มบันทึกอัตโนมัติที่ `wtc27_draft` (เก็บ 14 วัน) ล้างเมื่อบันทึกสำเร็จ
 5. **อีเมลซ้ำ:** อีเมลหนึ่งลงทะเบียนได้ครั้งเดียว ตรวจแบบไม่สนตัวพิมพ์ใหญ่เล็ก
 6. **หลังบันทึก:** ส่งอีเมลยืนยันพร้อม E-Ticket ซึ่งมี QR Code และลิงก์แก้ไขข้อมูล
    - ลิงก์แก้ไข: `register.html?edit=<id>&token=<token>`
@@ -116,10 +129,13 @@
   | 1 | ไม่พบรหัส | `notfound` |
   | 2 | token ไม่ตรง | `badtoken` |
   | 3 | เคยเช็กอินกิจกรรมนี้แล้ว | `dup` (คืนเวลาเดิมด้วย) |
-  | 4 | ไม่ได้ลงทะเบียนกิจกรรมนี้ | `notreg` (เจ้าหน้าที่กด "อนุญาต" ได้ จะส่ง `force: true` และบันทึก `method: "force"`) |
+  | 4 | ไม่มีสิทธิ์กิจกรรมนี้ (สิทธิ์ = `acts` ∪ `invites`) | `notreg` (เจ้าหน้าที่กด "อนุญาต" ได้ จะส่ง `force: true` และบันทึก `method: "force"`) |
   | 5 | ผ่านทุกข้อ | `ok` |
 
 - **กรอกรหัสเอง:** ส่งแค่ `id` ไม่ส่ง token ใช้ได้เฉพาะเจ้าหน้าที่ที่ล็อกอินแล้ว
+- **ค้นหาชื่อ (ลืม QR / ลืมบัตร):** ค้นจากชื่อ อีเมล โทรศัพท์ หน่วยงาน แสดงสูงสุด 8 รายการ เช็กอินหรือพิมพ์บัตรจากผลค้นหาได้
+- **พิมพ์บัตรหน้างาน:** บัตรขนาด 100 × 140 มม. มี QR เดิม แถบสีตามกลุ่ม (VIP GUEST / SPEAKER / MEDIA / OFFICIAL / BUSINESS / DELEGATE) และอักษรสิทธิ์ (R, O, E, B+ห้อง, N, G, F) · นับจำนวนครั้งที่ `badgePrints` และบันทึก log `[BADGE]`
+- **กิจกรรมที่สแกนได้:** ทุกกิจกรรมรวม `reception` (วันที่ 1 ที่โรงแรม) และ `gala`
 - **กันสแกนซ้ำ:** ฝั่ง client ไม่ส่งรหัสเดิมซ้ำภายใน 10 วินาที เพราะบัตรมักยังค้างอยู่หน้ากล้อง
 - **ข้อมูลที่ต้องอัปเดตทันที:** ยอดเช็กอินแล้ว / ลงทะเบียน / ยังไม่มา ของแต่ละกิจกรรม
   - ต้นแบบใช้ `storage` event
@@ -136,6 +152,10 @@
 - **ข้อมูลบริษัท:** ชื่อ ประเทศ บทบาท และสินค้า ดึงจาก Registration ไม่เก็บซ้ำในโปรไฟล์
 - **อัปโหลดเอกสาร:** รูปภาพหรือ PDF ไม่เกิน 5 MB
 - **นัดหมาย:** ช่วงเวลา 30 นาที ระหว่าง 13:30–16:30 ของวันที่ 2 ห้ามขอนัดโปรไฟล์ของตัวเอง
+  - ระบบจริงควรกันนัดซ้อน: ผู้ซื้อหรือผู้ขายหนึ่งรายมีได้ 1 นัดต่อช่วงเวลา
+- **จอ Matching (`matching-board.html`):** แสดงนัดของช่วงเวลาปัจจุบันและช่วงถัดไป หมายเลขโต๊ะผูกกับบริษัทไทย (ผู้ขายนั่งประจำโต๊ะ) สถานะ "พร้อม" เมื่อผู้นำเข้าเช็กอิน `networking` แล้ว
+  - ทดสอบเวลาได้ด้วย `?t=14:10` · นอกเวลาเจรจาจะเลื่อนช่วงเวลาให้ดูอัตโนมัติ (โหมดสาธิต)
+- **e-Catalog:** รวม `companyDesc` จากการลงทะเบียน (หรือ `desc` จากโปรไฟล์ BN) ของผู้ประกอบการ แยกผู้ประกอบการไทย / ผู้นำเข้าต่างประเทศ พิมพ์เป็น PDF
 
 ### หลังบ้าน (`admin.html`)
 
@@ -146,6 +166,9 @@
 - **รายงาน PDF:** ภาพรวม, ผู้ลงทะเบียน (ตามตัวกรองที่เลือก), เช็กอิน (มีรายชื่อผู้ที่ยังไม่มาต่อกิจกรรม), BN, VIP
   - ต้นแบบใช้หน้า HTML ขนาด A4 แล้วสั่ง `print()`
   - ระบบจริงใช้ server สร้าง PDF ได้ เช่น Puppeteer หรือ WeasyPrint
+- **สิทธิ์งานเลี้ยง:** ในตารางผู้ลงทะเบียน กดปุ่ม Reception / Gala เพื่อมอบหรือยกเลิกสิทธิ์ (`invites`) บันทึก log `[INVITE]`
+- **ห้องย่อยและวิทยากร:** ยอดลงทะเบียนต่อห้องเทียบที่นั่ง วิทยากรและไฟล์นำเสนอ กด "ดูรายชื่อผู้เข้าห้อง" จะไปตารางผู้ลงทะเบียนพร้อมตัวกรองห้อง
+- **MOU / MOA:** ทะเบียนเอกสาร เรียงตามลำดับขึ้นเวที สถานะ ร่าง → ตกลงแล้ว → ลงนามแล้ว
 - **VIP:** ข้อมูลอ่อนไหว (หนังสือเดินทาง วันเกิด ข้อมูลสุขภาพ) แสดงเฉพาะผู้มีสิทธิ์ และต้องบันทึก log การเข้าถึง
 
 ---
@@ -164,6 +187,8 @@
 | GET | `/api/news?limit=3` | - | `NewsItem[]` (cover เป็น URL) |
 | GET | `/api/lookups` | - | `Lookups` |
 | GET | `/api/activities/fieldtrip/seats` | - | `{ quota: number, used: number }` |
+| GET | `/api/breakouts` | - | `(BreakoutRoom & { used: number })[]` |
+| POST | `/api/files` | `multipart/form-data` (`file`, `kind`) | `{ id, name, size }` แล้วแนบใน `files` ของ Registration |
 | POST | `/api/registrations` | `RegistrationInput` | `201 { id, token }` · `409` อีเมลซ้ำ · `422` field ไม่ผ่าน |
 | GET | `/api/registrations/:id?token=` | - | `Registration` (สำหรับลิงก์แก้ไข) |
 | PUT | `/api/registrations/:id?token=` | `RegistrationInput` | `Registration` |
@@ -177,7 +202,13 @@
 |---|---|---|
 | POST | `/api/auth/login` | `{ username, password }` คืน `{ token }` |
 | GET | `/api/admin/stats` | ตัวเลขสรุปหน้า Dashboard |
-| GET | `/api/admin/registrations?q=&type=&act=&country=` | ตารางผู้ลงทะเบียน |
+| GET | `/api/admin/registrations?q=&type=&act=&room=&extra=&country=` | ตารางผู้ลงทะเบียน (`extra`: flight, companion, diet, invited, files, notin, reprint) |
+| PUT | `/api/admin/registrations/:id/invites` | `{ invites: ActivityId[] }` |
+| POST | `/api/admin/registrations/:id/badge-print` | นับครั้งพิมพ์บัตร + log |
+| GET | `/api/admin/registrations/search?q=` | ค้นหาชื่อที่จุดเช็กอิน |
+| CRUD | `/api/admin/mou` | `MouRecord` |
+| GET | `/api/admin/catalog.pdf` | e-Catalog |
+| GET | `/api/matching/board?slot=` | คู่เจรจาของช่วงเวลา (ชื่อบริษัท ประเทศ โต๊ะ สถานะ) ใช้ SSE / polling |
 | GET | `/api/admin/registrations/export.xlsx` | ไฟล์ Excel |
 | GET | `/api/admin/reports/:kind.pdf` | kind: `summary`, `regs`, `checkin`, `bn`, `vip` |
 | POST | `/api/checkins` | `CheckinRequest` คืน `CheckinResult` |

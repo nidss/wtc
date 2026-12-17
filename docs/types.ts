@@ -28,14 +28,19 @@ export type ISODate = string;
 
 /* ---------- ค่าคงที่และรหัส ---------- */
 
-export type ParticipantTypeId = "th_biz" | "intl_biz" | "research" | "farmer" | "gov" | "media" | "public";
-export type BizRoleId = "producer" | "importer" | "exporter";
+export type ParticipantTypeId = "th_biz" | "intl_biz" | "research" | "speaker" | "farmer" | "gov" | "media" | "public";
+export type BizRoleId = "producer" | "importer" | "exporter" | "trader" | "processor";
+export type MarketStatusId = "existing" | "new";
+export type BreakoutRoomId = "A" | "B" | "C" | "D";
+export type SessionId = "seminar" | BreakoutRoomId;
+export type TravelModeId = "local" | "domestic" | "intl";
+export type HotelId = "marriott" | "other" | "none";
 export type ProductId = "chips" | "pellets" | "native" | "modified" | "pulp" | "sago";
 export type DownstreamId = "food" | "feed" | "paper" | "textile" | "energy" | "bioplastic" | "pharma" | "other";
 export type ActivityId = "reception" | "opening" | "exhibition" | "breakout" | "networking" | "gala" | "fieldtrip";
 export type SourceId = "dft" | "social" | "news" | "embassy" | "assoc" | "friend" | "other";
-export type TitleId = "mr" | "mrs" | "ms" | "dr";
-export type DietId = "none" | "halal" | "veg" | "vegan" | "allergy";
+export type TitleId = "mr" | "mrs" | "ms" | "dr" | "prof";
+export type DietId = "none" | "halal" | "veg" | "vegan" | "nopork" | "nobeef" | "allergy" | "other";
 export type ContactApp = "LINE" | "WhatsApp" | "WeChat";
 export type SpokenLangId = "en" | "zh" | "th" | "other";
 export type InterpreterId = "none" | "th-en" | "th-zh" | "other";
@@ -157,9 +162,41 @@ export interface Registration {
   products: ProductId[];
   /** มีค่าเมื่อ type เป็น intl_biz */
   downstream: DownstreamId[];
+  /** มีค่าเมื่อ type เป็น th_biz หรือ intl_biz: ตลาดเดิม / รายใหม่ */
+  market?: MarketStatusId | "";
+  /** ข้อมูลบริษัทสำหรับ e-Catalog (ผู้ประกอบการ) */
+  companyDesc?: string;
+  website?: string;
+  /** วิทยากร (type = "speaker"): หัวข้อ เวที และประวัติย่อ */
+  talk?: string;
+  session?: SessionId | "";
+  bio?: string;
   /** กิจกรรมที่ลงทะเบียน (เฉพาะกิจกรรมที่ไม่ใช่ VIP) */
   acts: ActivityId[];
+  /** ห้องย่อยที่เลือก มีค่าเมื่อ acts มี "breakout" */
+  room?: BreakoutRoomId | "";
+  /** สิทธิ์งานที่ต้องได้รับเชิญ เจ้าหน้าที่เป็นผู้มอบ (เช่น reception, gala) · สิทธิ์เช็กอิน = acts ∪ invites */
+  invites?: ActivityId[];
+  /** การเดินทางและที่พัก (ไม่บังคับ) */
+  travel?: TravelModeId | "";
+  arrFlight?: string;
+  /** "YYYY-MM-DDTHH:mm" เวลาท้องถิ่นกรุงเทพฯ */
+  arrAt?: string;
+  depFlight?: string;
+  depAt?: string;
+  hotel?: HotelId | "";
+  hotelOther?: string;
+  /** ผู้ติดตาม / คู่สมรส */
+  companion?: "yes" | "no";
+  compName?: string;
+  compRel?: string;
   diet: DietId;
+  /** รายละเอียดเมื่อ diet เป็น allergy หรือ other (บังคับกรอก) */
+  dietNote?: string;
+  /** ไฟล์แนบ: kind = "profile" (Company Profile) หรือ "slides" (ไฟล์นำเสนอวิทยากร) */
+  files?: { id: string; kind: "profile" | "slides"; name: string; size: number }[];
+  /** จำนวนครั้งที่พิมพ์บัตรหน้างาน */
+  badgePrints?: number;
   source: SourceId | "";
   /** ยินยอมตาม PDPA ต้องเป็น true จึงบันทึกได้ */
   pdpa: boolean;
@@ -172,7 +209,43 @@ export interface Registration {
 }
 
 /** ข้อมูลที่ฟอร์มลงทะเบียนส่ง (ก่อนระบบสร้าง id / token / เวลา) */
-export type RegistrationInput = Omit<Registration, "id" | "token" | "createdAt" | "updatedAt" | "checkins" | "checkedIn">;
+export type RegistrationInput = Omit<Registration, "id" | "token" | "createdAt" | "updatedAt" | "checkins" | "checkedIn" | "invites" | "badgePrints">;
+
+/* ---------- ห้องย่อย / MOU (wtc27_mou) ---------- */
+
+export interface BreakoutRoom {
+  id: BreakoutRoomId;
+  cap: number;
+  time: string;
+  t: LocalizedText;
+  d: LocalizedText;
+  speakers: string[];
+}
+
+export type MouTypeId = "mou" | "moa" | "contract";
+export type MouStatusId = "draft" | "agreed" | "signed";
+
+export interface MouRecord {
+  /** "MOU-XXXXXX" */
+  id: string;
+  /** เลขที่เอกสาร เช่น "MOU-01" */
+  code: string;
+  /** ลำดับขึ้นเวที */
+  order: string;
+  type: MouTypeId;
+  status: MouStatusId;
+  partyA: string;
+  signerA?: string;
+  partyB: string;
+  signerB?: string;
+  country?: string;
+  topic: string;
+  terms?: string;
+  value?: string;
+  createdAt: ISODateTime;
+  updatedAt?: ISODateTime;
+  signedAt?: ISODateTime;
+}
 
 /* ---------- เช็กอิน ---------- */
 
@@ -327,7 +400,7 @@ export interface CmsContent {
 
 /* ---------- คลังไฟล์ (samples/files.json) ---------- */
 
-export type FileSource = "networking" | "cms" | "staff";
+export type FileSource = "networking" | "cms" | "staff" | "register";
 
 export interface StoredFile {
   /** "FILE-XXXXXX" */

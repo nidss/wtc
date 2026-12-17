@@ -1,0 +1,78 @@
+[
+  {
+    "id": "A",
+    "cap": 50,
+    "time": "13:30 - 15:30",
+    "t": {
+      "th": "ตลาดและการค้า",
+      "en": "Market & Trade",
+      "zh": "市场与贸易"
+    },
+    "d": {
+      "th": "สถานการณ์ตลาดโลก ตลาดใหม่ (ตะวันออกกลาง อินเดีย อเมริกาใต้) และโลจิสติกส์",
+      "en": "Global market outlook, new markets (Middle East, India, South America) and logistics",
+      "zh": "全球市场形势、新兴市场（中东、印度、南美）与物流"
+    },
+    "speakers": [
+      "Speaker A1 (Sample)",
+      "Speaker A2 (Sample)"
+    ]
+  },
+  {
+    "id": "B",
+    "cap": 50,
+    "time": "13:30 - 15:30",
+    "t": {
+      "th": "คุณภาพและมาตรฐาน",
+      "en": "Quality & Standards",
+      "zh": "质量与标准"
+    },
+    "d": {
+      "th": "มาตรฐานสินค้า GMP / HACCP / Halal และข้อกำหนดของประเทศผู้นำเข้า",
+      "en": "GMP / HACCP / Halal standards and importing-country requirements",
+      "zh": "GMP / HACCP / 清真标准及进口国要求"
+    },
+    "speakers": [
+      "Speaker B1 (Sample)",
+      "Speaker B2 (Sample)"
+    ]
+  },
+  {
+    "id": "C",
+    "cap": 50,
+    "time": "13:30 - 15:30",
+    "t": {
+      "th": "นวัตกรรมผลิตภัณฑ์ชีวภาพ",
+      "en": "Bio-based Innovation",
+      "zh": "生物基创新"
+    },
+    "d": {
+      "th": "พลาสติกชีวภาพ พลังงานชีวภาพ และผลิตภัณฑ์มูลค่าสูงจากมันสำปะหลัง",
+      "en": "Bioplastics, bio-energy and high-value tapioca products",
+      "zh": "生物塑料、生物能源与高附加值木薯产品"
+    },
+    "speakers": [
+      "Speaker C1 (Sample)",
+      "Speaker C2 (Sample)"
+    ]
+  },
+  {
+    "id": "D",
+    "cap": 50,
+    "time": "13:30 - 15:30",
+    "t": {
+      "th": "Smart Farming และความยั่งยืน",
+      "en": "Smart Farming & Sustainability",
+      "zh": "智慧农业与可持续发展"
+    },
+    "d": {
+      "th": "พันธุ์ต้านทานโรค เครื่องจักรกล โดรน และการลดคาร์บอน",
+      "en": "Disease-resistant varieties, machinery, drones and decarbonisation",
+      "zh": "抗病品种、农业机械、无人机与减碳"
+    },
+    "speakers": [
+      "Speaker D1 (Sample)",
+      "Speaker D2 (Sample)"
+    ]
+  }
+]

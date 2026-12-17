@@ -19,6 +19,12 @@
       "zh": "研究人员 / 学者"
     },
     {
+      "id": "speaker",
+      "th": "วิทยากร / ผู้บรรยาย",
+      "en": "Speaker / Presenter",
+      "zh": "演讲嘉宾"
+    },
+    {
       "id": "farmer",
       "th": "เกษตรกร",
       "en": "Farmer",
@@ -61,6 +67,18 @@
       "th": "ผู้ส่งออก",
       "en": "Exporter",
       "zh": "出口商"
+    },
+    {
+      "id": "trader",
+      "th": "ผู้ค้า / เทรดเดอร์",
+      "en": "Trader",
+      "zh": "贸易商"
+    },
+    {
+      "id": "processor",
+      "th": "ผู้แปรรูป",
+      "en": "Processor",
+      "zh": "加工商"
     }
   ],
   "products": [
@@ -292,6 +310,91 @@
       "zh": "其他语言"
     }
   ],
+  "marketStatus": [
+    {
+      "id": "existing",
+      "th": "ค้าขายอยู่แล้ว (ตลาดเดิม)",
+      "en": "Already trading (existing market)",
+      "zh": "已有贸易往来（现有市场）"
+    },
+    {
+      "id": "new",
+      "th": "รายใหม่ พร้อมเปิดตลาด",
+      "en": "New, ready to enter the market",
+      "zh": "新进入者，准备开拓市场"
+    }
+  ],
+  "travelModes": [
+    {
+      "id": "local",
+      "th": "อยู่ในกรุงเทพฯ / ปริมณฑล",
+      "en": "Based in Bangkok area",
+      "zh": "在曼谷及周边"
+    },
+    {
+      "id": "domestic",
+      "th": "เดินทางจากต่างจังหวัด",
+      "en": "Travelling from another province",
+      "zh": "从泰国其他府前来"
+    },
+    {
+      "id": "intl",
+      "th": "เดินทางจากต่างประเทศ (เครื่องบิน)",
+      "en": "Flying in from abroad",
+      "zh": "从国外乘机前来"
+    }
+  ],
+  "hotels": [
+    {
+      "id": "marriott",
+      "th": "Bangkok Marriott Marquis Queen's Park (โรงแรมหลักของงาน)",
+      "en": "Bangkok Marriott Marquis Queen's Park (official hotel)",
+      "zh": "曼谷万豪侯爵皇后公园酒店（大会官方酒店）"
+    },
+    {
+      "id": "other",
+      "th": "โรงแรมอื่น",
+      "en": "Other hotel",
+      "zh": "其他酒店"
+    },
+    {
+      "id": "none",
+      "th": "ไม่ได้พักโรงแรม",
+      "en": "Not staying at a hotel",
+      "zh": "不住酒店"
+    }
+  ],
+  "mouTypes": [
+    {
+      "id": "mou",
+      "th": "MOU บันทึกความเข้าใจ"
+    },
+    {
+      "id": "moa",
+      "th": "MOA บันทึกข้อตกลง"
+    },
+    {
+      "id": "contract",
+      "th": "สัญญาซื้อขาย / LOI"
+    }
+  ],
+  "mouStatus": [
+    {
+      "id": "draft",
+      "th": "ร่าง / เจรจา",
+      "cls": ""
+    },
+    {
+      "id": "agreed",
+      "th": "ตกลงแล้ว รอลงนาม",
+      "cls": "g"
+    },
+    {
+      "id": "signed",
+      "th": "ลงนามแล้ว",
+      "cls": "ok"
+    }
+  ],
   "titles": [
     {
       "id": "mr",
@@ -316,6 +419,12 @@
       "th": "ดร.",
       "en": "Dr.",
       "zh": "博士"
+    },
+    {
+      "id": "prof",
+      "th": "ศ. / Prof.",
+      "en": "Prof.",
+      "zh": "教授"
     }
   ],
   "diets": [
@@ -344,10 +453,28 @@
       "zh": "纯素"
     },
     {
+      "id": "nopork",
+      "th": "ไม่ทานหมู",
+      "en": "No pork",
+      "zh": "不吃猪肉"
+    },
+    {
+      "id": "nobeef",
+      "th": "ไม่ทานเนื้อวัว",
+      "en": "No beef",
+      "zh": "不吃牛肉"
+    },
+    {
       "id": "allergy",
-      "th": "แพ้อาหาร (โปรดแจ้งเจ้าหน้าที่)",
-      "en": "Food allergy (please inform staff)",
-      "zh": "食物过敏（请告知工作人员）"
+      "th": "แพ้อาหาร (โปรดระบุ)",
+      "en": "Food allergy (please specify)",
+      "zh": "食物过敏（请注明）"
+    },
+    {
+      "id": "other",
+      "th": "อื่น ๆ (โปรดระบุ)",
+      "en": "Other (please specify)",
+      "zh": "其他（请注明）"
     }
   ],
   "vipTitles": [

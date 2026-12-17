@@ -7,6 +7,7 @@ const PARTICIPANT_TYPES = [
   { id: "th_biz", th: "ผู้ประกอบการไทย", en: "Thai Entrepreneur", zh: "泰国企业" },
   { id: "intl_biz", th: "ผู้ประกอบการต่างชาติ", en: "International Entrepreneur", zh: "外国企业" },
   { id: "research", th: "นักวิจัย / นักวิชาการ", en: "Researcher / Academic", zh: "研究人员 / 学者" },
+  { id: "speaker", th: "วิทยากร / ผู้บรรยาย", en: "Speaker / Presenter", zh: "演讲嘉宾" },
   { id: "farmer", th: "เกษตรกร", en: "Farmer", zh: "农民" },
   { id: "gov", th: "ข้าราชการ / หน่วยงานรัฐ", en: "Government Official", zh: "政府官员" },
   { id: "media", th: "สื่อมวลชน", en: "Media", zh: "媒体" },
@@ -18,6 +19,62 @@ const BIZ_ROLES = [
   { id: "producer", th: "ผู้ผลิต", en: "Producer", zh: "生产商" },
   { id: "importer", th: "ผู้นำเข้า", en: "Importer", zh: "进口商" },
   { id: "exporter", th: "ผู้ส่งออก", en: "Exporter", zh: "出口商" },
+  { id: "trader", th: "ผู้ค้า / เทรดเดอร์", en: "Trader", zh: "贸易商" },
+  { id: "processor", th: "ผู้แปรรูป", en: "Processor", zh: "加工商" },
+];
+
+// สถานะทางการตลาดของผู้ประกอบการ (รักษาตลาดเดิม / เปิดตลาดใหม่)
+const MARKET_STATUS = [
+  { id: "existing", th: "ค้าขายอยู่แล้ว (ตลาดเดิม)", en: "Already trading (existing market)", zh: "已有贸易往来（现有市场）" },
+  { id: "new", th: "รายใหม่ พร้อมเปิดตลาด", en: "New, ready to enter the market", zh: "新进入者，准备开拓市场" },
+];
+
+/* ---------------- สถานที่จัดงานรายวัน ---------------- */
+const VENUES = {
+  1: { th: "โรงแรมแบงค็อก แมริออท มาร์คีส์ ควีนส์ปาร์ค", en: "Bangkok Marriott Marquis Queen's Park", zh: "曼谷万豪侯爵皇后公园酒店" },
+  2: { th: "ศูนย์การประชุมแห่งชาติสิริกิติ์ (QSNCC)", en: "Queen Sirikit National Convention Center (QSNCC)", zh: "诗丽吉王后国家会议中心 (QSNCC)" },
+  3: { th: "ศึกษาดูงานนอกสถานที่ (ออกเดินทางจากโรงแรม)", en: "Off-site visit (departing from the hotel)", zh: "实地考察（从酒店出发）" },
+};
+
+/* ---------------- ห้องประชุมกลุ่มย่อย A - D (วันที่ 2) ----------------
+   speakers เป็นชื่อตัวอย่าง รอรายชื่อจริงจากกรมฯ · cap = จำนวนที่นั่งต่อห้อง */
+const BREAKOUTS = [
+  { id: "A", cap: 50, time: "13:30 - 15:30",
+    t: { th: "ตลาดและการค้า", en: "Market & Trade", zh: "市场与贸易" },
+    d: { th: "สถานการณ์ตลาดโลก ตลาดใหม่ (ตะวันออกกลาง อินเดีย อเมริกาใต้) และโลจิสติกส์", en: "Global market outlook, new markets (Middle East, India, South America) and logistics", zh: "全球市场形势、新兴市场（中东、印度、南美）与物流" },
+    speakers: ["Speaker A1 (Sample)", "Speaker A2 (Sample)"] },
+  { id: "B", cap: 50, time: "13:30 - 15:30",
+    t: { th: "คุณภาพและมาตรฐาน", en: "Quality & Standards", zh: "质量与标准" },
+    d: { th: "มาตรฐานสินค้า GMP / HACCP / Halal และข้อกำหนดของประเทศผู้นำเข้า", en: "GMP / HACCP / Halal standards and importing-country requirements", zh: "GMP / HACCP / 清真标准及进口国要求" },
+    speakers: ["Speaker B1 (Sample)", "Speaker B2 (Sample)"] },
+  { id: "C", cap: 50, time: "13:30 - 15:30",
+    t: { th: "นวัตกรรมผลิตภัณฑ์ชีวภาพ", en: "Bio-based Innovation", zh: "生物基创新" },
+    d: { th: "พลาสติกชีวภาพ พลังงานชีวภาพ และผลิตภัณฑ์มูลค่าสูงจากมันสำปะหลัง", en: "Bioplastics, bio-energy and high-value tapioca products", zh: "生物塑料、生物能源与高附加值木薯产品" },
+    speakers: ["Speaker C1 (Sample)", "Speaker C2 (Sample)"] },
+  { id: "D", cap: 50, time: "13:30 - 15:30",
+    t: { th: "Smart Farming และความยั่งยืน", en: "Smart Farming & Sustainability", zh: "智慧农业与可持续发展" },
+    d: { th: "พันธุ์ต้านทานโรค เครื่องจักรกล โดรน และการลดคาร์บอน", en: "Disease-resistant varieties, machinery, drones and decarbonisation", zh: "抗病品种、农业机械、无人机与减碳" },
+    speakers: ["Speaker D1 (Sample)", "Speaker D2 (Sample)"] },
+];
+
+// การเดินทาง / ที่พัก (ใช้วางแผนรับส่งและจุดลงทะเบียนที่โรงแรมวันที่ 1)
+const TRAVEL_MODES = [
+  { id: "local", th: "อยู่ในกรุงเทพฯ / ปริมณฑล", en: "Based in Bangkok area", zh: "在曼谷及周边" },
+  { id: "domestic", th: "เดินทางจากต่างจังหวัด", en: "Travelling from another province", zh: "从泰国其他府前来" },
+  { id: "intl", th: "เดินทางจากต่างประเทศ (เครื่องบิน)", en: "Flying in from abroad", zh: "从国外乘机前来" },
+];
+const HOTELS = [
+  { id: "marriott", th: "Bangkok Marriott Marquis Queen's Park (โรงแรมหลักของงาน)", en: "Bangkok Marriott Marquis Queen's Park (official hotel)", zh: "曼谷万豪侯爵皇后公园酒店（大会官方酒店）" },
+  { id: "other", th: "โรงแรมอื่น", en: "Other hotel", zh: "其他酒店" },
+  { id: "none", th: "ไม่ได้พักโรงแรม", en: "Not staying at a hotel", zh: "不住酒店" },
+];
+
+/* ---------------- MOU / MOA (TOR: พิธีลงนามบันทึกความเข้าใจ) ---------------- */
+const MOU_TYPES = [
+  { id: "mou", th: "MOU บันทึกความเข้าใจ" }, { id: "moa", th: "MOA บันทึกข้อตกลง" }, { id: "contract", th: "สัญญาซื้อขาย / LOI" },
+];
+const MOU_STATUS = [
+  { id: "draft", th: "ร่าง / เจรจา", cls: "" }, { id: "agreed", th: "ตกลงแล้ว รอลงนาม", cls: "g" }, { id: "signed", th: "ลงนามแล้ว", cls: "ok" },
 ];
 
 const PRODUCTS = [

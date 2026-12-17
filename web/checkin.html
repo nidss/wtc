@@ -29,6 +29,7 @@
     <div class="ci-act">
       <label for="ci-act">กิจกรรม</label>
       <select id="ci-act"></select>
+      <small class="ci-venue" id="ci-venue"></small>
     </div>
     <span class="ci-live" id="ci-live" title="อัปเดตอัตโนมัติเมื่อมีการเช็กอินจากเครื่องอื่นในเบราว์เซอร์นี้">● เชื่อมต่อฐานข้อมูล</span>
     <a class="btn btn-ghost btn-sm ci-back" href="admin.html">Dashboard</a>
@@ -49,8 +50,8 @@
         <select id="ci-cam-sel" aria-label="เลือกกล้อง" hidden></select>
       </div>
       <form class="ci-manual" id="ci-manual">
-        <label for="ci-code">หรือกรอกรหัสผู้ลงทะเบียน</label>
-        <div><input id="ci-code" placeholder="เช่น WTC27-AB12CD" autocomplete="off" autocapitalize="characters"><button class="btn btn-navy">เช็กอิน</button></div>
+        <label for="ci-code">ไม่มี QR / ลืมบัตร: กรอกรหัส หรือค้นหาด้วยชื่อ อีเมล เบอร์โทร หน่วยงาน</label>
+        <div><input id="ci-code" placeholder="เช่น WTC27-AB12CD หรือ Tanaka" autocomplete="off"><button class="btn btn-navy">ค้นหา</button></div>
       </form>
     </section>
 
@@ -77,6 +78,7 @@
 <script src="assets/js/common.js"></script>
 <script src="assets/js/data.js"></script>
 <script src="assets/js/vendor/jsQR.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
 <script src="assets/js/checkin.js"></script>
 </body>
 </html>

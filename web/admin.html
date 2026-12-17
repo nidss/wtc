@@ -37,6 +37,8 @@
       <button class="on" data-v="overview">ภาพรวม</button>
       <button data-v="regs">ผู้ลงทะเบียน</button>
       <button data-v="vip">คณะผู้แทนต่างประเทศ (VIP)</button>
+      <button data-v="program">ห้องย่อยและวิทยากร</button>
+      <button data-v="mou">MOU / MOA</button>
       <button data-v="bn">Business Networking</button>
       <button data-v="checkin">เช็กอินหน้างาน</button>
       <button data-v="cms">จัดการเนื้อหา (CMS)</button>
@@ -63,6 +65,10 @@
         <div class="panel"><h3>กิจกรรมที่ลงทะเบียน</h3><div id="ch-acts"></div></div>
         <div class="panel"><h3>ประเทศ (10 อันดับแรก)</h3><div id="ch-country"></div></div>
         <div class="panel"><h3>สินค้าที่สนใจ (ผู้ประกอบการ)</h3><div id="ch-prod"></div></div>
+        <div class="panel"><h3>ห้องประชุมกลุ่มย่อย (เทียบที่นั่ง)</h3><div id="ch-room"></div></div>
+        <div class="panel"><h3>อาหารพิเศษ / แพ้อาหาร</h3><div id="ch-diet"></div></div>
+        <div class="panel"><h3>การเดินทาง · ผู้ติดตาม · ที่พัก</h3><div id="ch-arr"></div></div>
+        <div class="panel"><h3>สิทธิ์งานเลี้ยง (รวม VIP)</h3><div id="ch-inv"></div></div>
       </div>
     </section>
 
@@ -72,10 +78,12 @@
           <input id="t-q" type="search" placeholder="ค้นหาชื่อ อีเมล หน่วยงาน รหัส">
           <select id="t-type"></select>
           <select id="t-act"></select>
+          <select id="t-room"></select>
+          <select id="t-extra"></select>
           <span class="hint" id="t-count"></span>
         </div>
         <table class="data"><thead><tr>
-          <th>รหัส</th><th>ชื่อ - นามสกุล</th><th>หน่วยงาน</th><th>ประเทศ</th><th>ประเภท</th><th>กิจกรรม</th><th>อีเมล / โทร</th><th>ลงทะเบียนเมื่อ</th><th>เช็กอินแล้ว</th>
+          <th>รหัส</th><th>ชื่อ - นามสกุล</th><th>หน่วยงาน</th><th>ประเทศ</th><th>ประเภท</th><th>กิจกรรม / สิทธิ์งานเลี้ยง</th><th>การเดินทาง · อาหาร · ไฟล์</th><th>อีเมล / โทร</th><th>ลงทะเบียนเมื่อ</th><th>เช็กอินแล้ว</th>
         </tr></thead><tbody id="t-body"></tbody></table>
       </div>
     </section>
@@ -97,7 +105,34 @@
       </div>
     </section>
 
+    <section class="dash-view" id="v-program">
+      <div class="kpis" id="pg-kpis"></div>
+      <div class="room-grid" id="pg-rooms"></div>
+      <div class="table-wrap">
+        <div class="table-tools"><b>วิทยากรและไฟล์นำเสนอ</b><span class="hint">วิทยากรลงทะเบียนผ่านหน้าลงทะเบียน (ประเภท "วิทยากร") และแนบไฟล์นำเสนอได้</span></div>
+        <table class="data"><thead><tr><th>วิทยากร</th><th>ประเทศ</th><th>หัวข้อ</th><th>เวที / ห้อง</th><th>ไฟล์นำเสนอ</th><th>ติดต่อ</th></tr></thead><tbody id="pg-spk"></tbody></table>
+      </div>
+    </section>
+
+    <section class="dash-view" id="v-mou">
+      <div class="alert alert-info">ทะเบียนเอกสารลงนามในพิธีวันที่ 2 (MOU / MOA / สัญญาซื้อขาย) · เรียงตามลำดับขึ้นเวที ใช้ประสานพิธีกรและจัดลำดับการลงนาม</div>
+      <div class="kpis" id="mou-kpis"></div>
+      <div class="table-wrap">
+        <div class="table-tools">
+          <input id="mou-q" type="search" placeholder="ค้นหาหน่วยงาน ประเทศ เรื่อง ผู้ลงนาม">
+          <select id="mou-st"></select>
+          <span class="hint" id="mou-count"></span>
+          <button class="btn btn-gold btn-sm no-print" id="mou-add">+ เพิ่ม MOU / MOA</button>
+        </div>
+        <table class="data"><thead><tr><th>ลำดับ</th><th>เลขที่ / สถานะ</th><th>ประเภท</th><th>ฝ่ายไทย</th><th>คู่ลงนาม</th><th>ประเทศ</th><th>เรื่อง / เงื่อนไข</th><th class="no-print"></th></tr></thead><tbody id="mou-body"></tbody></table>
+      </div>
+    </section>
+
     <section class="dash-view" id="v-bn">
+      <div class="ci-cta">
+        <div><h3>จอแสดงผล Business Matching แบบเรียลไทม์</h3><p class="hint">เปิดบนจอหน้างาน แสดงคู่เจรจา เวลา และหมายเลขโต๊ะ อัปเดตอัตโนมัติ · สร้าง e-Catalog รวมข้อมูลบริษัทเป็น PDF</p></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn btn-gold" href="matching-board.html" target="_blank" rel="noopener">เปิดจอ Matching</a><button class="btn btn-navy" id="bn-catalog">สร้าง e-Catalog (PDF)</button></div>
+      </div>
       <div class="kpis" id="bn-kpis"></div>
       <div class="table-wrap" style="margin-bottom:20px">
         <div class="table-tools"><b>โปรไฟล์ธุรกิจ</b></div>
@@ -199,6 +234,19 @@
   </form>
 </div>
 
+<!-- แบบฟอร์ม MOU / MOA -->
+<div class="modal" id="mou-modal" role="dialog" aria-modal="true" aria-labelledby="mou-title">
+  <form class="modal-box vip-box" id="mou-form" novalidate>
+    <button type="button" class="modal-close" aria-label="ปิด">&times;</button>
+    <h3 id="mou-title">เพิ่ม MOU / MOA</h3>
+    <div class="cms-grid" id="mou-fields"></div>
+    <div class="vip-actions">
+      <button type="button" class="btn btn-ghost" id="mou-del" style="margin-right:auto;color:#d03a3a">ลบ</button>
+      <button type="submit" class="btn btn-navy">บันทึก</button>
+    </div>
+  </form>
+</div>
+
 <!-- แบบฟอร์มข่าว (CMS) -->
 <div class="modal" id="news-modal" role="dialog" aria-modal="true" aria-labelledby="news-modal-title">
   <form class="modal-box vip-box" id="news-form" novalidate>
@@ -231,6 +279,7 @@
 <script src="assets/js/data.js"></script>
 <script src="assets/js/admin.js"></script>
 <script src="assets/js/admin-vip.js"></script>
+<script src="assets/js/admin-program.js"></script>
 <script src="assets/js/admin-cms.js"></script>
 <script src="assets/js/admin-report.js"></script>
 </body>
