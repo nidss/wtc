@@ -211,6 +211,15 @@
               <span class="hint" data-i18n="f.passportHint">ใช้ประสานงานช่องทางพิเศษที่ท่าอากาศยานเท่านั้น</span>
             </div>
           </div>
+          <div class="group">
+            <span class="lbl" data-i18n="f.vipComp">ผู้ติดตามในคณะ (เจ้าหน้าที่ติดตาม / คู่สมรส)</span>
+            <div class="chips" id="c-vipCompanion"></div>
+            <div class="cond" id="cond-vipcomp">
+              <div id="vc-list" class="vc-list"></div>
+              <button type="button" class="btn btn-ghost btn-sm" id="vc-add">+ <span data-i18n="f.vcAdd">เพิ่มผู้ติดตาม</span></button>
+              <div class="field" data-err="vc"><span class="err" data-i18n="f.vcErr">กรุณากรอกชื่อ - นามสกุลผู้ติดตามให้ครบ</span></div>
+            </div>
+          </div>
         </div>
       </fieldset>
 
@@ -276,6 +285,7 @@
           </div>
         </div>
 
+        <div id="companion-sec">
         <h3 class="form-sub" data-i18n="fs.companion">ผู้ติดตาม / คู่สมรส</h3>
         <div class="chips" id="c-companion"></div>
         <div class="cond" id="cond-companion">
@@ -284,6 +294,7 @@
             <div class="field"><label for="f-compRel" data-i18n="f.compRel">ความสัมพันธ์</label><input id="f-compRel" name="compRel" data-i18n-ph="f.compRelPh" placeholder="เช่น คู่สมรส ผู้ช่วย"></div>
           </div>
           <p class="hint" style="margin-top:8px" data-i18n="f.compHint">ผู้ติดตามที่ไม่ได้ลงทะเบียนเข้าร่วมงานเอง เจ้าหน้าที่จะแจ้งกิจกรรมที่ผู้ติดตามเข้าร่วมได้</p>
+        </div>
         </div>
 
         <h3 class="form-sub" data-i18n="fs.diet">อาหาร</h3>

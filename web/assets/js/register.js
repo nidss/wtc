@@ -85,6 +85,8 @@ function buildOptions() {
   $("f-vipRole").innerHTML = optionHTML(DELEGATION_ROLES);
   $("f-arrAirport").innerHTML = optionHTML(AIRPORTS);
   $("c-pickup").innerHTML = chipHTML("pickup", PICKUP, "radio");
+  $("c-vipCompanion").innerHTML = chipHTML("vipCompanion", YESNO, "radio");
+  renderVc(snap ? snap.vipCompanions : []);
 
   // กิจกรรม: การ์ดพร้อมวัน สถานที่ และที่นั่งคงเหลือ
   const ftLeft = Math.max(0, WTC_CONFIG.fieldTripQuota - fieldTripCount());
@@ -106,6 +108,29 @@ function buildOptions() {
   fill(snap);
 }
 
+/* ---------- ผู้ติดตามของคณะผู้แทน (VIP): เพิ่มได้หลายคน สูงสุด 5 คน ---------- */
+const VC_MAX = 5;
+const VC_ROLES = DELEGATION_ROLES.filter((r) => r.id === "official" || r.id === "spouse");
+function vcRow(c = {}) {
+  return `<div class="vc-row">
+    <div class="field"><label class="req">${esc(T("ชื่อ - นามสกุล", "Full name", "姓名"))}</label><input name="vc_name" value="${esc(c.name || "")}"></div>
+    <div class="field"><label>${esc(T("ประเภท", "Type", "类别"))}</label><select name="vc_role">${VC_ROLES.map((r) => `<option value="${r.id}" ${c.role === r.id ? "selected" : ""}>${esc(tr(r))}</option>`).join("")}</select></div>
+    <div class="field"><label>${esc(T("ตำแหน่ง / ความสัมพันธ์", "Position / relationship", "职务 / 关系"))}</label><input name="vc_rel" value="${esc(c.rel || "")}"></div>
+    <div class="field"><label>${esc(T("เลขหนังสือเดินทาง", "Passport number", "护照号码"))}</label><input name="vc_passport" value="${esc(c.passport || "")}" autocomplete="off"></div>
+    <button type="button" class="vc-del" aria-label="${esc(T("ลบ", "Remove", "删除"))}" title="${esc(T("ลบ", "Remove", "删除"))}">&times;</button>
+  </div>`;
+}
+function renderVc(list) {
+  const rows = list && list.length ? list : [{}];
+  $("vc-list").innerHTML = rows.map(vcRow).join("");
+  $("vc-add").hidden = rows.length >= VC_MAX;
+}
+function collectVc() {
+  const fd = new FormData(form);
+  const [n, r, l, p] = ["vc_name", "vc_role", "vc_rel", "vc_passport"].map((k) => fd.getAll(k).map((x) => x.toString().trim()));
+  return n.map((name, i) => ({ name, role: r[i], rel: l[i], passport: p[i] }));
+}
+
 /* ---------- อ่าน / เติมค่า ---------- */
 const TEXT_KEYS = ["title", "first", "middle", "last", "position", "org", "country", "phone", "email", "app", "appid", "diet", "dietNote", "source",
   "companyDesc", "website", "talk", "session", "bio", "arrFlight", "arrAt", "depFlight", "depAt", "hotel", "hotelOther", "compName", "compRel",
@@ -121,6 +146,7 @@ function collect() {
     type: v("type"), role: fd.getAll("role"), products: fd.getAll("products"), downstream: fd.getAll("downstream"), market: v("market"),
     acts: fd.getAll("acts"), room: fd.getAll("acts").includes("breakout") ? v("room") : "",
     travel: v("travel"), companion: v("companion") || "no", pickup: v("pickup"),
+    vipCompanion: v("vipCompanion") || "no", vipCompanions: collectVc(),
     diet: v("diet") || "none", pdpa: !!fd.get("pdpa"),
   });
   if (!["allergy", "other"].includes(d.diet)) d.dietNote = "";
@@ -133,11 +159,21 @@ function collect() {
   if (d.type !== "vip") {
     ["delegation", "vipRole", "nationality", "passport", "arrAirport", "medical", "pickup"].forEach((k) => (d[k] = ""));
     d.acts = d.acts.filter((a) => !VIP_ACTS.includes(a));
+    d.vipCompanion = "no";
+  }
+  if (d.vipCompanion !== "yes") d.vipCompanions = [];
+  // VIP: ใช้ข้อมูลผู้ติดตามในคณะแทนส่วนผู้ติดตามทั่วไป (ให้ระบบเช็กอิน / Admin เห็นเหมือนกัน)
+  if (d.type === "vip") {
+    const named = d.vipCompanions.filter((c) => c.name);
+    d.companion = named.length ? "yes" : "no";
+    d.compName = named.map((c) => c.name).join(", ");
+    d.compRel = named.map((c) => c.rel || tr(VC_ROLES.find((r) => r.id === c.role) || {})).join(", ");
   }
   return d;
 }
 function fill(d) {
   if (!d) return;
+  if (d.vipCompanions) renderVc(d.vipCompanions);
   TEXT_KEYS.forEach((k) => { if (form.elements[k] && d[k]) form.elements[k].value = d[k]; });
   form.querySelectorAll('input[type="radio"], input[type="checkbox"]').forEach((i) => {
     const val = d[i.name];
@@ -163,6 +199,8 @@ function toggleConditional() {
     if (!vip) l.querySelector("input").checked = false;
   });
   form.querySelector(".vip-note").hidden = !vip;
+  $("companion-sec").hidden = vip;
+  $("cond-vipcomp").classList.toggle("on", vip && checked("vipCompanion") === "yes");
   form.querySelector(".invite-note").hidden = vip;
   $("cond-room").classList.toggle("on", !!form.querySelector('input[name="acts"][value="breakout"]:checked'));
   $("cond-flight").classList.toggle("on", checked("travel") === "intl");
@@ -218,7 +256,14 @@ function validate(s) {
     if (isBiz(d.type)) { pick("role", !d.role.length); pick("products", !d.products.length); }
     else { pick("role", false); pick("products", false); }
     if (d.type === "speaker") { req("talk"); req("session"); }
-    if (d.type === "vip") { req("delegation"); req("vipRole"); req("passport"); }
+    if (d.type === "vip") {
+      req("delegation"); req("vipRole"); req("passport");
+      if (d.vipCompanion === "yes") {
+        let bad = false;
+        form.querySelectorAll('input[name="vc_name"]').forEach((i) => { const b = !i.value.trim(); i.closest(".field").classList.toggle("invalid", b); bad = bad || b; });
+        pick("vc", bad);
+      } else pick("vc", false);
+    }
   }
   if (s === 3) {
     pick("acts", !d.acts.length);
@@ -290,6 +335,9 @@ function reviewRows(d) {
       d.type === "speaker" && [t("f.talk", "หัวข้อการบรรยาย"), `${d.talk} (${labelOf(SESSIONS, d.session)})`],
       d.type === "vip" && [t("f.delegation", "ชื่อคณะผู้แทน"), `${d.delegation} · ${labelOf(DELEGATION_ROLES, d.vipRole)}`],
       d.type === "vip" && [t("f.passport", "เลขหนังสือเดินทาง"), `${d.passport}${d.nationality ? ` · ${d.nationality}` : ""}`],
+      d.type === "vip" && [t("f.vipComp", "ผู้ติดตามในคณะ"), d.vipCompanions.length
+        ? d.vipCompanions.map((c) => `${c.name} (${tr(VC_ROLES.find((r) => r.id === c.role) || {})}${c.rel ? " · " + c.rel : ""})`).join(", ")
+        : labelOf(YESNO, "no")],
       (pendingFiles.profile || pendingFiles.slides) && [T("ไฟล์แนบ", "Attachments", "附件"), Object.values(pendingFiles).map((f) => f.name).join(", ")],
     ]),
     S(3, t("st3", "กิจกรรมที่สนใจ"), [
@@ -301,7 +349,7 @@ function reviewRows(d) {
       d.type === "vip" && [t("f.pickup", "รถรับ-ส่งจากท่าอากาศยาน"), `${d.arrAirport ? labelOf(AIRPORTS, d.arrAirport) + " · " : ""}${d.pickup ? labelOf(PICKUP, d.pickup) : "-"}`],
       d.medical && [t("f.medical", "ข้อมูลสุขภาพ / ความต้องการพิเศษ"), d.medical],
       d.hotel && [t("f.hotel", "ที่พัก"), d.hotel === "other" ? d.hotelOther || labelOf(HOTELS, "other") : labelOf(HOTELS, d.hotel)],
-      [t("fs.companion", "ผู้ติดตาม"), d.companion === "yes" ? `${d.compName}${d.compRel ? ` (${d.compRel})` : ""}` : labelOf(YESNO, "no")],
+      d.type !== "vip" && [t("fs.companion", "ผู้ติดตาม"), d.companion === "yes" ? `${d.compName}${d.compRel ? ` (${d.compRel})` : ""}` : labelOf(YESNO, "no")],
       [t("f.diet", "ข้อจำกัดด้านอาหาร"), labelOf(DIETS, d.diet) + (d.dietNote ? `: ${d.dietNote}` : "")],
       [t("f.source", "ทราบข่าวจาก"), labelOf(SOURCES, d.source)],
     ]),
@@ -386,7 +434,8 @@ function syncVip(rec) {
   const vips = Store.get("wtc27_vips", []);
   const i = vips.findIndex((v) => v.reg === rec.id);
   if (rec.type !== "vip") {
-    if (i >= 0) { vips.splice(i, 1); Store.set("wtc27_vips", vips); Store.log(`[VIP] ${rec.id} เปลี่ยนประเภท - นำออกจากรายการคณะผู้แทน`); }
+    const keep = vips.filter((v) => v.reg !== rec.id && !(v.regComp || "").startsWith(rec.id + "#"));
+    if (keep.length !== vips.length) { Store.set("wtc27_vips", keep); Store.log(`[VIP] ${rec.id} เปลี่ยนประเภท - นำออกจากรายการคณะผู้แทน`); }
     return;
   }
   const own = {
@@ -401,8 +450,24 @@ function syncVip(rec) {
   const now = new Date().toISOString();
   if (i >= 0) vips[i] = { ...vips[i], ...own, updatedAt: now };
   else vips.push({ id: uid("VIP27"), status: "pending", notes: own.hotelPref ? `ที่พักที่แจ้ง: ${own.hotelPref}` : "", createdAt: now, ...own });
+  // ผู้ติดตามในคณะ: 1 รายการต่อคน (regComp = "รหัส#ลำดับ") เก็บข้อมูลที่เจ้าหน้าที่เติมไว้เดิม
+  const comps = (rec.vipCompanions || []).filter((c) => c.name);
+  comps.forEach((c, n) => {
+    const key = `${rec.id}#${n + 1}`;
+    const [first, ...rest] = c.name.split(/\s+/);
+    const data = { regComp: key, title: "", first, middle: "", last: rest.join(" "), passport: c.passport, position: c.rel, org: rec.org,
+      delegation: rec.delegation, country: rec.country, role: c.role, nationality: rec.nationality,
+      arrFlight: rec.arrFlight, arrAt: rec.arrAt, arrAirport: own.arrAirport, depFlight: rec.depFlight, depAt: rec.depAt, pickup: rec.pickup, acts: rec.acts };
+    const j = vips.findIndex((v) => v.regComp === key);
+    if (j >= 0) vips[j] = { ...vips[j], ...data, updatedAt: now };
+    else vips.push({ id: uid("VIP27"), status: "pending", phone: "", email: "", diet: "none", medical: "", notes: `ผู้ติดตามของ ${fullName(rec)} (${rec.id})`, createdAt: now, ...data });
+  });
+  for (let n = vips.length - 1; n >= 0; n--) {
+    const m = (vips[n].regComp || "").match(/^(.+)#(\d+)$/);
+    if (m && m[1] === rec.id && +m[2] > comps.length) vips.splice(n, 1);
+  }
   Store.set("wtc27_vips", vips);
-  Store.log(`[VIP] ${i >= 0 ? "แก้ไขข้อมูล" : "ลงทะเบียนเอง"} ${rec.id} ${fullName(rec)} (${rec.delegation})`);
+  Store.log(`[VIP] ${i >= 0 ? "แก้ไขข้อมูล" : "ลงทะเบียนเอง"} ${rec.id} ${fullName(rec)} (${rec.delegation})${comps.length ? ` พร้อมผู้ติดตาม ${comps.length} คน` : ""}`);
 }
 
 // สิทธิ์เข้าร่วมทั้งหมด = กิจกรรมที่ลงทะเบียน + สิทธิ์พิเศษที่เจ้าหน้าที่มอบ (งานเลี้ยงต้อนรับ / กาล่า)
@@ -507,6 +572,22 @@ document.addEventListener("DOMContentLoaded", () => {
     location.reload();
   });
   form.addEventListener("submit", submit);
+  $("vc-add").addEventListener("click", () => {
+    const list = collectVc();
+    if (list.length >= VC_MAX) return;
+    renderVc([...list, { role: "official" }]);
+    const ins = form.querySelectorAll('input[name="vc_name"]');
+    ins[ins.length - 1].focus();
+    saveDraft();
+  });
+  $("vc-list").addEventListener("click", (e) => {
+    const b = e.target.closest(".vc-del");
+    if (!b) return;
+    const rows = [...$("vc-list").children];
+    const list = collectVc().filter((_, i) => i !== rows.indexOf(b.closest(".vc-row")));
+    renderVc(list);
+    saveDraft();
+  });
 
   const modal = $("privacy-modal");
   $("open-privacy").addEventListener("click", () => modal.classList.add("on"));

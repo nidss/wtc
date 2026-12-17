@@ -154,7 +154,7 @@ function renderVip() {
   document.getElementById("vip-body").innerHTML = list.map((v) => {
     const st = vipStatus(v.status);
     return `<tr>
-    <td><b>${esc(v.id)}</b><br><span class="badge ${st.cls}">${esc(st.th)}</span>${v.reg ? `<br><span class="badge self" title="ลงทะเบียนเองผ่านหน้าเว็บ">ลงทะเบียนเอง · ${esc(v.reg)}</span>` : ""}</td>
+    <td><b>${esc(v.id)}</b><br><span class="badge ${st.cls}">${esc(st.th)}</span>${v.reg ? `<br><span class="badge self" title="ลงทะเบียนเองผ่านหน้าเว็บ">ลงทะเบียนเอง · ${esc(v.reg)}</span>` : v.regComp ? `<br><span class="badge self" title="ผู้ติดตามที่ระบุตอนลงทะเบียน">ผู้ติดตามของ ${esc(v.regComp.split("#")[0])}</span>` : ""}</td>
     <td><b>${esc(vipName(v))}</b><br><small class="hint">${esc(v.position)} · ${esc(v.org)}</small>${v.passport ? `<br><small class="hint">Passport ${esc(v.passport)}</small>` : ""}</td>
     <td>${esc(v.delegation)}<br><small class="hint">${esc(v.country)} · ${esc(optLabel(VIP_ROLES.find((r) => r.id === v.role) || ""))}</small></td>
     <td>${v.arrFlight ? `${esc(v.arrFlight)}<br><small class="hint">${esc(dt(v.arrAt))} ${esc((v.arrAirport || "").split(" ")[0])}</small>` : "-"}${v.pickup === "yes" ? `<br><small class="hint">ต้องการรถรับ</small>` : ""}</td>
@@ -182,7 +182,7 @@ function vipExport() {
     v.arrFlight, dt(v.arrAt), v.arrAirport, v.depFlight, dt(v.depAt),
     v.carPlate, v.carType, v.driver, v.driverPhone,
     v.hotel, v.roomType, v.roomNo, v.confNo, v.checkIn, v.checkOut,
-    v.asstName, v.asstPhone, v.asstEmail, v.asstLang, LS(ACTIVITIES, v.acts), v.notes, v.reg || "", v.pickup === "yes" ? "ต้องการ" : v.pickup === "no" ? "ไม่ต้องการ" : "", v.createdAt, v.updatedAt || ""]);
+    v.asstName, v.asstPhone, v.asstEmail, v.asstLang, LS(ACTIVITIES, v.acts), v.notes, v.reg || v.regComp || "", v.pickup === "yes" ? "ต้องการ" : v.pickup === "no" ? "ไม่ต้องการ" : "", v.createdAt, v.updatedAt || ""]);
   return { name: "WTC2027_VIP_Delegations", head, rows };
 }
 

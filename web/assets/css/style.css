@@ -550,6 +550,15 @@ html[lang="th"] .hero-venue, html[lang="zh"] .hero-venue { font-family: var(--fo
 .act-opt em.vip { display: inline-block; width: fit-content; padding: 1px 9px; border-radius: 999px; background: #fbf3dc; color: var(--gold-700); }
 .tk-vip { display: inline-block; vertical-align: middle; font-size: .7em; letter-spacing: .08em; padding: 2px 10px; border-radius: 999px; background: var(--gold-grad); color: var(--navy-900); }
 .badge.self { background: #e8f0ff; color: var(--blue-500); margin-top: 4px; }
+/* ผู้ติดตามในคณะ VIP */
+.vc-list { display: grid; gap: 10px; margin: 12px 0 10px; }
+.vc-row { display: grid; grid-template-columns: 1.4fr 1fr 1.2fr 1fr 34px; gap: 10px; align-items: end; padding: 10px 12px; border-radius: 10px; background: #f6f8fd; }
+.vc-del { width: 34px; height: 40px; border: 0; border-radius: 9px; background: #fff; color: var(--muted); font-size: 1.3rem; cursor: pointer; border: 1.5px solid #d7dcee; }
+.vc-del:hover { color: #d03a3a; border-color: #f0b8b8; }
+.vc-list .vc-row:only-child .vc-del { visibility: hidden; }
+#companion-sec[hidden], #vc-add[hidden] { display: none; }
+@media (max-width: 900px) { .vc-row { grid-template-columns: 1fr 1fr; } .vc-row .field:first-child { grid-column: 1 / -1; } .vc-del { grid-column: 1 / -1; width: 100%; height: 34px; } }
+
 /* ขั้นที่ 1: การ์ดประเภทผู้เข้าร่วม */
 .type-pick { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 14px; }
 .type-opt { position: relative; display: block; }
@@ -670,12 +679,15 @@ html[lang="th"] .hero-venue, html[lang="zh"] .hero-venue { font-family: var(--fo
 .biz[data-biz]:hover .biz-more { text-decoration: underline; }
 
 /* หน้าต่างรายละเอียดบริษัท */
-.biz-modal .modal-box { max-width: 1040px; padding: 0; max-height: 90vh; }
-.biz-modal .modal-close { color: #fff; z-index: 2; background: rgba(255, 255, 255, .12); width: 38px; height: 38px; border-radius: 50%; line-height: 1; }
-.bd-head { display: flex; gap: 18px; align-items: center; padding: 28px 70px 24px 30px; color: #fff;
+/* หน้ารายละเอียดบริษัท (แสดงในหน้า ไม่ใช่ popup) */
+.biz-page { background: #fff; border-radius: 20px; box-shadow: 0 20px 50px -30px rgba(6, 20, 64, .55); overflow: clip; }
+.bd-back { background: none; border: 0; padding: 6px 0; margin-bottom: 14px; font: inherit; font-weight: 600; color: var(--blue-500); cursor: pointer; }
+.bd-back:hover { text-decoration: underline; }
+body.bn-company .page-hero p { display: none; }
+.bd-head { display: flex; gap: 18px; align-items: center; padding: 30px 30px 26px; color: #fff;
   background: radial-gradient(circle at 85% 0%, rgba(220, 184, 102, .25), transparent 50%), linear-gradient(135deg, var(--navy-900, #061440), var(--navy-700, #12307e)); border-bottom: 4px solid var(--navy-700); }
 .bd-head.imp { border-bottom-color: var(--gold-500); }
-.bd-head h3 { color: #fff; margin: 0; font-size: 1.45rem; line-height: 1.3; }
+.bd-head h3 { color: #fff; margin: 0; font-size: 1.7rem; line-height: 1.3; }
 .bd-country { color: #c3cff5; font-size: .92rem; margin: 2px 0 8px; }
 .bd-logo { width: 76px; height: 76px; border-radius: 16px; background: #fff; display: grid; place-items: center; flex: none; }
 .bd-logo .company-logo { width: 60px; height: 60px; }
@@ -696,7 +708,7 @@ html[lang="th"] .hero-venue, html[lang="zh"] .hero-venue { font-family: var(--fo
 .bd-facts div { padding: 8px 0; border-bottom: 1px dashed #d7dcee; }
 .bd-facts dt { font-size: .76rem; color: var(--muted); }
 .bd-facts dd { margin: 2px 0 0; font-weight: 600; color: var(--navy-800); font-size: .92rem; word-break: break-word; }
-.bd-bar { position: sticky; bottom: 0; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 14px 30px; background: rgba(255, 255, 255, .96); backdrop-filter: blur(6px); border-top: 1px solid #e3e8f5; box-shadow: 0 -10px 24px -18px rgba(6, 20, 64, .5); }
+.bd-bar { position: sticky; bottom: 0; border-radius: 0 0 20px 20px; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 14px 30px; background: rgba(255, 255, 255, .96); backdrop-filter: blur(6px); border-top: 1px solid #e3e8f5; box-shadow: 0 -10px 24px -18px rgba(6, 20, 64, .5); }
 .bd-bar-info { font-size: .88rem; color: var(--muted); }
 .bd-actions { display: flex; gap: 10px; flex-wrap: wrap; justify-content: flex-end; }
 .bd-note { margin: 12px 0 0; font-size: .78rem; }
@@ -707,12 +719,10 @@ html[lang="th"] .hero-venue, html[lang="zh"] .hero-venue { font-family: var(--fo
 .biz-lightbox figcaption { color: #fff; text-align: center; }
 @media (max-width: 860px) {
   .bd-main { grid-template-columns: 1fr; padding: 20px; }
-  .bd-head { padding: 22px 60px 20px 20px; }
+  .bd-head { padding: 22px 20px 20px; }
   .bd-gallery { grid-template-columns: repeat(2, 1fr); }
   .bd-bar { padding: 12px 16px; } .bd-bar-info { display: none; }
-  .bd-actions { width: 100%; display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); } .bd-actions .btn { justify-content: center; padding-left: 10px; padding-right: 10px; font-size: .88rem; }
-  .bd-actions .btn-gold, .bd-actions .btn-navy { grid-column: 1 / -1; grid-row: 1; }
-  .biz-modal { padding: 0; } .biz-modal .modal-box { max-height: 100vh; height: 100%; border-radius: 0; }
+  .bd-actions { width: 100%; display: flex; flex-direction: column-reverse; gap: 8px; } .bd-actions .btn { justify-content: center; font-size: .9rem; }
 }
 .tags { display: flex; flex-wrap: wrap; gap: 6px; }
 .tag { font-size: .74rem; padding: 3px 9px; border-radius: 999px; background: #eef2ff; color: var(--navy-700); font-family: var(--font-th); }

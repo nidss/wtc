@@ -199,6 +199,9 @@ export interface Registration {
   arrAirport?: "BKK" | "DMK" | "other" | "";
   pickup?: "yes" | "no" | "";
   medical?: string;
+  /** ผู้ติดตามในคณะ VIP (สูงสุด 5 คน) · ระบบเติม companion / compName / compRel จากรายการนี้ให้ด้วย */
+  vipCompanion?: "yes" | "no";
+  vipCompanions?: { name: string; role: "official" | "spouse"; rel: string; passport: string }[];
   diet: DietId;
   /** รายละเอียดเมื่อ diet เป็น allergy หรือ other (บังคับกรอก) */
   dietNote?: string;
@@ -354,6 +357,8 @@ export interface VipDelegate {
   id: string;
   /** Registration.id เมื่อ VIP ลงทะเบียนเอง (ใช้ E-Ticket / QR เดียวกับระบบลงทะเบียน) */
   reg?: string;
+  /** ผู้ติดตามที่ VIP ระบุตอนลงทะเบียน: "WTC27-XXXXXX#ลำดับ" */
+  regComp?: string;
   /** ต้องการรถรับจากท่าอากาศยาน */
   pickup?: "yes" | "no" | "";
   /** ที่พักที่ VIP แจ้งไว้ตอนลงทะเบียน */

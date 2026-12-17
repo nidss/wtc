@@ -101,6 +101,8 @@
    - ฟิลด์ `downstream` แสดงเฉพาะเมื่อ `type` เป็น `intl_biz`
    - หัวข้อ "ข้อมูลวิทยากร": ถ้า `type` เป็น `speaker` ต้องกรอก `talk` และ `session` · ไฟล์นำเสนอ PDF / PPT / PPTX / KEY ≤ 20 MB (`kind: "slides"`)
    - หัวข้อ "ข้อมูลคณะผู้แทน (VIP)": ถ้า `type` เป็น `vip` ต้องกรอก `delegation`, `vipRole`, `passport` · ไม่บังคับ `nationality`
+     - `vipCompanion = "yes"` ต้องมี `vipCompanions` อย่างน้อย 1 คน (สูงสุด 5) และทุกคนต้องมี `name` · VIP ไม่แสดงส่วนผู้ติดตามทั่วไปในขั้นที่ 4
+     - ผู้ติดตามแต่ละคนสร้าง `VipDelegate` แยก (`regComp` = "รหัส#ลำดับ") ให้เจ้าหน้าที่จัดรถ ห้องพัก ผู้ช่วยได้รายคน
 3. **ขั้น 3 กิจกรรม**
    - ต้องเลือก `acts` อย่างน้อย 1 รายการ
    - ถ้าเลือก `breakout` ต้องเลือก `room` (A–D) ห้องเต็มเมื่อถึง `BreakoutRoom.cap` ต้องตรวจซ้ำที่ server

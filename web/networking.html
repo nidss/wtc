@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@300;400;500;600;700&family=Anton&family=Noto+Sans+SC:wght@400;500;700&family=Oswald:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=biz-detail-1">
+  <link rel="stylesheet" href="assets/css/style.css?v=biz-page-1">
 </head>
 <body>
 <header id="site-header"></header>
@@ -26,7 +26,7 @@
 
 <main class="section" style="padding-top:44px">
   <div class="container">
-    <div style="text-align:center">
+    <div style="text-align:center" id="bn-tabs">
       <div class="split-tabs" role="tablist">
         <button class="on" data-view="directory" data-i18n="bnp.tabDir">ค้นหาคู่ค้า</button>
         <button data-view="join" data-i18n="bnp.tabJoin">สร้าง / แก้ไขโปรไฟล์</button>
@@ -45,6 +45,12 @@
       </div>
       <p class="hint" id="dir-count"></p>
       <div class="dir-grid" id="dir"></div>
+    </section>
+
+    <!-- รายละเอียดบริษัท (แสดงเป็นหน้า ไม่ใช่ popup) : networking.html?c=ID -->
+    <section id="v-company" style="display:none">
+      <button type="button" class="bd-back" id="bd-back">← <span data-i18n="bnp.back">กลับไปหน้าค้นหาคู่ค้า</span></button>
+      <article class="biz-page" id="biz-body" aria-labelledby="biz-title"></article>
     </section>
 
     <!-- JOIN -->
@@ -129,13 +135,6 @@
   </div>
 </div>
 
-<!-- รายละเอียดบริษัท -->
-<div class="modal biz-modal" id="biz-modal" role="dialog" aria-modal="true" aria-labelledby="biz-title">
-  <div class="modal-box">
-    <button class="modal-close" aria-label="Close">&times;</button>
-    <div id="biz-body"></div>
-  </div>
-</div>
 <figure class="biz-lightbox" id="biz-lightbox" aria-hidden="true"><img alt=""><figcaption></figcaption></figure>
 
 <footer id="site-footer"></footer>
@@ -143,6 +142,6 @@
 <script src="assets/js/i18n.js"></script>
 <script src="assets/js/common.js"></script>
 <script src="assets/js/data.js"></script>
-<script src="assets/js/networking.js?v=biz-detail-1"></script>
+<script src="assets/js/networking.js?v=biz-page-1"></script>
 </body>
 </html>

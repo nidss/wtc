@@ -1,6 +1,12 @@
 {
   "participantTypes": [
     {
+      "id": "vip",
+      "th": "คณะผู้แทนต่างประเทศ (VIP)",
+      "en": "Official Delegation (VIP)",
+      "zh": "外国代表团（VIP）"
+    },
+    {
       "id": "th_biz",
       "th": "ผู้ประกอบการไทย",
       "en": "Thai Entrepreneur",
@@ -23,12 +29,6 @@
       "th": "วิทยากร / ผู้บรรยาย",
       "en": "Speaker / Presenter",
       "zh": "演讲嘉宾"
-    },
-    {
-      "id": "vip",
-      "th": "คณะผู้แทนต่างประเทศ (VIP)",
-      "en": "Official Delegation (VIP)",
-      "zh": "外国代表团（VIP）"
     },
     {
       "id": "farmer",

@@ -146,8 +146,8 @@ function renderDir() {
 
   document.querySelectorAll("#dir [data-meet]").forEach((b) => b.addEventListener("click", (e) => { e.stopPropagation(); openMeet(b.dataset.meet); }));
   document.querySelectorAll("#dir [data-biz]").forEach((c) => {
-    c.addEventListener("click", () => openBiz(c.dataset.biz, logos));
-    c.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openBiz(c.dataset.biz, logos); } });
+    c.addEventListener("click", () => goCompany(c.dataset.biz));
+    c.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); goCompany(c.dataset.biz); } });
   });
 }
 
@@ -268,6 +268,11 @@ async function saveBn(e) {
 
 /* ---------- สลับมุมมอง ---------- */
 function showView(v) {
+  document.getElementById("v-company").style.display = "none";
+  document.getElementById("bn-tabs").style.display = "";
+  bizOpen = null;
+  document.body.classList.remove("bn-company");
+  document.querySelector(".page-hero .crumb").innerHTML = `<a href="index.html">WTC 2027</a> / Business Networking`;
   document.querySelectorAll(".split-tabs button").forEach((b) => b.classList.toggle("on", b.dataset.view === v));
   document.getElementById("v-directory").style.display = v === "directory" ? "" : "none";
   document.getElementById("v-join").style.display = v === "join" ? "" : "none";
@@ -285,11 +290,12 @@ document.addEventListener("DOMContentLoaded", () => {
   const p = new URLSearchParams(location.search);
   const reg = p.get("reg") || Store.get("wtc27_lastReg", "");
   if (reg) { document.getElementById("b-reg").value = reg; loadReg(true); }
-  showView(location.hash === "#join" ? "join" : "directory");
-  window.addEventListener("hashchange", () => showView(location.hash === "#join" ? "join" : "directory"));
+  route();
+  window.addEventListener("popstate", route);
+  window.addEventListener("hashchange", route);
 
   document.querySelectorAll(".split-tabs button").forEach((b) => b.addEventListener("click", () => {
-    history.replaceState(null, "", "#" + b.dataset.view);
+    history.replaceState(null, "", location.pathname + "#" + b.dataset.view);
     showView(b.dataset.view);
   }));
   ["q", "fl-country", "fl-role", "fl-product", "fl-lang"].forEach((id) =>
@@ -309,14 +315,10 @@ document.addEventListener("DOMContentLoaded", () => {
   const modal = document.getElementById("meet-modal");
   modal.addEventListener("click", (e) => { if (e.target === modal || e.target.classList.contains("modal-close")) modal.classList.remove("on"); });
   document.getElementById("m-send").addEventListener("click", sendMeet);
-  const bm = document.getElementById("biz-modal");
-  bm.addEventListener("click", (e) => { if (e.target === bm || e.target.closest(".modal-close")) closeBiz(); });
-  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && bm.classList.contains("on")) closeBiz(); });
+  document.getElementById("bd-back").addEventListener("click", backToDir);
   const lb = document.getElementById("biz-lightbox");
   lb.addEventListener("click", () => lb.classList.remove("on"));
-  // เปิดรายละเอียดบริษัทจากลิงก์ networking.html?c=S1
-  const cid = p.get("c");
-  if (cid && allProfiles().some((x) => x.id === cid)) openBiz(cid, sampleLogos(allProfiles()));
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") lb.classList.remove("on"); });
 
   onLang(() => { buildFilters(); renderDir(); buildJoin(); loadReg(true); if (bizOpen) openBiz(bizOpen, sampleLogos(allProfiles())); });
 });
@@ -434,13 +436,17 @@ function openBiz(id, logos) {
           : `<button type="button" class="btn btn-gold" id="bd-meet">${esc(tr(TXT.meet))}</button>`}
       </div>
     </div>`;
-  const m = document.getElementById("biz-modal");
-  m.classList.add("on");
-  document.body.style.overflow = "hidden";
-  m.querySelector(".modal-box").scrollTop = 0;
+  const m = document.getElementById("v-company");
+  document.getElementById("v-directory").style.display = "none";
+  document.getElementById("v-join").style.display = "none";
+  document.getElementById("bn-tabs").style.display = "none";
+  m.style.display = "";
+  document.title = `${p.org} | Business Networking | World Tapioca Conference 2027`;
+  document.body.classList.add("bn-company");
+  document.querySelector(".page-hero .crumb").innerHTML = `<a href="index.html">WTC 2027</a> / <a href="networking.html#directory">Business Networking</a> / ${esc(p.org)}`;
   hydrateFiles(m);
   const meet = document.getElementById("bd-meet");
-  if (meet) meet.addEventListener("click", () => { closeBiz(); openMeet(p.id); });
+  if (meet) meet.addEventListener("click", () => openMeet(p.id));
   document.getElementById("bd-pdf").addEventListener("click", () => bizPdf(p, logo));
   m.querySelectorAll("[data-zoom]").forEach((b) => b.addEventListener("click", () => {
     const img = b.querySelector("img");
@@ -450,13 +456,30 @@ function openBiz(id, logos) {
     lb.classList.toggle("cutout", !b.classList.contains("photo"));
     lb.classList.add("on");
   }));
-  m.querySelector(".modal-close").focus();
 }
 
-function closeBiz() {
-  document.getElementById("biz-modal").classList.remove("on");
-  document.body.style.overflow = "";
-  bizOpen = null;
+/* ---------- เส้นทาง: ?c=ID = หน้ารายละเอียดบริษัท, #join = ฟอร์มโปรไฟล์, อื่น ๆ = ค้นหาคู่ค้า ---------- */
+const TITLE0 = document.title;
+function route() {
+  const cid = new URLSearchParams(location.search).get("c");
+  if (cid && allProfiles().some((x) => x.id === cid)) {
+    openBiz(cid, sampleLogos(allProfiles()));
+    window.scrollTo({ top: 0 });
+    return;
+  }
+  document.title = TITLE0;
+  showView(location.hash === "#join" ? "join" : "directory");
+}
+let fromDir = false;
+function goCompany(id) {
+  fromDir = true;
+  history.pushState({ c: id }, "", `networking.html?c=${encodeURIComponent(id)}`);
+  route();
+}
+function backToDir() {
+  if (fromDir) { history.back(); return; }
+  history.pushState(null, "", "networking.html#directory");
+  route();
 }
 
 /* โปรไฟล์บริษัท 1 หน้า A4 เปิดหน้าต่างพิมพ์ ให้บันทึกเป็น PDF */

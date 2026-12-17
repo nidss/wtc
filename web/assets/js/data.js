@@ -4,11 +4,11 @@
 
 // ประเภทหลักของผู้เข้าร่วมงาน (TOR 8.3.2 (1.2))
 const PARTICIPANT_TYPES = [
+  { id: "vip", th: "คณะผู้แทนต่างประเทศ (VIP)", en: "Official Delegation (VIP)", zh: "外国代表团（VIP）" },
   { id: "th_biz", th: "ผู้ประกอบการไทย", en: "Thai Entrepreneur", zh: "泰国企业" },
   { id: "intl_biz", th: "ผู้ประกอบการต่างชาติ", en: "International Entrepreneur", zh: "外国企业" },
   { id: "research", th: "นักวิจัย / นักวิชาการ", en: "Researcher / Academic", zh: "研究人员 / 学者" },
   { id: "speaker", th: "วิทยากร / ผู้บรรยาย", en: "Speaker / Presenter", zh: "演讲嘉宾" },
-  { id: "vip", th: "คณะผู้แทนต่างประเทศ (VIP)", en: "Official Delegation (VIP)", zh: "外国代表团（VIP）" },
   { id: "farmer", th: "เกษตรกร", en: "Farmer", zh: "农民" },
   { id: "gov", th: "ข้าราชการ / หน่วยงานรัฐ", en: "Government Official", zh: "政府官员" },
   { id: "media", th: "สื่อมวลชน", en: "Media", zh: "媒体" },
