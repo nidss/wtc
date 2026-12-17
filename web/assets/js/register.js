@@ -1,6 +1,6 @@
 /* =========================================================
    WTC 2027 - ระบบลงทะเบียน (TOR 8.3.2)
-   5 ขั้นตอน: ข้อมูลส่วนตัว > ประเภทผู้เข้าร่วม > กิจกรรม > การเดินทางและอาหาร > ยืนยัน
+   5 ขั้นตอน: ประเภทผู้เข้าร่วม > ข้อมูลส่วนตัว (รวมข้อมูลตามประเภท) > กิจกรรม > การเดินทางและอาหาร > ยืนยัน
    - บันทึกร่างอัตโนมัติ (กลับมากรอกต่อได้ถ้าปิดหน้าไปก่อน)
    - ไฟล์แนบ (Company Profile / ไฟล์นำเสนอวิทยากร) เก็บใน FileStore (IndexedDB)
    ========================================================= */
@@ -30,6 +30,18 @@ const SESSIONS = [
   { id: "seminar", th: "สัมมนาวิชาการ (เวทีหลัก วันที่ 2)", en: "Main seminar (Day 2)", zh: "主研讨会（第二天）" },
   ...BREAKOUTS.map((b) => ({ id: b.id, th: `ห้อง ${b.id}: ${b.t.th}`, en: `Room ${b.id}: ${b.t.en}`, zh: `${b.id} 会场：${b.t.zh}` })),
 ];
+// คำอธิบายสั้นใต้การ์ดประเภทผู้เข้าร่วม (ขั้นที่ 1)
+const TYPE_DESC = {
+  th_biz: { th: "ผู้ผลิต ผู้ส่งออก ผู้แปรรูป ผู้ค้า", en: "Producers, exporters, processors, traders", zh: "生产商、出口商、加工商、贸易商" },
+  intl_biz: { th: "ผู้นำเข้า ผู้ซื้อ ผู้จัดจำหน่ายจากต่างประเทศ", en: "Importers, buyers and distributors", zh: "进口商、采购商、分销商" },
+  research: { th: "มหาวิทยาลัย สถาบันวิจัย", en: "Universities and research institutes", zh: "高校与研究机构" },
+  speaker: { th: "ผู้บรรยายในเวทีสัมมนาหรือห้องย่อย", en: "Seminar or breakout presenters", zh: "研讨会或分会场演讲人" },
+  vip: { th: "คณะผู้แทนจากรัฐบาลต่างประเทศ", en: "Foreign government delegations", zh: "外国政府代表团" },
+  farmer: { th: "เกษตรกร สหกรณ์ วิสาหกิจชุมชน", en: "Farmers, cooperatives, community enterprises", zh: "农民、合作社、社区企业" },
+  gov: { th: "ส่วนราชการ รัฐวิสาหกิจ", en: "Government agencies and state enterprises", zh: "政府机构与国有企业" },
+  media: { th: "สื่อมวลชน ผู้สื่อข่าว", en: "Press and journalists", zh: "媒体与记者" },
+  public: { th: "ผู้สนใจทั่วไป นักศึกษา", en: "Interested public and students", zh: "公众与学生" },
+};
 const STEPS = 5;
 const DRAFT_KEY = "wtc27_draft";
 
@@ -62,7 +74,8 @@ function buildOptions() {
   $("f-source").innerHTML = optionHTML(SOURCES);
   $("f-hotel").innerHTML = optionHTML(HOTELS);
   $("f-session").innerHTML = optionHTML(SESSIONS);
-  $("c-type").innerHTML = chipHTML("type", PARTICIPANT_TYPES, "radio");
+  $("c-type").innerHTML = PARTICIPANT_TYPES.map((o) => `<label class="type-opt"><input type="radio" name="type" value="${o.id}">
+    <span><b>${esc(tr(o))}</b><small>${esc(tr(TYPE_DESC[o.id] || { th: "" }))}</small></span></label>`).join("");
   $("c-role").innerHTML = chipHTML("role", BIZ_ROLES);
   $("c-products").innerHTML = chipHTML("products", PRODUCTS);
   $("c-market").innerHTML = chipHTML("market", MARKET_STATUS, "radio");
@@ -197,13 +210,11 @@ function validate(s) {
     ok = setErr(f, !test(d[name])) && ok;
   };
   const pick = (key, need) => { ok = setErr(form.querySelector(`[data-err="${key}"]`), need) && ok; };
-  if (s === 1) {
+  if (s === 1) pick("type", !d.type);
+  if (s === 2) {
     ["title", "first", "last", "position", "org", "country"].forEach((n) => req(n));
     req("phone", (x) => /^[+0-9()\s-]{8,20}$/.test(x));
     req("email", (x) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(x));
-  }
-  if (s === 2) {
-    pick("type", !d.type);
     if (isBiz(d.type)) { pick("role", !d.role.length); pick("products", !d.products.length); }
     else { pick("role", false); pick("products", false); }
     if (d.type === "speaker") { req("talk"); req("session"); }
@@ -263,14 +274,14 @@ function reviewRows(d) {
     ? `${labelOf(TRAVEL_MODES, d.travel)} · ${T("ขาเข้า", "Arrive", "抵达")} ${d.arrFlight || "-"} ${dt(d.arrAt)} · ${T("ขาออก", "Depart", "离开")} ${d.depFlight || "-"} ${dt(d.depAt)}`
     : labelOf(TRAVEL_MODES, d.travel);
   return [
-    S(1, t("st1", "ข้อมูลส่วนตัว"), [
+    S(1, t("st2", "ประเภทผู้เข้าร่วม"), [[t("rv.type", "ประเภทผู้เข้าร่วม"), labelOf(PARTICIPANT_TYPES, d.type)]]),
+    S(2, t("st1", "ข้อมูลส่วนตัว"), [
       [t("rv.name", "ชื่อ - นามสกุล"), `${labelOf(TITLES, d.title)} ${fullName(d)}`],
       [t("f.position", "ตำแหน่ง"), d.position], [t("f.org", "บริษัท / หน่วยงาน"), d.org], [t("f.country", "ประเทศ"), d.country],
       [t("f.phone", "หมายเลขโทรศัพท์"), d.phone], [t("f.email", "อีเมล"), d.email],
       d.app && [t("f.app", "ช่องทางติดต่ออื่น"), `${d.app}: ${d.appid || "-"}`],
     ]),
-    S(2, t("st2", "ประเภทผู้เข้าร่วม"), [
-      [t("rv.type", "ประเภทผู้เข้าร่วม"), labelOf(PARTICIPANT_TYPES, d.type)],
+    S(2, T("ข้อมูลตามประเภทผู้เข้าร่วม", "Participant details", "参会类别信息"), [
       isBiz(d.type) && [t("rv.role", "บทบาททางธุรกิจ"), labelsOf(BIZ_ROLES, d.role)],
       isBiz(d.type) && [t("rv.products", "สินค้าที่เกี่ยวข้อง"), labelsOf(PRODUCTS, d.products)],
       d.market && [t("f.market", "สถานะทางการตลาด"), labelOf(MARKET_STATUS, d.market)],
@@ -298,7 +309,7 @@ function reviewRows(d) {
 }
 function renderReview() {
   const d = collect();
-  $("review").innerHTML = reviewRows(d).map((s) => `<div class="rv-sec"><div class="rv-head"><b>${esc(s.title)}</b>
+  $("review").innerHTML = reviewRows(d).filter((x) => x.rows.length).map((s) => `<div class="rv-sec"><div class="rv-head"><b>${esc(s.title)}</b>
       <button type="button" class="link-btn" data-go="${s.n}">${esc(T("แก้ไข", "Edit", "修改"))}</button></div>
       <dl>${s.rows.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl></div>`).join("")
     + `<p class="hint" style="margin-top:14px">${esc(t("rv.check", "โปรดตรวจสอบความถูกต้องก่อนยืนยัน กด \"แก้ไข\" ที่หัวข้อเพื่อกลับไปแก้ไขได้"))}</p>`;
@@ -464,6 +475,7 @@ document.addEventListener("DOMContentLoaded", () => {
   if (!loadEdit()) loadDraft();
   go(1, false);
   form.addEventListener("change", (e) => {
+    if (e.target.name === "type" && step === 1 && maxStep === 1) setTimeout(() => go(2), 250);
     if (e.target.type === "file") onFile(e);
     toggleConditional();
     const f = e.target.closest(".field.invalid, [data-err].invalid");

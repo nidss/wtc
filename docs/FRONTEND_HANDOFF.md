@@ -89,18 +89,18 @@
 
 ### ลงทะเบียน (`register.html`)
 
-1. **ขั้น 1 ข้อมูลส่วนตัว**
+1. **ขั้น 1 ประเภทผู้เข้าร่วม**
+   - ต้องเลือก `type` (การ์ดพร้อมคำอธิบายสั้น) · เลือกครั้งแรกแล้วไปขั้นที่ 2 ให้อัตโนมัติ
+2. **ขั้น 2 ข้อมูลส่วนตัว** (รวมช่องข้อมูลตามประเภทที่เลือกไว้ท้ายหน้า)
    - ต้องกรอก: `title`, `first`, `last`, `position`, `org`, `country`, `phone`, `email`
    - `phone` ต้องตรงกับ `/^[+0-9()\s-]{8,20}$/`
    - `email` ต้องตรงกับ `/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/`
    - ถ้าเลือก `app` (LINE / WhatsApp / WeChat) จึงต้องกรอก `appid`
-2. **ขั้น 2 ประเภทผู้เข้าร่วม**
-   - ต้องเลือก `type`
-   - ถ้า `type` เป็น `th_biz` หรือ `intl_biz` ต้องเลือก `role` และ `products` อย่างน้อย 1 รายการ
+   - หัวข้อ "ข้อมูลธุรกิจ": ถ้า `type` เป็น `th_biz` หรือ `intl_biz` ต้องเลือก `role` และ `products` อย่างน้อย 1 รายการ
      - ไม่บังคับ: `market`, `companyDesc` (สูงสุด 800 ตัวอักษร), `website`, ไฟล์ Company Profile (PDF / รูปภาพ ≤ 5 MB, `kind: "profile"`)
    - ฟิลด์ `downstream` แสดงเฉพาะเมื่อ `type` เป็น `intl_biz`
-   - ถ้า `type` เป็น `speaker` ต้องกรอก `talk` และ `session` · ไฟล์นำเสนอ PDF / PPT / PPTX / KEY ≤ 20 MB (`kind: "slides"`)
-   - ถ้า `type` เป็น `vip` (คณะผู้แทนต่างประเทศ) ต้องกรอก `delegation`, `vipRole`, `passport` · ไม่บังคับ `nationality`
+   - หัวข้อ "ข้อมูลวิทยากร": ถ้า `type` เป็น `speaker` ต้องกรอก `talk` และ `session` · ไฟล์นำเสนอ PDF / PPT / PPTX / KEY ≤ 20 MB (`kind: "slides"`)
+   - หัวข้อ "ข้อมูลคณะผู้แทน (VIP)": ถ้า `type` เป็น `vip` ต้องกรอก `delegation`, `vipRole`, `passport` · ไม่บังคับ `nationality`
 3. **ขั้น 3 กิจกรรม**
    - ต้องเลือก `acts` อย่างน้อย 1 รายการ
    - ถ้าเลือก `breakout` ต้องเลือก `room` (A–D) ห้องเต็มเมื่อถึง `BreakoutRoom.cap` ต้องตรวจซ้ำที่ server

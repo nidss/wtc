@@ -28,8 +28,8 @@
     <!-- เมนูขั้นตอนอยู่ด้านบน กดย้อนกลับไปขั้นที่ทำแล้วได้ -->
     <nav class="stepper" aria-label="ขั้นตอนการลงทะเบียน">
       <ol id="stepper">
-        <li class="on"><button type="button" data-go="1"><span data-i18n="st1">ข้อมูลส่วนตัว</span></button></li>
-        <li><button type="button" data-go="2"><span data-i18n="st2">ประเภทผู้เข้าร่วม</span></button></li>
+        <li class="on"><button type="button" data-go="1"><span data-i18n="st2">ประเภทผู้เข้าร่วม</span></button></li>
+        <li><button type="button" data-go="2"><span data-i18n="st1">ข้อมูลส่วนตัว</span></button></li>
         <li><button type="button" data-go="3"><span data-i18n="st3">กิจกรรมที่สนใจ</span></button></li>
         <li><button type="button" data-go="4"><span data-i18n="st4t">การเดินทางและอาหาร</span></button></li>
         <li><button type="button" data-go="5"><span data-i18n="st4">ยืนยันข้อมูล</span></button></li>
@@ -44,8 +44,17 @@
         <button type="button" class="link-btn" id="draft-clear" data-i18n="reg.draftClear">ล้างและเริ่มใหม่</button>
       </div>
 
-      <!-- STEP 1 -->
+      <!-- STEP 1: ประเภทผู้เข้าร่วม -->
       <fieldset class="fs on" data-step="1">
+        <h2 data-i18n="st2">ประเภทผู้เข้าร่วม</h2>
+        <p class="hint" data-i18n="f.typeHint">เลือกประเภทที่ตรงกับท่านมากที่สุด ระบบจะแสดงช่องข้อมูลที่เกี่ยวข้องในขั้นถัดไป</p>
+        <span class="lbl req sr-only" data-i18n="f.type">ท่านเป็นใคร (ประเภทหลักของผู้เข้าร่วมงาน)</span>
+        <div class="type-pick" id="c-type"></div>
+        <div class="field" data-err="type"><span class="err" data-i18n="err.pick">กรุณาเลือกอย่างน้อย 1 รายการ</span></div>
+      </fieldset>
+
+      <!-- STEP 2: ข้อมูลส่วนตัว + ข้อมูลตามประเภทผู้เข้าร่วม -->
+      <fieldset class="fs" data-step="2">
         <h2 data-i18n="st1">ข้อมูลส่วนตัว</h2>
         <h3 class="form-sub" data-i18n="fs.name">ชื่อ - นามสกุล</h3>
         <div class="grid-name">
@@ -111,17 +120,8 @@
             <input id="f-appid" name="appid" placeholder="LINE / WhatsApp / WeChat ID">
           </div>
         </div>
-      </fieldset>
-
-      <!-- STEP 2 -->
-      <fieldset class="fs" data-step="2">
-        <h2 data-i18n="st2">ประเภทผู้เข้าร่วม</h2>
-        <div class="group">
-          <span class="lbl req" data-i18n="f.type">ท่านเป็นใคร (ประเภทหลักของผู้เข้าร่วมงาน)</span>
-          <div class="chips" id="c-type"></div>
-          <div class="field" data-err="type"><span class="err" data-i18n="err.pick">กรุณาเลือกอย่างน้อย 1 รายการ</span></div>
-        </div>
         <div class="cond" id="cond-biz">
+          <h3 class="form-sub" data-i18n="fs.biz">ข้อมูลธุรกิจ</h3>
           <div class="group">
             <span class="lbl req" data-i18n="f.role">บทบาททางธุรกิจ (เลือกได้มากกว่า 1)</span>
             <div class="chips" id="c-role"></div>
