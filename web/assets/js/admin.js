@@ -232,12 +232,12 @@ function exportExcel() {
     rows = bnRows().map((p) => [p.id, p.reg, p.r.org, p.r.country, LS(BIZ_ROLES, p.r.role), LS(PRODUCTS, p.r.products), LS(LANGS_SPOKEN, p.langs), L(INTERPRETER, p.interp), p.desc, p.file, p.updatedAt]);
   } else {
     name = "WTC2027_Registrations";
-    head = ["รหัส", "คำนำหน้า", "ชื่อ", "ชื่อกลาง", "นามสกุล", "ตำแหน่ง", "หน่วยงาน", "ประเทศ", "โทรศัพท์", "อีเมล", "ช่องทางอื่น", "ID", "ประเภท", "บทบาท", "สินค้า", "ธุรกิจปลายน้ำ", "กิจกรรม", "ห้องย่อย", "สิทธิ์ที่ได้รับเชิญ", "อาหาร", "รายละเอียดอาหาร", "การเดินทาง", "เที่ยวบินขาเข้า", "วันเวลาถึง", "เที่ยวบินขาออก", "วันเวลาออก", "ที่พัก", "ผู้ติดตาม", "ความสัมพันธ์", "สถานะตลาด", "ข้อมูลบริษัท", "เว็บไซต์", "หัวข้อบรรยาย", "เวที", "ไฟล์แนบ", "ทราบข่าวจาก", "PDPA", "ลงทะเบียน", "แก้ไขล่าสุด", "เช็กอิน", "พิมพ์บัตร (ครั้ง)"];
+    head = ["รหัส", "คำนำหน้า", "ชื่อ", "ชื่อกลาง", "นามสกุล", "ตำแหน่ง", "หน่วยงาน", "ประเทศ", "โทรศัพท์", "อีเมล", "ช่องทางอื่น", "ID", "ประเภท", "บทบาท", "สินค้า", "ธุรกิจปลายน้ำ", "กิจกรรม", "ห้องย่อย", "สิทธิ์ที่ได้รับเชิญ", "อาหาร", "รายละเอียดอาหาร", "การเดินทาง", "เที่ยวบินขาเข้า", "วันเวลาถึง", "เที่ยวบินขาออก", "วันเวลาออก", "ที่พัก", "ผู้ติดตาม", "ความสัมพันธ์", "สถานะตลาด", "ข้อมูลบริษัท", "เว็บไซต์", "หัวข้อบรรยาย", "เวที", "ไฟล์แนบ", "PDPA", "ลงทะเบียน", "แก้ไขล่าสุด", "เช็กอิน", "พิมพ์บัตร (ครั้ง)"];
     rows = (view === "regs" ? filteredRegs() : Store.regs()).map((r) => [r.id, r.title, r.first, r.middle || "", r.last, r.position, r.org, r.country, r.phone, r.email, r.app, r.appid,
       L(PARTICIPANT_TYPES, r.type), LS(BIZ_ROLES, r.role), LS(PRODUCTS, r.products), LS(DOWNSTREAM, r.downstream), LS(ACTIVITIES, r.acts), r.room || "", LS(ACTIVITIES, r.invites),
       DIET_TH[r.diet] || "-", r.dietNote || "", L(TRAVEL_MODES, r.travel), r.arrFlight || "", r.arrAt || "", r.depFlight || "", r.depAt || "",
       r.hotel === "other" ? r.hotelOther : L(HOTELS, r.hotel), r.compName || "", r.compRel || "", L(MARKET_STATUS, r.market), r.companyDesc || "", r.website || "",
-      r.talk || "", r.session || "", (r.files || []).map((f) => f.name).join(", "), L(SOURCES, r.source),
+      r.talk || "", r.session || "", (r.files || []).map((f) => f.name).join(", "),
       r.pdpa ? "ยินยอม" : "-", r.createdAt, r.updatedAt || "", Checkin.allowed(r).filter((a) => Checkin.of(r)[a]).map(actShort).join(", "), r.badgePrints || 0]);
   }
   const html = `<html><head><meta charset="UTF-8"></head><body><table border="1">
@@ -300,7 +300,7 @@ function seed() {
       app: th ? "LINE" : pick(c === "China" ? ["WeChat"] : ["WhatsApp", ""]), appid: `${f.toLowerCase().replace(/\s+/g, "")}${rnd}`,
       type, role: biz ? (th ? some(BIZ_ROLES.filter((b) => b.id !== "importer"), 2) : ["importer"]) : [], products: biz ? some(PRODUCTS, 3) : [],
       downstream: type === "intl_biz" ? some(DOWNSTREAM) : [], acts,
-      diet: pick(["none", "none", "none", "halal", "veg"]), source: pick(SOURCES).id, pdpa: true,
+      diet: pick(["none", "none", "none", "halal", "veg"]), pdpa: true,
       createdAt: created, updatedAt: edited ? new Date(Math.min(Date.now(), Date.parse(created) + 3 * 864e5)).toISOString() : undefined,
     };
     // เช็กอินตัวอย่าง: ราว 1 ใน 3 มาถึงงานแล้ว
