@@ -128,7 +128,7 @@ function collectVc() {
 
 /* ---------- อ่าน / เติมค่า ---------- */
 const TEXT_KEYS = ["title", "first", "middle", "last", "position", "org", "country", "phone", "email", "app", "appid", "diet", "dietNote",
-  "companyDesc", "website", "talk", "session", "bio", "compName", "compRel",
+  "companyDesc", "website", "talk", "session", "bio", "arrFlight", "arrAt", "depFlight", "depAt", "compName", "compRel",
   "delegation", "vipRole", "nationality", "passport", "medical"];
 const VIP_ACTS = ACTIVITIES.filter((a) => a.vip).map((a) => a.id);
 function collect() {
@@ -150,7 +150,7 @@ function collect() {
   if (!isBiz(d.type)) { d.role = []; d.products = []; d.market = ""; d.companyDesc = ""; d.website = ""; }
   if (d.type !== "intl_biz") d.downstream = [];
   if (d.type !== "vip") {
-    ["delegation", "vipRole", "nationality", "passport", "medical", "dietNote"].forEach((k) => (d[k] = ""));
+    ["delegation", "vipRole", "nationality", "passport", "medical", "dietNote", "arrFlight", "arrAt", "depFlight", "depAt"].forEach((k) => (d[k] = ""));
     d.diet = "none"; // อาหารถามเฉพาะ VIP
     d.acts = d.acts.filter((a) => !VIP_ACTS.includes(a));
     d.vipCompanion = "no";
@@ -208,13 +208,26 @@ function fileCurText() {
     const cur = pendingFiles[k] ? { name: pendingFiles[k].name } : files.find((f) => f.kind === k);
     el.textContent = cur ? `${T("ไฟล์ปัจจุบัน", "Current file", "当前文件")}: ${cur.name}` : "";
   });
+  photoPreview();
+}
+// รูปโปรไฟล์ VIP: แสดงตัวอย่างจากไฟล์ที่เพิ่งเลือก หรือรูปเดิม (โหมดแก้ไข)
+let photoUrl = "";
+async function photoPreview() {
+  const img = $("photo-prev");
+  const old = ((editing && editing.files) || []).find((f) => f.kind === "photo");
+  if (photoUrl) URL.revokeObjectURL(photoUrl);
+  photoUrl = pendingFiles.photo ? URL.createObjectURL(pendingFiles.photo) : old ? await FileStore.url(old.id).catch(() => "") : "";
+  img.src = photoUrl || "";
+  img.hidden = !photoUrl;
+  $("photo-ph").hidden = !!photoUrl;
 }
 function onFile(e) {
   const inp = e.target;
   const f = inp.files[0];
   const field = inp.closest(".field");
   if (!f) return;
-  const okType = inp.dataset.kind === "profile" ? /pdf|image/.test(f.type) : /\.(pdf|pptx?|key)$/i.test(f.name);
+  const kind = inp.dataset.kind;
+  const okType = kind === "photo" ? /^image\/(jpeg|png|webp)$/.test(f.type) : kind === "profile" ? /pdf|image/.test(f.type) : /\.(pdf|pptx?|key)$/i.test(f.name);
   const bad = f.size > +inp.dataset.max * 1048576 || !okType;
   field.classList.toggle("invalid", bad);
   if (bad) { inp.value = ""; return; }
@@ -242,6 +255,7 @@ function validate(s) {
     if (d.type === "speaker") { req("talk"); req("session"); }
     if (d.type === "vip") {
       req("delegation"); req("vipRole"); req("passport");
+      req("depAt", (x) => !x || !d.arrAt || x > d.arrAt);
       if (["allergy", "other"].includes(d.diet)) req("dietNote");
       if (d.vipCompanion === "yes") {
         let bad = false;
@@ -316,10 +330,13 @@ function reviewRows(d) {
       d.type === "vip" && [t("f.vipComp", "ผู้ติดตามในคณะ"), d.vipCompanions.length
         ? d.vipCompanions.map((c) => `${c.name} (${tr(VC_ROLES.find((r) => r.id === c.role) || {})}${c.rel ? " · " + c.rel : ""})`).join(", ")
         : labelOf(YESNO, "no")],
+      d.type === "vip" && (pendingFiles.photo || ((editing && editing.files) || []).some((f) => f.kind === "photo")) && [t("f.photo", "รูปโปรไฟล์"), pendingFiles.photo ? pendingFiles.photo.name : T("รูปเดิม", "Current photo", "原照片")],
+      d.type === "vip" && (d.arrFlight || d.arrAt) && [t("f.arrFlight", "เที่ยวบินขาเข้า"), `${d.arrFlight || "-"} · ${dt(d.arrAt) || "-"}`],
+      d.type === "vip" && (d.depFlight || d.depAt) && [t("f.depFlight", "เที่ยวบินขาออก"), `${d.depFlight || "-"} · ${dt(d.depAt) || "-"}`],
       d.type === "vip" && [t("f.diet", "ข้อจำกัดด้านอาหาร"), labelOf(DIETS, d.diet) + (d.dietNote ? `: ${d.dietNote}` : "")],
       d.medical && [t("f.medical", "ข้อมูลสุขภาพ / ความต้องการพิเศษ"), d.medical],
       d.type !== "vip" && [t("fs.companion", "ผู้ติดตาม"), d.companion === "yes" ? `${d.compName}${d.compRel ? ` (${d.compRel})` : ""}` : labelOf(YESNO, "no")],
-      (pendingFiles.profile || pendingFiles.slides) && [T("ไฟล์แนบ", "Attachments", "附件"), Object.values(pendingFiles).map((f) => f.name).join(", ")],
+      (pendingFiles.profile || pendingFiles.slides) && [T("ไฟล์แนบ", "Attachments", "附件"), [pendingFiles.profile, pendingFiles.slides].filter(Boolean).map((f) => f.name).join(", ")],
     ]),
     S(3, t("st3", "กิจกรรมที่สนใจ"), [
       [t("f.acts", "กิจกรรม"), labelsOf(ACTIVITIES, d.acts)],
@@ -354,10 +371,11 @@ function loadDraft() {
 async function saveFiles(rec) {
   const files = (rec.files || []).slice();
   for (const [kind, f] of Object.entries(pendingFiles)) {
+    if (kind === "photo" && rec.type !== "vip") continue; // รูปโปรไฟล์เก็บเฉพาะ VIP
     try {
       const id = await FileStore.put(f, {
         source: "register", owner: `${rec.id} · ${rec.org}`,
-        note: kind === "slides" ? `ไฟล์นำเสนอวิทยากร: ${rec.talk}` : "Company Profile จากแบบฟอร์มลงทะเบียน",
+        note: kind === "slides" ? `ไฟล์นำเสนอวิทยากร: ${rec.talk}` : kind === "photo" ? "รูปโปรไฟล์ VIP จากแบบฟอร์มลงทะเบียน" : "Company Profile จากแบบฟอร์มลงทะเบียน",
       });
       const old = files.find((x) => x.kind === kind);
       if (old) FileStore.remove(old.id).catch(() => {});
@@ -415,8 +433,12 @@ function syncVip(rec) {
     nationality: rec.nationality, passport: rec.passport, position: rec.position, org: rec.org, phone: rec.phone, email: rec.email,
     diet: rec.diet, medical: [rec.medical, rec.dietNote].filter(Boolean).join(" · "),
     delegation: rec.delegation, country: rec.country, role: rec.vipRole,
-    acts: rec.acts, // เที่ยวบิน รถรับ-ส่ง และที่พัก เจ้าหน้าที่กรอกในหน้า Admin (ฟอร์มลงทะเบียนไม่ถามแล้ว)
+    acts: rec.acts, // รถรับ-ส่ง และที่พัก เจ้าหน้าที่กรอกในหน้า Admin
   };
+  // เที่ยวบินและรูป: ส่งเฉพาะที่ผู้ลงทะเบียนกรอก ไม่ทับค่าที่เจ้าหน้าที่แก้ไว้ด้วยค่าว่าง
+  ["arrFlight", "arrAt", "depFlight", "depAt"].forEach((k) => { if (rec[k]) own[k] = rec[k]; });
+  const photo = (rec.files || []).find((f) => f.kind === "photo");
+  if (photo) own.photo = photo.id;
   const now = new Date().toISOString();
   if (i >= 0) vips[i] = { ...vips[i], ...own, updatedAt: now };
   else vips.push({ id: uid("VIP27"), status: "pending", notes: "", createdAt: now, ...own });
@@ -428,6 +450,7 @@ function syncVip(rec) {
     const data = { regComp: key, title: "", first, middle: "", last: rest.join(" "), passport: c.passport, position: c.rel, org: rec.org,
       delegation: rec.delegation, country: rec.country, role: c.role, nationality: rec.nationality,
       acts: rec.acts };
+    ["arrFlight", "arrAt", "depFlight", "depAt"].forEach((k) => { if (rec[k]) data[k] = rec[k]; });
     const j = vips.findIndex((v) => v.regComp === key);
     if (j >= 0) vips[j] = { ...vips[j], ...data, updatedAt: now };
     else vips.push({ id: uid("VIP27"), status: "pending", phone: "", email: "", diet: "none", medical: "", notes: `ผู้ติดตามของ ${fullName(rec)} (${rec.id})`, createdAt: now, ...data });

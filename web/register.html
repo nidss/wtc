@@ -210,6 +210,29 @@
               <span class="hint" data-i18n="f.passportHint">ใช้ประสานงานช่องทางพิเศษที่ท่าอากาศยานเท่านั้น</span>
             </div>
           </div>
+          <div class="field photo-field">
+            <span class="lbl" data-i18n="f.photo">รูปโปรไฟล์ (JPG / PNG ไม่เกิน 5 MB)</span>
+            <div class="photo-pick">
+              <img id="photo-prev" alt="" hidden>
+              <span class="photo-ph" id="photo-ph" aria-hidden="true"><svg class="lc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
+              <div>
+                <label for="f-photoFile" class="btn btn-ghost btn-sm"><span data-i18n="f.photoPick">เลือกรูป</span></label>
+                <input id="f-photoFile" class="sr-only" type="file" accept="image/jpeg,image/png,image/webp" data-kind="photo" data-max="5">
+                <span class="hint file-cur" data-cur="photo"></span>
+                <span class="hint" data-i18n="f.photoHint">ใช้ทำบัตรประจำตัวและป้ายต้อนรับ ควรเป็นรูปหน้าตรง พื้นหลังสีเรียบ</span>
+              </div>
+            </div>
+            <span class="err" data-i18n="err.photo">กรุณาเลือกไฟล์รูปภาพ JPG / PNG ไม่เกิน 5 MB</span>
+          </div>
+          <h3 class="form-sub" data-i18n="fs.flight">เที่ยวบินขาเข้า / ขาออก</h3>
+          <div class="grid-2">
+            <div class="field"><label for="f-arrFlight" data-i18n="f.arrFlight">เที่ยวบินขาเข้า</label><input id="f-arrFlight" name="arrFlight" placeholder="TG 615" autocapitalize="characters"></div>
+            <div class="field"><label for="f-arrAt" data-i18n="f.arrAt">วัน-เวลาถึง (Arrival)</label><input id="f-arrAt" name="arrAt" type="datetime-local" min="2027-03-10T00:00" max="2027-03-20T23:59"></div>
+            <div class="field"><label for="f-depFlight" data-i18n="f.depFlight">เที่ยวบินขาออก</label><input id="f-depFlight" name="depFlight" placeholder="TG 614" autocapitalize="characters"></div>
+            <div class="field"><label for="f-depAt" data-i18n="f.depAt">วัน-เวลาออกเดินทาง (Departure)</label><input id="f-depAt" name="depAt" type="datetime-local" min="2027-03-10T00:00" max="2027-03-20T23:59">
+              <span class="err" data-i18n="err.depAt">วัน-เวลาออกเดินทางต้องหลังวัน-เวลาถึง</span></div>
+          </div>
+          <p class="hint" style="margin-top:6px" data-i18n="f.flightHint">ไม่บังคับ หากยังไม่ทราบ เจ้าหน้าที่จะติดต่อขอข้อมูลภายหลัง</p>
           <div class="group">
             <span class="lbl" data-i18n="f.vipComp">ผู้ติดตามในคณะ (เจ้าหน้าที่ติดตาม / คู่สมรส)</span>
             <div class="chips" id="c-vipCompanion"></div>

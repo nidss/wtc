@@ -75,7 +75,15 @@ function buildVipForm() {
   const acts = `<h4 class="vip-sec">กิจกรรมที่เข้าร่วม</h4>
     <div class="chips">${ACTIVITIES.map((a) => `<label class="chip"><input type="checkbox" name="acts" value="${a.id}"><span>${esc(a.th)}</span></label>`).join("")}</div>
     <div class="field" style="margin-top:14px"><label for="vf-notes">หมายเหตุ</label><textarea id="vf-notes" name="notes" style="min-height:70px"></textarea></div>`;
-  document.getElementById("vip-fields").innerHTML = body + acts;
+  const photo = `<h4 class="vip-sec">รูปโปรไฟล์</h4>
+    <div class="field"><div class="photo-pick">
+      <img id="vf-photo-prev" alt="" hidden><span class="photo-ph" id="vf-photo-ph">${lc("user")}</span>
+      <div><label for="vf-photo" class="btn btn-ghost btn-sm">${lc("image-up")} เลือกรูป</label>
+        <input id="vf-photo" class="sr-only" type="file" accept="image/jpeg,image/png,image/webp">
+        <button type="button" class="link-btn" id="vf-photo-del" hidden>ลบรูป</button>
+        <span class="hint">JPG / PNG ไม่เกิน 5 MB · ใช้ทำบัตรและป้ายต้อนรับ</span></div>
+    </div><span class="err">กรุณาเลือกไฟล์รูปภาพ JPG / PNG ไม่เกิน 5 MB</span></div>`;
+  document.getElementById("vip-fields").innerHTML = photo + body + acts;
 }
 
 /* ---------- ผู้ติดตามของ VIP (บันทึกเป็นรายการแยก ผูกกับรายการหลัก) ---------- */
@@ -117,6 +125,8 @@ function openVip(id) {
   of.style.display = comp ? "" : "none";
   of.textContent = comp ? `รายการนี้เป็นผู้ติดตามของ ${p ? `${vipName(p)} (${p.id})` : "รายการหลักที่ถูกลบไปแล้ว"} · เพิ่ม / ลบผู้ติดตามได้ที่รายการหลัก` : "";
   document.getElementById("vf-comps").innerHTML = comp ? "" : compsOf(v).map(compRow).join("");
+  form.dataset.photo = (v && v.photo) || "";
+  vipPhotoPreview();
   if (v) {
     VIP_FORM.forEach(([, fields]) => fields.forEach(([name]) => { form.elements[name].value = v[name] ?? ""; }));
     form.elements.notes.value = v.notes || "";
@@ -127,6 +137,30 @@ function openVip(id) {
   document.getElementById("vip-modal").classList.add("on");
   form.elements.first.focus();
 }
+/* ---------- รูปโปรไฟล์ VIP: เก็บใน FileStore ทันทีที่เลือก แล้วผูก id ไว้ที่ form.dataset.photo ---------- */
+let vipPhotoUrl = "";
+async function vipPhotoPreview() {
+  const id = document.getElementById("vip-form").dataset.photo;
+  if (vipPhotoUrl) URL.revokeObjectURL(vipPhotoUrl);
+  vipPhotoUrl = id ? await FileStore.url(id).catch(() => "") : "";
+  const img = document.getElementById("vf-photo-prev");
+  img.src = vipPhotoUrl; img.hidden = !vipPhotoUrl;
+  document.getElementById("vf-photo-ph").hidden = !!vipPhotoUrl;
+  document.getElementById("vf-photo-del").hidden = !id;
+}
+async function onVipPhoto(e) {
+  const inp = e.target, f = inp.files[0], form = document.getElementById("vip-form");
+  if (!f) return;
+  const bad = !/^image\/(jpeg|png|webp)$/.test(f.type) || f.size > 5 * 1048576;
+  inp.closest(".field").classList.toggle("invalid", bad);
+  inp.value = "";
+  if (bad) return;
+  const who = [form.elements.first.value, form.elements.last.value].join(" ").trim() || "VIP ใหม่";
+  try {
+    form.dataset.photo = await FileStore.put(f, { source: "staff", owner: `VIP · ${who}`, note: "รูปโปรไฟล์ VIP (เจ้าหน้าที่อัปโหลด)" });
+  } catch { alert("บันทึกรูปไม่สำเร็จ: เบราว์เซอร์ไม่รองรับการเก็บไฟล์"); }
+  vipPhotoPreview();
+}
 function closeVip() { document.getElementById("vip-modal").classList.remove("on"); }
 
 function saveVip(e) {
@@ -136,6 +170,7 @@ function saveVip(e) {
   const rec = {};
   VIP_FORM.forEach(([, fields]) => fields.forEach(([name]) => { rec[name] = form.elements[name].value.trim(); }));
   rec.notes = form.elements.notes.value.trim();
+  rec.photo = form.dataset.photo || "";
   rec.acts = [...form.querySelectorAll('[name="acts"]:checked')].map((c) => c.value);
   let list = Vips.all();
   const now = new Date().toISOString();
@@ -231,7 +266,7 @@ function renderVip() {
     const st = vipStatus(v.status);
     return `<tr>
     <td><b>${esc(v.id)}</b><br><span class="badge ${st.cls}">${esc(st.th)}</span>${v.reg ? `<br><span class="badge self" title="ลงทะเบียนเองผ่านหน้าเว็บ">ลงทะเบียนเอง · ${esc(v.reg)}</span>` : v.regComp ? `<br><span class="badge self" title="ผู้ติดตามที่ระบุตอนลงทะเบียน">ลงทะเบียนเอง · ${esc(v.regComp.split("#")[0])}</span>` : ""}</td>
-    <td><b>${esc(vipName(v))}</b>${isComp(v) ? (() => { const p = principalOf(v, all); return `<br><span class="badge g">ผู้ติดตามของ ${esc(p ? vipName(p) : "-")}</span>`; })() : compsOf(v, all).length ? `<br><span class="badge">ผู้ติดตาม ${compsOf(v, all).length} คน</span>` : ""}<br><small class="hint">${esc(v.position)} · ${esc(v.org)}</small>${v.passport ? `<br><small class="hint">Passport ${esc(v.passport)}</small>` : ""}</td>
+    <td>${v.photo ? `<img class="vip-ava" data-file="${esc(v.photo)}" alt="">` : ""}<b>${esc(vipName(v))}</b>${isComp(v) ? (() => { const p = principalOf(v, all); return `<br><span class="badge g">ผู้ติดตามของ ${esc(p ? vipName(p) : "-")}</span>`; })() : compsOf(v, all).length ? `<br><span class="badge">ผู้ติดตาม ${compsOf(v, all).length} คน</span>` : ""}<br><small class="hint">${esc(v.position)} · ${esc(v.org)}</small>${v.passport ? `<br><small class="hint">Passport ${esc(v.passport)}</small>` : ""}</td>
     <td>${esc(v.delegation)}<br><small class="hint">${esc(v.country)} · ${esc(optLabel(VIP_ROLES.find((r) => r.id === v.role) || ""))}</small></td>
     <td>${v.arrFlight ? `${esc(v.arrFlight)}<br><small class="hint">${esc(dt(v.arrAt))} ${esc((v.arrAirport || "").split(" ")[0])}</small>` : "-"}${v.pickup === "yes" ? `<br><small class="hint">ต้องการรถรับ</small>` : ""}</td>
     <td>${v.carPlate ? `<b class="plate">${esc(v.carPlate)}</b><br><small class="hint">${esc(v.driver)} ${esc(v.driverPhone)}</small>` : miss}</td>
@@ -240,6 +275,7 @@ function renderVip() {
     <td class="no-print" style="white-space:nowrap"><button class="btn btn-sm btn-ghost" data-vedit="${v.id}">แก้ไข</button> <button class="btn btn-sm btn-ghost" data-vdel="${v.id}" aria-label="ลบ">ลบ</button></td>
   </tr>`;
   }).join("") || `<tr><td colspan="8" class="hint" style="text-align:center;padding:30px">ยังไม่มีข้อมูลคณะผู้แทน กด "+ เพิ่ม VIP" เพื่อเริ่มบันทึก</td></tr>`;
+  hydrateFiles(document.getElementById("vip-body"));
   document.querySelectorAll("[data-vedit]").forEach((b) => b.addEventListener("click", () => openVip(b.dataset.vedit)));
   document.querySelectorAll("[data-vdel]").forEach((b) => b.addEventListener("click", () => deleteVip(b.dataset.vdel)));
 }
@@ -314,6 +350,8 @@ document.addEventListener("DOMContentLoaded", () => {
     if (del) del.closest(".vc-row").remove();
   });
   document.getElementById("vip-form").addEventListener("submit", saveVip);
+  document.getElementById("vf-photo").addEventListener("change", onVipPhoto);
+  document.getElementById("vf-photo-del").addEventListener("click", () => { document.getElementById("vip-form").dataset.photo = ""; vipPhotoPreview(); });
   document.querySelectorAll("[data-vclose]").forEach((b) => b.addEventListener("click", closeVip));
   document.getElementById("vip-modal").addEventListener("click", (e) => { if (e.target.id === "vip-modal") closeVip(); });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeVip(); });

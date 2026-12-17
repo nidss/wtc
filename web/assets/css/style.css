@@ -1100,3 +1100,14 @@ table.data tr:hover td { background: #f8f9fe; }
 .bc-card .ic .lc { width: 24px; height: 24px; }
 .ci-res-ic .lc { width: 34px; height: 34px; }
 .bd-back .lc, .biz-more .lc { vertical-align: -.16em; }
+
+/* ---------- รูปโปรไฟล์ VIP (ลงทะเบียน / Admin) ---------- */
+.photo-pick { display: flex; gap: 16px; align-items: center; margin-top: 6px; }
+.photo-pick > div { display: grid; gap: 4px; justify-items: start; }
+.photo-pick img, .photo-ph { width: 84px; height: 104px; border-radius: 12px; object-fit: cover; flex: none; border: 1px solid #e3e7f3; background: #f3f6ff; }
+.photo-ph { display: grid; place-items: center; color: #9aa6c8; }
+.photo-ph .lc { width: 34px; height: 34px; }
+.photo-pick label.btn { cursor: pointer; }
+.photo-field { margin-top: 14px; }
+.vip-ava { width: 40px; height: 50px; border-radius: 8px; object-fit: cover; float: left; margin: 2px 10px 4px 0; background: #eef1fa; }
+.photo-pick [hidden] { display: none; }

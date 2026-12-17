@@ -177,7 +177,7 @@ export interface Registration {
   room?: BreakoutRoomId | "";
   /** สิทธิ์งานที่ต้องได้รับเชิญ เจ้าหน้าที่เป็นผู้มอบ (เช่น reception, gala) · สิทธิ์เช็กอิน = acts ∪ invites */
   invites?: ActivityId[];
-  /** การเดินทางและที่พัก: ฟอร์มลงทะเบียนไม่ถามแล้ว คงไว้สำหรับข้อมูลเดิม / เจ้าหน้าที่กรอก */
+  /** เที่ยวบิน: ถามเฉพาะ VIP (ไม่บังคับ) · travel / hotel ฟอร์มไม่ถามแล้ว คงไว้สำหรับข้อมูลเดิม */
   travel?: TravelModeId | "";
   arrFlight?: string;
   /** "YYYY-MM-DDTHH:mm" เวลาท้องถิ่นกรุงเทพฯ */
@@ -205,8 +205,8 @@ export interface Registration {
   diet: DietId;
   /** รายละเอียดเมื่อ diet เป็น allergy หรือ other (บังคับกรอก) */
   dietNote?: string;
-  /** ไฟล์แนบ: kind = "profile" (Company Profile) หรือ "slides" (ไฟล์นำเสนอวิทยากร) */
-  files?: { id: string; kind: "profile" | "slides"; name: string; size: number }[];
+  /** ไฟล์แนบ: kind = "profile" (Company Profile), "slides" (ไฟล์นำเสนอวิทยากร) หรือ "photo" (รูปโปรไฟล์ VIP) */
+  files?: { id: string; kind: "profile" | "slides" | "photo"; name: string; size: number }[];
   /** จำนวนครั้งที่พิมพ์บัตรหน้างาน */
   badgePrints?: number;
   /** ช่องทางที่ทราบข่าว: ฟอร์มไม่ถามแล้ว คงไว้สำหรับข้อมูลเดิม */
@@ -366,6 +366,8 @@ export interface VipDelegate {
   pickup?: "yes" | "no" | "";
   /** ที่พักที่ VIP แจ้งไว้ตอนลงทะเบียน */
   hotelPref?: string;
+  /** รหัสไฟล์รูปโปรไฟล์ใน FileStore (VIP อัปโหลดตอนลงทะเบียน หรือเจ้าหน้าที่อัปโหลดในหน้า Admin) */
+  photo?: string;
   status: VipStatusId;
   title: string;
   first: string;
