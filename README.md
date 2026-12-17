@@ -81,6 +81,7 @@ python3 -m http.server 8080
 │   ├── presentation/  brand-infographic/  motion/
 ├── docs/
 │   ├── FRONTEND_HANDOFF.md     # คู่มือส่งต่อทีม frontend (ข้อมูล, กติกา, API, ตัวอย่างโค้ด)
+│   ├── REGISTRATION_FLOW.md    # flowchart ขั้นตอนลงทะเบียน (Mermaid)
 │   ├── types.ts                # TypeScript types ของทุก entity
 │   └── data/                   # ข้อมูลตั้งต้นเป็น JSON + samples/ ตัวอย่างข้อมูลแต่ละ entity
 └── tools/
@@ -106,6 +107,8 @@ python3 -m http.server 8080
 ---
 
 ## สำหรับทีมพัฒนาต่อ
+
+Flowchart ขั้นตอนลงทะเบียนดูที่ [docs/REGISTRATION_FLOW.md](docs/REGISTRATION_FLOW.md)
 
 อ่าน [docs/FRONTEND_HANDOFF.md](docs/FRONTEND_HANDOFF.md) มีเนื้อหาดังนี้
 - แผนผังข้อมูล: localStorage ในต้นแบบ เทียบกับตารางในระบบจริง

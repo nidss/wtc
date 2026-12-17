@@ -16,6 +16,7 @@
 
 | ไฟล์ | ใช้ทำอะไร |
 |---|---|
+| `docs/REGISTRATION_FLOW.md` | Flowchart ขั้นตอนลงทะเบียน 5 ขั้น และช่องที่แสดงตามประเภทผู้เข้าร่วม (Mermaid) |
 | `docs/types.ts` | TypeScript types ของทุก entity คัดลอกไปไว้ในโปรเจกต์ เช่น `src/types/wtc.ts` แล้ว import ได้ทันที |
 | `docs/data/config.json` | ค่าตั้งต้นของงาน: วันเริ่มงาน, โควตา Field Trip, เบอร์โทร, อีเมล |
 | `docs/data/activities.json` | กิจกรรมทั้ง 7 รายการ (มี `vip: true` 2 รายการ) |
