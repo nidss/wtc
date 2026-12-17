@@ -29,6 +29,16 @@ const MARKET_STATUS = [
   { id: "new", th: "รายใหม่ พร้อมเปิดตลาด", en: "New, ready to enter the market", zh: "新进入者，准备开拓市场" },
 ];
 
+/* ---------------- วันที่จัดงาน (14 - 16 มีนาคม 2570) ---------------- */
+const EVENT_DATES = { 1: "2027-03-14", 2: "2027-03-15", 3: "2027-03-16" };
+// วันที่แบบสั้นตามภาษา เช่น "14 มี.ค. 2570" / "14 Mar 2027" / "3月14日"
+function dayDate(day, withYear = false) {
+  const d = new Date(EVENT_DATES[day] + "T12:00:00+07:00");
+  if (isNaN(d)) return "";
+  const loc = LANG === "th" ? "th-TH" : LANG === "zh" ? "zh-CN" : "en-GB";
+  return d.toLocaleDateString(loc, { day: "numeric", month: LANG === "zh" ? "long" : "short", ...(withYear ? { year: "numeric" } : {}), timeZone: "Asia/Bangkok" });
+}
+
 /* ---------------- สถานที่จัดงานรายวัน ---------------- */
 const VENUES = {
   1: { th: "โรงแรมแบงค็อก แมริออท มาร์คีส์ ควีนส์ปาร์ค", en: "Bangkok Marriott Marquis Queen's Park", zh: "曼谷万豪侯爵皇后公园酒店" },

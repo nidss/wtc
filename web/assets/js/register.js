@@ -76,7 +76,7 @@ function buildOptions() {
     const dis = a.id === "fieldtrip" && ftLeft <= 0;
     const left = a.id === "fieldtrip" ? `<em>${esc(T("เหลือ", "Seats left", "剩余"))} ${ftLeft}</em>` : "";
     return `<label class="act-opt"><input type="checkbox" name="acts" value="${a.id}" ${dis ? "disabled" : ""}>
-      <span><b>${esc(tr(a))}</b><small>${esc(T("วันที่", "Day", "第"))} ${a.day}${LANG === "zh" ? " 天" : ""} · ${esc(tr(VENUES[a.day]))}</small>${left}</span></label>`;
+      <span><b>${esc(tr(a))}</b><small>${esc(dayDate(a.day))} · ${esc(tr(VENUES[a.day]))}</small>${left}</span></label>`;
   }).join("");
   // ห้องย่อย: แสดงหัวข้อ วิทยากร และที่นั่งคงเหลือ
   $("c-room").innerHTML = BREAKOUTS.map((b) => {
@@ -364,7 +364,7 @@ function showDone(rec, wasEdit) {
   ].map(([k, v]) => `<div><span>${esc(k)}</span>${esc(v)}</div>`).join("")
     + `<div class="tk-rights"><span>${esc(T("สิทธิ์เข้าร่วม", "Access rights", "参会权限"))}</span>${rights(rec).map((a) => {
       const act = ACTIVITIES.find((x) => x.id === a);
-      return `<em>${esc(T("วันที่", "Day", "第"))} ${act.day} · ${esc(actLabel(rec, a).replace(/\s*\((Welcome Reception|Gala Dinner|Field Trip)\)/, ""))}</em>`;
+      return `<em>${esc(dayDate(act.day))} · ${esc(actLabel(rec, a).replace(/\s*\((Welcome Reception|Gala Dinner|Field Trip)\)/, ""))}</em>`;
     }).join("")}</div>`;
   $("tk-id").textContent = rec.id;
   drawQR($("tk-qr"), `WTC2027|${rec.id}|${rec.token}`);

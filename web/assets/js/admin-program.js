@@ -28,7 +28,7 @@ function renderProgram() {
     const pct = Math.min(100, Math.round((list.length / b.cap) * 100));
     const sp = spk.filter((r) => r.session === b.id);
     return `<div class="room-card">
-      <div class="room-h"><i>${b.id}</i><div><b>${esc(b.t.th)}</b><small>${esc(b.time)} · ${esc(VENUES[2].th)}</small></div></div>
+      <div class="room-h"><i>${b.id}</i><div><b>${esc(b.t.th)}</b><small>15 มี.ค. · ${esc(b.time)} · ${esc(VENUES[2].th)}</small></div></div>
       <p class="hint">${esc(b.d.th)}</p>
       <div class="bar"><i style="width:${pct}%"></i></div>
       <p><b>${list.length}</b> / ${b.cap} ที่นั่ง <span class="hint">· เช็กอินแล้ว ${list.filter((r) => Checkin.of(r).breakout).length}</span></p>
@@ -76,7 +76,7 @@ function renderMou() {
     <div class="kpi"><span>เอกสารทั้งหมด</span><b>${list.length}</b><small>${list.filter((m) => m.type === "mou").length} MOU · ${list.filter((m) => m.type === "moa").length} MOA · ${list.filter((m) => m.type === "contract").length} สัญญา/LOI</small></div>
     <div class="kpi"><span>ประเทศคู่ลงนาม</span><b>${new Set(list.map((m) => m.country).filter(Boolean)).size}</b><small>ประเทศ</small></div>
     <div class="kpi"><span>ตกลงแล้ว รอลงนาม</span><b>${list.filter((m) => m.status === "agreed").length}</b><small>ร่าง / เจรจา ${list.filter((m) => m.status === "draft").length}</small></div>
-    <div class="kpi"><span>ลงนามแล้ว</span><b>${list.filter((m) => m.status === "signed").length}</b><small>พิธีลงนาม วันที่ 2 · 09:45</small></div>`;
+    <div class="kpi"><span>ลงนามแล้ว</span><b>${list.filter((m) => m.status === "signed").length}</b><small>พิธีลงนาม 15 มี.ค. 2570 · 09:45</small></div>`;
   document.getElementById("mou-count").textContent = `${rows.length} รายการ`;
   document.getElementById("mou-body").innerHTML = rows.map((m) => {
     const s = MOU_STATUS.find((x) => x.id === m.status) || MOU_STATUS[0];

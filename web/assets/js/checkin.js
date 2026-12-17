@@ -246,7 +246,7 @@ document.addEventListener("DOMContentLoaded", () => {
   act = Store.get("wtc27_ci_act", "opening");
   if (!ACTIVITIES.some((a) => a.id === act)) act = "opening";
   // ทุกกิจกรรม รวมงานที่ต้องได้รับเชิญ (งานเลี้ยงต้อนรับ ณ โรงแรม วันที่ 1 / กาล่า)
-  sel.innerHTML = ACTIVITIES.map((a) => `<option value="${a.id}" ${a.id === act ? "selected" : ""}>วันที่ ${a.day} · ${esc(actName(a.id))}${a.vip ? " (เฉพาะผู้ได้รับเชิญ)" : ""}</option>`).join("");
+  sel.innerHTML = ACTIVITIES.map((a) => `<option value="${a.id}" ${a.id === act ? "selected" : ""}>${esc(dayDate(a.day))} · ${esc(actName(a.id))}${a.vip ? " (เฉพาะผู้ได้รับเชิญ)" : ""}</option>`).join("");
   document.getElementById("ci-venue").textContent = VENUES[(ACTIVITIES.find((a) => a.id === act) || {}).day]?.th || "";
   sel.addEventListener("change", () => {
     act = sel.value; Store.set("wtc27_ci_act", act);

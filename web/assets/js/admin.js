@@ -173,7 +173,7 @@ function renderCheckin() {
     const reg = regs.filter((r) => Checkin.allowed(r).includes(a.id));
     const ci = reg.filter((r) => Checkin.of(r)[a.id]).length;
     const pct = reg.length ? Math.round((ci / reg.length) * 100) : 0;
-    return `<tr><td><b>${esc(actShort(a.id))}</b>${a.vip ? ' <span class="badge">เชิญ</span>' : ""}<br><small class="hint">${esc(VENUES[a.day].th)}</small></td><td>วันที่ ${a.day}</td><td>${reg.length}</td><td><b>${ci}</b></td><td>${reg.length - ci}</td>
+    return `<tr><td><b>${esc(actShort(a.id))}</b>${a.vip ? ' <span class="badge">เชิญ</span>' : ""}<br><small class="hint">${esc(VENUES[a.day].th)}</small></td><td>${esc(dayDate(a.day))}</td><td>${reg.length}</td><td><b>${ci}</b></td><td>${reg.length - ci}</td>
       <td><div class="bar"><i style="width:${pct}%"></i></div><small class="hint">${pct}%</small></td></tr>`;
   }).join("");
   document.getElementById("ci-live").textContent = `● อัปเดตล่าสุด ${new Date().toLocaleTimeString("th-TH")}`;
