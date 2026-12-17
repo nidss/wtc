@@ -5,23 +5,32 @@
 // โปรไฟล์ตัวอย่าง (บริษัทสมมติ เพื่อสาธิตระบบค้นหา)
 const SAMPLE_BN = [
   { id: "S1", logo: "golden-root.svg", org: "Golden Root Starch Co., Ltd.", country: "Thailand", roles: ["producer", "exporter"], products: ["native", "modified"], langs: ["th", "en", "zh"], interp: "none",
-    desc: "Native and modified tapioca starch producer, 1,200 t/day capacity. FSSC 22000, Halal, Kosher certified." },
+    desc: "Native and modified tapioca starch producer, 1,200 t/day capacity. FSSC 22000, Halal, Kosher certified.",
+    founded: 1996, staff: "350", volume: "1,200 t/day", certs: ["FSSC 22000", "Halal", "Kosher", "ISO 14001"], markets: "China, Japan, Indonesia, EU", web: "goldenroot.example", use: ["food", "paper"], contact: "Mr. Somchai P. · Export Manager" },
   { id: "S2", logo: "isan-tapioca.svg", org: "Isan Tapioca Export Co., Ltd.", country: "Thailand", roles: ["exporter"], products: ["chips", "pellets"], langs: ["th", "en"], interp: "th-zh",
-    desc: "Tapioca chips and pellets exporter from Nakhon Ratchasima, shipping bulk and container to Asia and Europe." },
+    desc: "Tapioca chips and pellets exporter from Nakhon Ratchasima, shipping bulk and container to Asia and Europe.",
+    founded: 2004, staff: "120", volume: "40,000 t/month", certs: ["GMP", "HACCP"], markets: "China, Vietnam, Netherlands", web: "isantapioca.example", use: ["feed", "energy"], contact: "Ms. Kanokwan S. · Sales Director" },
   { id: "S3", logo: "chao-phraya.svg", org: "Chao Phraya Sago Industry", country: "Thailand", roles: ["producer", "exporter"], products: ["sago", "native"], langs: ["th", "en"], interp: "none",
-    desc: "Tapioca pearl and sago manufacturer for bubble tea and dessert brands worldwide." },
+    desc: "Tapioca pearl and sago manufacturer for bubble tea and dessert brands worldwide.",
+    founded: 1988, staff: "210", volume: "150 t/day", certs: ["BRCGS", "Halal", "FDA"], markets: "Taiwan, USA, Australia, Middle East", web: "cpsago.example", use: ["food"], contact: "Mr. Anan T. · Managing Director" },
   { id: "S4", logo: "anatolia.svg", org: "Anatolia Food Ingredients", country: "Türkiye", roles: ["importer"], products: ["native", "modified"], langs: ["en"], interp: "th-en",
-    desc: "Food ingredient distributor seeking modified starch for confectionery and dairy applications." },
+    desc: "Food ingredient distributor seeking modified starch for confectionery and dairy applications.",
+    founded: 2011, staff: "85", volume: "2,000 t/month (target)", certs: ["ISO 22000"], markets: "Türkiye, Balkans, Caucasus", web: "anatoliafood.example", use: ["food"], contact: "Mr. Emre K. · Procurement Head" },
   { id: "S5", logo: "guangxi-feed.svg", org: "Guangxi Feed Trading", country: "China", roles: ["importer"], products: ["chips", "pellets", "pulp"], langs: ["zh"], interp: "th-zh",
-    desc: "Animal feed and ethanol raw material buyer, 30,000 t/month import volume." },
+    desc: "Animal feed and ethanol raw material buyer, 30,000 t/month import volume.",
+    founded: 2002, staff: "160", volume: "30,000 t/month", certs: ["ISO 9001"], markets: "Southern China", web: "gxfeed.example", use: ["feed", "energy"], contact: "Mr. Li Wei · General Manager" },
   { id: "S6", logo: "seoul-bio.svg", org: "Seoul Bio Materials", country: "Korea", roles: ["importer"], products: ["modified"], langs: ["en"], interp: "th-en",
-    desc: "Bioplastic and packaging company looking for long-term starch supply partners." },
+    desc: "Bioplastic and packaging company looking for long-term starch supply partners.",
+    founded: 2015, staff: "60", volume: "800 t/month", certs: ["ISO 9001", "OK Compost"], markets: "Korea, Japan", web: "seoulbio.example", use: ["bioplastic"], contact: "Ms. Park Ji-yeon · Sourcing Lead" },
   { id: "S7", logo: "rio-paper.svg", org: "Rio Paper Solutions", country: "Brazil", roles: ["importer"], products: ["modified"], langs: ["en", "other"], interp: "th-en",
-    desc: "Paper mill group sourcing cationic and oxidized tapioca starch." },
+    desc: "Paper mill group sourcing cationic and oxidized tapioca starch.",
+    founded: 1979, staff: "1,400", volume: "5,000 t/month", certs: ["FSC", "ISO 14001"], markets: "Brazil, Latin America", web: "riopaper.example", use: ["paper"], contact: "Mr. Carlos M. · Raw Materials Buyer" },
   { id: "S8", logo: "gulf-dessert.svg", org: "Gulf Dessert Trading LLC", country: "United Arab Emirates", roles: ["importer"], products: ["sago", "native"], langs: ["en"], interp: "th-en",
-    desc: "Importer of tapioca pearls and starch for the Middle East food service market." },
+    desc: "Importer of tapioca pearls and starch for the Middle East food service market.",
+    founded: 2009, staff: "45", volume: "600 t/month", certs: ["Halal", "ISO 22000"], markets: "UAE, Saudi Arabia, Oman, Qatar", web: "gulfdessert.example", use: ["food"], contact: "Mr. Omar H. · Partner" },
   { id: "S9", logo: "mumbai-textile.svg", org: "Mumbai Textile Sizing", country: "India", roles: ["importer"], products: ["modified", "native"], langs: ["en"], interp: "th-en",
-    desc: "Textile sizing agent manufacturer seeking consistent quality starch supply." },
+    desc: "Textile sizing agent manufacturer seeking consistent quality starch supply.",
+    founded: 1998, staff: "230", volume: "1,500 t/month", certs: ["ISO 9001"], markets: "India, Bangladesh, Sri Lanka", web: "mumbaitextile.example", use: ["textile"], contact: "Mr. Rakesh S. · Purchase Manager" },
 ];
 
 let editingBn = null;
@@ -34,7 +43,8 @@ function allProfiles() {
   const regs = Store.regs();
   const mine = Store.bn().map((p) => {
     const r = regs.find((x) => x.id === p.reg) || {};
-    return { ...p, org: r.org || "-", country: r.country || "-", roles: r.role || [], products: r.products || [], mine: !(r.org || "").endsWith(" (Sample)") };
+    return { ...p, org: r.org || "-", country: r.country || "-", roles: r.role || [], products: r.products || [], mine: !(r.org || "").endsWith(" (Sample)"),
+      use: r.downstream || [], web: r.website || "", about: r.companyDesc || "", market: r.market || "", contact: r.first ? `${fullName(r)}${r.position ? " · " + r.position : ""}` : "" };
   });
   return [...mine, ...SAMPLE_BN];
 }
@@ -121,19 +131,24 @@ function renderDir() {
   const lbl = (arr, ids) => ids.map((i) => `<span class="tag">${esc(tr(arr.find((o) => o.id === i)))}</span>`).join("");
   document.getElementById("dir").innerHTML = list.length ? list.map((p) => {
     const isImp = p.roles.includes("importer");
-    return `<article class="biz ${isImp ? "imp" : ""}">
+    return `<article class="biz ${isImp ? "imp" : ""}" data-biz="${esc(p.id)}" tabindex="0" role="button" aria-label="${esc(p.org)}">
       <div class="biz-head">${companyLogo(p, logos.get(p.org))}
         <div><h4>${esc(p.org)} ${p.mine ? `<span class="badge ok">${esc(t("bnp.you", "โปรไฟล์ของคุณ"))}</span>` : ""}</h4><div class="country">${esc(p.country)}</div></div></div>
       <div class="tags">${p.roles.map((r) => `<span class="tag g">${esc(tr(BIZ_ROLES.find((o) => o.id === r)))}</span>`).join("")}${lbl(PRODUCTS, p.products)}</div>
       <p>${esc(p.desc)}</p>
       <div class="hint">${esc(t("bnp.langs", "ภาษาที่ใช้ในการเจรจา"))}: ${esc(p.langs.map((l) => tr(LANGS_SPOKEN.find((o) => o.id === l))).join(", "))}</div>
-      ${p.fileId ? `<a class="biz-file" data-file-link="${esc(p.fileId)}" target="_blank" rel="noopener">📎 ${esc(t("bnp.viewFile", "ดูเอกสารแนะนำบริษัท"))}</a>` : ""}
-      ${p.mine ? "" : `<button class="btn btn-navy btn-sm" data-meet="${p.id}">${esc(t("bnp.reqTitle", "ขอนัดหมายเจรจาธุรกิจ"))}</button>`}
+      <div class="biz-foot">
+        <span class="biz-more">${esc(tr(TXT.more))} →</span>
+        ${p.mine ? "" : `<button class="btn btn-navy btn-sm" data-meet="${p.id}">${esc(tr(TXT.meetShort))}</button>`}
+      </div>
     </article>`;
   }).join("") : `<div class="empty">${esc(t("bnp.none", "ไม่พบคู่ค้าที่ตรงกับเงื่อนไข"))}</div>`;
 
-  document.querySelectorAll("[data-meet]").forEach((b) => b.addEventListener("click", () => openMeet(b.dataset.meet)));
-  hydrateFiles(document.getElementById("dir"));
+  document.querySelectorAll("#dir [data-meet]").forEach((b) => b.addEventListener("click", (e) => { e.stopPropagation(); openMeet(b.dataset.meet); }));
+  document.querySelectorAll("#dir [data-biz]").forEach((c) => {
+    c.addEventListener("click", () => openBiz(c.dataset.biz, logos));
+    c.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openBiz(c.dataset.biz, logos); } });
+  });
 }
 
 /* ---------- นัดหมาย ---------- */
@@ -181,6 +196,7 @@ function loadReg(silent) {
     document.getElementById("b-desc").value = existing.desc;
     document.getElementById("b-msg").value = existing.msg || "";
     document.getElementById("b-file-name").textContent = existing.file || "";
+    document.getElementById("b-photos-name").textContent = (existing.photos || []).length ? `${existing.photos.length} ${tr(TXT.photosSaved)}` : "";
     document.querySelectorAll('input[name="langs"]').forEach((i) => (i.checked = existing.langs.includes(i.value)));
     document.querySelectorAll('input[name="interp"]').forEach((i) => (i.checked = existing.interp === i.value));
   }
@@ -206,12 +222,24 @@ async function saveBn(e) {
       fileId = nid;
     } catch { alert("Upload failed"); return; }
   }
+  // รูปสินค้า / โรงงาน (สูงสุด 6 รูป รูปละไม่เกิน 5 MB) อัปโหลดใหม่จะแทนชุดเดิม
+  let photos = editingBn ? editingBn.photos || [] : [];
+  const imgs = [...document.getElementById("b-photos").files].slice(0, 6);
+  if (imgs.some((f) => f.size > 5 * 1024 * 1024 || !f.type.startsWith("image/"))) { alert(tr(TXT.photoErr)); return; }
+  if (imgs.length) {
+    try {
+      const ids = [];
+      for (const f of imgs) ids.push(await FileStore.put(f, { source: "networking", owner: `${r.id} · ${r.org}`, note: "รูปสินค้า / โรงงาน (Business Networking)" }));
+      photos.forEach((id) => FileStore.remove(id));
+      photos = ids;
+    } catch { alert("Upload failed"); return; }
+  }
   const list = Store.bn();
   const rec = {
     id: editingBn ? editingBn.id : uid("BN27"), reg: r.id, desc, langs,
     interp: (document.querySelector('input[name="interp"]:checked') || {}).value || "none",
     msg: document.getElementById("b-msg").value.trim(),
-    file: file ? file.name : (editingBn ? editingBn.file : ""), fileId,
+    file: file ? file.name : (editingBn ? editingBn.file : ""), fileId, photos,
     updatedAt: new Date().toISOString(),
   };
   if (editingBn) {
@@ -270,6 +298,10 @@ document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("b-file").addEventListener("change", (e) => {
     document.getElementById("b-file-name").textContent = e.target.files[0] ? e.target.files[0].name : "";
   });
+  document.getElementById("b-photos").addEventListener("change", (e) => {
+    const n = e.target.files.length;
+    document.getElementById("b-photos-name").textContent = n ? `${Math.min(n, 6)} ${tr(TXT.photosPicked)}${n > 6 ? " " + tr(TXT.photoMax) : ""}` : "";
+  });
   document.getElementById("bn-form").addEventListener("submit", saveBn);
   document.getElementById("bn-view-dir").addEventListener("click", () => { history.replaceState(null, "", "#directory"); showView("directory"); });
   document.getElementById("bn-edit").addEventListener("click", (e) => { e.preventDefault(); showView("join"); });
@@ -277,6 +309,197 @@ document.addEventListener("DOMContentLoaded", () => {
   const modal = document.getElementById("meet-modal");
   modal.addEventListener("click", (e) => { if (e.target === modal || e.target.classList.contains("modal-close")) modal.classList.remove("on"); });
   document.getElementById("m-send").addEventListener("click", sendMeet);
+  const bm = document.getElementById("biz-modal");
+  bm.addEventListener("click", (e) => { if (e.target === bm || e.target.closest(".modal-close")) closeBiz(); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && bm.classList.contains("on")) closeBiz(); });
+  const lb = document.getElementById("biz-lightbox");
+  lb.addEventListener("click", () => lb.classList.remove("on"));
+  // เปิดรายละเอียดบริษัทจากลิงก์ networking.html?c=S1
+  const cid = p.get("c");
+  if (cid && allProfiles().some((x) => x.id === cid)) openBiz(cid, sampleLogos(allProfiles()));
 
-  onLang(() => { buildFilters(); renderDir(); buildJoin(); loadReg(true); });
+  onLang(() => { buildFilters(); renderDir(); buildJoin(); loadReg(true); if (bizOpen) openBiz(bizOpen, sampleLogos(allProfiles())); });
 });
+
+/* =========================================================
+   รายละเอียดบริษัท (กดการ์ดในหน้าค้นหาคู่ค้า)
+   ========================================================= */
+const TXT = {
+  more: { th: "ดูรายละเอียด", en: "View details", zh: "查看详情" },
+  meetShort: { th: "ขอนัดหมาย", en: "Request meeting", zh: "预约洽谈" },
+  meet: { th: "ขอนัดหมายเจรจาธุรกิจ", en: "Request a meeting", zh: "预约商务洽谈" },
+  dl: { th: "ดาวน์โหลดโปรไฟล์ (PDF)", en: "Download profile (PDF)", zh: "下载企业简介 (PDF)" },
+  doc: { th: "เอกสารแนะนำบริษัท", en: "Company brochure", zh: "公司资料" },
+  about: { th: "เกี่ยวกับบริษัท", en: "About the company", zh: "公司简介" },
+  facts: { th: "ข้อมูลบริษัท", en: "Company facts", zh: "企业信息" },
+  gallery: { th: "รูปสินค้าและโรงงาน", en: "Products & facilities", zh: "产品与工厂" },
+  products: { th: "สินค้าที่เกี่ยวข้อง", en: "Products", zh: "相关产品" },
+  use: { th: "อุตสาหกรรมที่ใช้งาน", en: "End-use industries", zh: "应用行业" },
+  founded: { th: "ก่อตั้ง", en: "Founded", zh: "成立" },
+  staff: { th: "พนักงาน", en: "Employees", zh: "员工" },
+  capSell: { th: "กำลังการผลิต / ส่งออก", en: "Capacity / export volume", zh: "产能 / 出口量" },
+  capBuy: { th: "ปริมาณความต้องการซื้อ", en: "Purchase volume", zh: "采购量" },
+  certs: { th: "มาตรฐานที่ได้รับ", en: "Certifications", zh: "认证" },
+  markets: { th: "ตลาดหลัก", en: "Main markets", zh: "主要市场" },
+  web: { th: "เว็บไซต์", en: "Website", zh: "网站" },
+  contact: { th: "ผู้ติดต่อ", en: "Contact person", zh: "联系人" },
+  market: { th: "สถานะทางการตลาด", en: "Market status", zh: "市场状态" },
+  langs: { th: "ภาษาที่ใช้เจรจา", en: "Negotiation languages", zh: "洽谈语言" },
+  interp: { th: "ล่ามแปลภาษา", en: "Interpreter", zh: "翻译" },
+  slot: { th: "Business Networking · วันที่ 2", en: "Business Networking · Day 2", zh: "商务对接会 · 第二天" },
+  own: { th: "นี่คือโปรไฟล์ของคุณ", en: "This is your profile", zh: "这是您的企业简介" },
+  edit: { th: "แก้ไขโปรไฟล์", en: "Edit profile", zh: "编辑简介" },
+  sample: { th: "* ข้อมูลและรูปภาพตัวอย่างเพื่อสาธิตระบบ", en: "* Sample data and images for demonstration", zh: "* 示例数据与图片，仅供演示" },
+  photoErr: { th: "รองรับเฉพาะไฟล์รูปภาพ ไม่เกินรูปละ 5 MB", en: "Images only, max 5 MB each", zh: "仅支持图片，每张不超过 5 MB" },
+  photosPicked: { th: "รูปที่เลือก", en: "photo(s) selected", zh: "张已选择" },
+  photosSaved: { th: "รูปที่บันทึกไว้ (อัปโหลดใหม่จะแทนชุดเดิม)", en: "photo(s) saved (a new upload replaces them)", zh: "张已保存（重新上传将替换）" },
+  photoMax: { th: "(ใช้ 6 รูปแรก)", en: "(first 6 used)", zh: "（仅使用前 6 张）" },
+  generated: { th: "สร้างจากระบบ Business Networking", en: "Generated by WTC 2027 Business Networking", zh: "由 WTC 2027 商务对接系统生成" },
+};
+/* รูปสินค้า (ภาพตัดพื้น) ตามประเภทสินค้าและอุตสาหกรรมปลายน้ำ */
+const PRODUCT_IMG = { chips: "chips", pellets: "pellets", native: "native-starch", modified: "modified-starch", pulp: "pulp", sago: "sago" };
+const USE_IMG = { food: "bubble-tea", feed: "animal-feed", paper: "paper", textile: "textile", energy: "bioethanol", bioplastic: "bioplastic", pharma: "cosmetics" };
+
+let bizOpen = null;
+const L = (arr, id) => tr(arr.find((o) => o.id === id) || { th: id });
+
+function bizGallery(p) {
+  const items = [
+    ...p.products.filter((x) => PRODUCT_IMG[x]).map((x) => ({ src: `assets/img/products/${PRODUCT_IMG[x]}.webp`, cap: L(PRODUCTS, x) })),
+    ...(p.use || []).filter((x) => USE_IMG[x]).map((x) => ({ src: `assets/img/products/${USE_IMG[x]}.webp`, cap: L(DOWNSTREAM, x) })),
+  ];
+  const seen = new Set();
+  return items.filter((i) => !seen.has(i.src) && seen.add(i.src)).slice(0, 6);
+}
+
+function bizFacts(p) {
+  const imp = p.roles.includes("importer");
+  return [
+    p.founded && [tr(TXT.founded), String(p.founded)],
+    p.staff && [tr(TXT.staff), p.staff],
+    p.volume && [tr(imp ? TXT.capBuy : TXT.capSell), p.volume],
+    p.certs && p.certs.length && [tr(TXT.certs), p.certs.join(" · ")],
+    p.markets && [tr(TXT.markets), p.markets],
+    p.market && [tr(TXT.market), L(MARKET_STATUS, p.market)],
+    p.web && [tr(TXT.web), p.web],
+    p.contact && [tr(TXT.contact), p.contact],
+    [tr(TXT.langs), p.langs.map((l) => L(LANGS_SPOKEN, l)).join(", ")],
+    p.interp && [tr(TXT.interp), L(INTERPRETER, p.interp)],
+  ].filter(Boolean);
+}
+
+function openBiz(id, logos) {
+  const p = allProfiles().find((x) => x.id === id);
+  if (!p) return;
+  bizOpen = id;
+  const logo = logos && logos.get(p.org);
+  const isImp = p.roles.includes("importer");
+  const gal = bizGallery(p);
+  const own = (p.photos || []).map((fid) => `<button type="button" class="bg-item photo" data-zoom><img data-file="${esc(fid)}" alt=""></button>`).join("");
+  const tags = (arr, ids, cls = "") => ids.map((i) => `<span class="tag ${cls}">${esc(L(arr, i))}</span>`).join("");
+  document.getElementById("biz-body").innerHTML = `
+    <header class="bd-head ${isImp ? "imp" : ""}">
+      <div class="bd-logo">${companyLogo(p, logo)}</div>
+      <div>
+        <h3 id="biz-title">${esc(p.org)}</h3>
+        <div class="bd-country">📍 ${esc(p.country)}</div>
+        <div class="tags">${tags(BIZ_ROLES, p.roles, "g")}</div>
+      </div>
+    </header>
+    <div class="bd-main">
+      <div class="bd-col">
+        <h4>${esc(tr(TXT.about))}</h4>
+        <p class="bd-desc">${esc(p.desc)}</p>
+        ${p.about && p.about !== p.desc ? `<p class="bd-desc">${esc(p.about)}</p>` : ""}
+        ${p.msg ? `<blockquote class="bd-msg">“${esc(p.msg)}”</blockquote>` : ""}
+        <h4>${esc(tr(TXT.products))}</h4>
+        <div class="tags">${tags(PRODUCTS, p.products)}</div>
+        ${(p.use || []).length ? `<h4>${esc(tr(TXT.use))}</h4><div class="tags">${tags(DOWNSTREAM, p.use)}</div>` : ""}
+        ${own || gal.length ? `<h4>${esc(tr(TXT.gallery))}</h4>
+        <div class="bd-gallery">${own}${gal.map((g) => `<button type="button" class="bg-item" data-zoom><img src="${g.src}" alt="${esc(g.cap)}" loading="lazy"><span>${esc(g.cap)}</span></button>`).join("")}</div>` : ""}
+      </div>
+      <aside class="bd-side">
+        <h4>${esc(tr(TXT.facts))}</h4>
+        <dl class="bd-facts">${bizFacts(p).map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
+        ${p.mine ? "" : `<p class="hint bd-note">${esc(tr(TXT.sample))}</p>`}
+      </aside>
+    </div>
+    <div class="bd-bar">
+      <span class="bd-bar-info">${p.mine ? esc(tr(TXT.own)) : `📅 ${esc(tr(TXT.slot))} · 13:30 - 16:30`}</span>
+      <div class="bd-actions">
+        ${p.fileId ? `<a class="btn btn-ghost" data-file-link="${esc(p.fileId)}" target="_blank" rel="noopener">📎 ${esc(tr(TXT.doc))}</a>` : ""}
+        <button type="button" class="btn btn-ghost" id="bd-pdf">⬇ ${esc(tr(TXT.dl))}</button>
+        ${p.mine
+          ? `<a class="btn btn-navy" href="networking.html?reg=${esc(p.reg)}#join">${esc(tr(TXT.edit))}</a>`
+          : `<button type="button" class="btn btn-gold" id="bd-meet">${esc(tr(TXT.meet))}</button>`}
+      </div>
+    </div>`;
+  const m = document.getElementById("biz-modal");
+  m.classList.add("on");
+  document.body.style.overflow = "hidden";
+  m.querySelector(".modal-box").scrollTop = 0;
+  hydrateFiles(m);
+  const meet = document.getElementById("bd-meet");
+  if (meet) meet.addEventListener("click", () => { closeBiz(); openMeet(p.id); });
+  document.getElementById("bd-pdf").addEventListener("click", () => bizPdf(p, logo));
+  m.querySelectorAll("[data-zoom]").forEach((b) => b.addEventListener("click", () => {
+    const img = b.querySelector("img");
+    const lb = document.getElementById("biz-lightbox");
+    lb.querySelector("img").src = img.src;
+    lb.querySelector("figcaption").textContent = img.alt || "";
+    lb.classList.toggle("cutout", !b.classList.contains("photo"));
+    lb.classList.add("on");
+  }));
+  m.querySelector(".modal-close").focus();
+}
+
+function closeBiz() {
+  document.getElementById("biz-modal").classList.remove("on");
+  document.body.style.overflow = "";
+  bizOpen = null;
+}
+
+/* โปรไฟล์บริษัท 1 หน้า A4 เปิดหน้าต่างพิมพ์ ให้บันทึกเป็น PDF */
+async function bizPdf(p, logo) {
+  const w = window.open("", "bizpdf");
+  if (!w) return;
+  const abs = (u) => new URL(u, location.href).href;
+  const logoHtml = companyLogo(p, logo).replace(/src="([^"]+)"/, (_, u) => `src="${abs(u)}"`);
+  const own = [];
+  for (const fid of p.photos || []) { const u = await FileStore.url(fid); if (u) own.push(`<figure class="ph"><img src="${u}"></figure>`); }
+  const gal = bizGallery(p).map((g) => `<figure><img src="${abs(g.src)}"><figcaption>${esc(g.cap)}</figcaption></figure>`).join("");
+  const font = LANG === "zh" ? "'Noto Sans SC'" : "'Anuphan'";
+  w.document.write(`<!DOCTYPE html><html lang="${LANG}"><head><meta charset="utf-8"><title>${esc(p.org)} - WTC 2027 Business Networking</title>
+<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;600;700&family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet">
+<style>
+@page { size: A4; margin: 14mm; }
+* { box-sizing: border-box; } body { margin: 0; font-family: ${font}, sans-serif; color: #0d1b45; font-size: 10.5pt; line-height: 1.55; }
+.top { display: flex; justify-content: space-between; align-items: center; border-bottom: 3px solid #dcb866; padding-bottom: 8px; font-size: 9pt; color: #5a6788; }
+.top b { color: #0d1b45; letter-spacing: .04em; }
+.head { display: flex; gap: 16px; align-items: center; margin: 18px 0 10px; }
+.head img, .head .avatar, .head .sample-wordmark { width: 64px; height: 64px; flex: none; }
+.avatar { border-radius: 12px; background: #0d1b45; color: #dcb866; display: grid; place-items: center; font-weight: 700; font-size: 20pt; }
+.sample-wordmark { display: grid; place-content: center; text-align: center; font-weight: 700; font-size: 15pt; } .sample-wordmark small { display: block; font-size: 8pt; color: #a8832f; }
+h1 { margin: 0; font-size: 18pt; line-height: 1.25; } .ctry { color: #5a6788; }
+.tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; } .tag { font-size: 8.5pt; padding: 2px 9px; border-radius: 99px; background: #eef2ff; } .tag.g { background: #fbf3dc; color: #7a5c17; }
+h2 { font-size: 11.5pt; margin: 16px 0 6px; padding-left: 8px; border-left: 4px solid #dcb866; }
+.grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 20px; }
+dl { margin: 0; display: grid; gap: 6px; } dl div { display: grid; grid-template-columns: 38% 1fr; gap: 8px; border-bottom: 1px dashed #d7dcee; padding-bottom: 5px; } dt { color: #5a6788; } dd { margin: 0; font-weight: 600; }
+.gal { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+figure { margin: 0; background: linear-gradient(160deg, #f2f4f9, #e3e8f5); border-radius: 10px; padding: 8px; text-align: center; break-inside: avoid; }
+figure img { width: 100%; height: 90px; object-fit: contain; } figure.ph { padding: 0; overflow: hidden; } figure.ph img { height: 110px; object-fit: cover; }
+figcaption { font-size: 8.5pt; color: #5a6788; margin-top: 4px; }
+.foot { margin-top: 22px; padding-top: 8px; border-top: 1px solid #d7dcee; font-size: 8pt; color: #5a6788; display: flex; justify-content: space-between; }
+</style></head><body>
+<div class="top"><b>WORLD TAPIOCA CONFERENCE 2027 · BUSINESS NETWORKING</b><span>${esc(dayDate(2, true))} · Bangkok</span></div>
+<div class="head">${logoHtml}<div><h1>${esc(p.org)}</h1><div class="ctry">${esc(p.country)}</div><div class="tags">${p.roles.map((r) => `<span class="tag g">${esc(L(BIZ_ROLES, r))}</span>`).join("")}${p.products.map((x) => `<span class="tag">${esc(L(PRODUCTS, x))}</span>`).join("")}</div></div></div>
+<div class="grid"><div>
+<h2>${esc(tr(TXT.about))}</h2><p>${esc(p.desc)}</p>${p.about && p.about !== p.desc ? `<p>${esc(p.about)}</p>` : ""}${p.msg ? `<p><i>“${esc(p.msg)}”</i></p>` : ""}
+${(p.use || []).length ? `<h2>${esc(tr(TXT.use))}</h2><p>${esc(p.use.map((x) => L(DOWNSTREAM, x)).join(", "))}</p>` : ""}
+</div><div><h2>${esc(tr(TXT.facts))}</h2><dl>${bizFacts(p).map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl></div></div>
+${own.length || gal ? `<h2>${esc(tr(TXT.gallery))}</h2><div class="gal">${own.join("")}${gal}</div>` : ""}
+<div class="foot"><span>${esc(tr(TXT.generated))} · ${esc(location.origin + location.pathname)}?c=${esc(p.id)}</span><span>${p.mine ? "" : esc(tr(TXT.sample))}</span></div>
+<script>document.fonts.ready.then(function(){var im=[].slice.call(document.images);Promise.all(im.map(function(i){return i.complete?0:new Promise(function(r){i.onload=i.onerror=r;});})).then(function(){setTimeout(function(){window.print();},200);});});<\/script>
+</body></html>`);
+  w.document.close();
+}

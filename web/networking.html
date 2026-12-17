@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@300;400;500;600;700&family=Anton&family=Noto+Sans+SC:wght@400;500;700&family=Oswald:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=company-logos-2">
+  <link rel="stylesheet" href="assets/css/style.css?v=biz-detail-1">
 </head>
 <body>
 <header id="site-header"></header>
@@ -78,6 +78,11 @@
           <input id="b-file" name="file" type="file" accept="image/*,application/pdf">
           <span class="hint" id="b-file-name"></span>
         </div>
+        <div class="field" style="margin-top:14px">
+          <label for="b-photos" data-i18n="bnp.photos">รูปสินค้า / โรงงาน (สูงสุด 6 รูป รูปละไม่เกิน 5 MB)</label>
+          <input id="b-photos" name="photos" type="file" accept="image/*" multiple>
+          <span class="hint" id="b-photos-name"></span>
+        </div>
         <div class="group">
           <span class="lbl req" data-i18n="bnp.langs">ภาษาที่ใช้ในการเจรจา</span>
           <div class="chips" id="b-langs"></div>
@@ -124,11 +129,20 @@
   </div>
 </div>
 
+<!-- รายละเอียดบริษัท -->
+<div class="modal biz-modal" id="biz-modal" role="dialog" aria-modal="true" aria-labelledby="biz-title">
+  <div class="modal-box">
+    <button class="modal-close" aria-label="Close">&times;</button>
+    <div id="biz-body"></div>
+  </div>
+</div>
+<figure class="biz-lightbox" id="biz-lightbox" aria-hidden="true"><img alt=""><figcaption></figcaption></figure>
+
 <footer id="site-footer"></footer>
 
 <script src="assets/js/i18n.js"></script>
 <script src="assets/js/common.js"></script>
 <script src="assets/js/data.js"></script>
-<script src="assets/js/networking.js?v=company-logos-2"></script>
+<script src="assets/js/networking.js?v=biz-detail-1"></script>
 </body>
 </html>

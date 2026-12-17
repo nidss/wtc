@@ -308,6 +308,8 @@ export interface NetworkingProfile {
   file: string;
   /** รหัสไฟล์ในคลังไฟล์ - ระบบจริงใช้ URL หรือ file id จาก storage */
   fileId?: string;
+  /** รหัสไฟล์รูปสินค้า / โรงงาน (สูงสุด 6 รูป) แสดงในหน้ารายละเอียดบริษัทและไฟล์ PDF โปรไฟล์ */
+  photos?: string[];
   updatedAt: ISODateTime;
 }
 
