@@ -441,7 +441,7 @@ html[lang="th"] .hero-venue, html[lang="zh"] .hero-venue { font-family: var(--fo
 .form-shell { display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; max-width: 980px; }
 /* เมนูขั้นตอนด้านบน: ติดหัวจอขณะเลื่อน กดย้อนไปขั้นที่ทำแล้วได้ */
 .stepper { position: sticky; top: 74px; z-index: 20; background: #fff; border-radius: var(--radius); padding: 14px 18px 0; box-shadow: var(--shadow); overflow: hidden; }
-.stepper ol { list-style: none; padding: 0; margin: 0; counter-reset: st; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+.stepper ol { list-style: none; padding: 0; margin: 0; counter-reset: st; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
 .stepper li { counter-increment: st; min-width: 0; }
 .stepper button {
   width: 100%; display: flex; gap: 10px; align-items: center; padding: 4px 6px 14px; border: 0; background: none; cursor: pointer;

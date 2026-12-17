@@ -42,7 +42,7 @@ const TYPE_DESC = {
   media: { th: "สื่อมวลชน ผู้สื่อข่าว", en: "Press and journalists", zh: "媒体与记者" },
   public: { th: "ผู้สนใจทั่วไป นักศึกษา", en: "Interested public and students", zh: "公众与学生" },
 };
-const STEPS = 5;
+const STEPS = 4;
 const DRAFT_KEY = "wtc27_draft";
 
 let step = 1;
@@ -72,7 +72,6 @@ function buildOptions() {
   $("f-app").innerHTML = `<option value="">-</option>` + CONTACT_APPS.map((a) => `<option>${a}</option>`).join("");
   $("f-diet").innerHTML = optionHTML(DIETS, false);
   $("f-source").innerHTML = optionHTML(SOURCES);
-  $("f-hotel").innerHTML = optionHTML(HOTELS);
   $("f-session").innerHTML = optionHTML(SESSIONS);
   $("c-type").innerHTML = PARTICIPANT_TYPES.map((o) => `<label class="type-opt"><input type="radio" name="type" value="${o.id}">
     <span><b>${esc(tr(o))}</b><small>${esc(tr(TYPE_DESC[o.id] || { th: "" }))}</small></span></label>`).join("");
@@ -80,11 +79,8 @@ function buildOptions() {
   $("c-products").innerHTML = chipHTML("products", PRODUCTS);
   $("c-market").innerHTML = chipHTML("market", MARKET_STATUS, "radio");
   $("c-downstream").innerHTML = chipHTML("downstream", DOWNSTREAM);
-  $("c-travel").innerHTML = chipHTML("travel", TRAVEL_MODES, "radio");
   $("c-companion").innerHTML = chipHTML("companion", YESNO, "radio");
   $("f-vipRole").innerHTML = optionHTML(DELEGATION_ROLES);
-  $("f-arrAirport").innerHTML = optionHTML(AIRPORTS);
-  $("c-pickup").innerHTML = chipHTML("pickup", PICKUP, "radio");
   $("c-vipCompanion").innerHTML = chipHTML("vipCompanion", YESNO, "radio");
   renderVc(snap ? snap.vipCompanions : []);
 
@@ -133,8 +129,8 @@ function collectVc() {
 
 /* ---------- อ่าน / เติมค่า ---------- */
 const TEXT_KEYS = ["title", "first", "middle", "last", "position", "org", "country", "phone", "email", "app", "appid", "diet", "dietNote", "source",
-  "companyDesc", "website", "talk", "session", "bio", "arrFlight", "arrAt", "depFlight", "depAt", "hotel", "hotelOther", "compName", "compRel",
-  "delegation", "vipRole", "nationality", "passport", "arrAirport", "medical"];
+  "companyDesc", "website", "talk", "session", "bio", "compName", "compRel",
+  "delegation", "vipRole", "nationality", "passport", "medical"];
 const VIP_ACTS = ACTIVITIES.filter((a) => a.vip).map((a) => a.id);
 function collect() {
   const fd = new FormData(form);
@@ -145,19 +141,18 @@ function collect() {
     appid: v("app") ? v("appid") : "",
     type: v("type"), role: fd.getAll("role"), products: fd.getAll("products"), downstream: fd.getAll("downstream"), market: v("market"),
     acts: fd.getAll("acts"), room: fd.getAll("acts").includes("breakout") ? v("room") : "",
-    travel: v("travel"), companion: v("companion") || "no", pickup: v("pickup"),
+    companion: v("companion") || "no",
     vipCompanion: v("vipCompanion") || "no", vipCompanions: collectVc(),
     diet: v("diet") || "none", pdpa: !!fd.get("pdpa"),
   });
   if (!["allergy", "other"].includes(d.diet)) d.dietNote = "";
-  if (d.travel !== "intl") ["arrFlight", "arrAt", "depFlight", "depAt"].forEach((k) => (d[k] = ""));
-  if (d.hotel !== "other") d.hotelOther = "";
   if (d.companion !== "yes") { d.compName = ""; d.compRel = ""; }
   if (d.type !== "speaker") { d.talk = ""; d.session = ""; d.bio = ""; }
   if (!isBiz(d.type)) { d.role = []; d.products = []; d.market = ""; d.companyDesc = ""; d.website = ""; }
   if (d.type !== "intl_biz") d.downstream = [];
   if (d.type !== "vip") {
-    ["delegation", "vipRole", "nationality", "passport", "arrAirport", "medical", "pickup"].forEach((k) => (d[k] = ""));
+    ["delegation", "vipRole", "nationality", "passport", "medical", "dietNote"].forEach((k) => (d[k] = ""));
+    d.diet = "none"; // อาหารถามเฉพาะ VIP
     d.acts = d.acts.filter((a) => !VIP_ACTS.includes(a));
     d.vipCompanion = "no";
   }
@@ -193,7 +188,6 @@ function toggleConditional() {
   $("cond-speaker").classList.toggle("on", type === "speaker");
   const vip = type === "vip";
   $("cond-vip").classList.toggle("on", vip);
-  $("cond-vip-travel").classList.toggle("on", vip);
   form.querySelectorAll(".vip-only").forEach((l) => {
     l.hidden = !vip;
     if (!vip) l.querySelector("input").checked = false;
@@ -201,19 +195,10 @@ function toggleConditional() {
   form.querySelector(".vip-note").hidden = !vip;
   $("companion-sec").hidden = vip;
   $("cond-vipcomp").classList.toggle("on", vip && checked("vipCompanion") === "yes");
-  form.querySelector(".invite-note").hidden = vip;
   $("cond-room").classList.toggle("on", !!form.querySelector('input[name="acts"][value="breakout"]:checked'));
-  $("cond-flight").classList.toggle("on", checked("travel") === "intl");
   $("cond-companion").classList.toggle("on", checked("companion") === "yes");
   $("appid-field").hidden = !$("f-app").value;
-  $("hotelOther-field").hidden = $("f-hotel").value !== "other";
   $("dietNote-field").hidden = !["allergy", "other"].includes($("f-diet").value);
-  // ต่างชาติมักเดินทางด้วยเครื่องบิน: เลือกให้ก่อนถ้ายังไม่ได้เลือก
-  const c = $("f-country").value;
-  if (c && c !== "Thailand" && !checked("travel")) {
-    const i = form.querySelector('input[name="travel"][value="intl"]');
-    if (i) { i.checked = true; $("cond-flight").classList.add("on"); }
-  }
 }
 
 /* ---------- ไฟล์แนบ ---------- */
@@ -258,23 +243,20 @@ function validate(s) {
     if (d.type === "speaker") { req("talk"); req("session"); }
     if (d.type === "vip") {
       req("delegation"); req("vipRole"); req("passport");
+      if (["allergy", "other"].includes(d.diet)) req("dietNote");
       if (d.vipCompanion === "yes") {
         let bad = false;
         form.querySelectorAll('input[name="vc_name"]').forEach((i) => { const b = !i.value.trim(); i.closest(".field").classList.toggle("invalid", b); bad = bad || b; });
         pick("vc", bad);
       } else pick("vc", false);
     }
+    if (d.type !== "vip" && d.companion === "yes") req("compName");
   }
   if (s === 3) {
     pick("acts", !d.acts.length);
     pick("room", d.acts.includes("breakout") && !d.room);
   }
-  if (s === 4) {
-    req("source");
-    if (d.companion === "yes") req("compName");
-    if (["allergy", "other"].includes(d.diet)) req("dietNote");
-  }
-  if (s === 5) pick("pdpa", !d.pdpa);
+  if (s === 4) { req("source"); pick("pdpa", !d.pdpa); }
   if (!ok) {
     const first = form.querySelector(`.fs[data-step="${s}"] .invalid`);
     if (first) first.scrollIntoView({ behavior: "smooth", block: "center" });
@@ -315,9 +297,6 @@ const dt = (v) => (v ? v.replace("T", " ") : "");
 
 function reviewRows(d) {
   const S = (n, title, rows) => ({ n, title, rows: rows.filter(Boolean) });
-  const travel = d.travel === "intl"
-    ? `${labelOf(TRAVEL_MODES, d.travel)} · ${T("ขาเข้า", "Arrive", "抵达")} ${d.arrFlight || "-"} ${dt(d.arrAt)} · ${T("ขาออก", "Depart", "离开")} ${d.depFlight || "-"} ${dt(d.depAt)}`
-    : labelOf(TRAVEL_MODES, d.travel);
   return [
     S(1, t("st2", "ประเภทผู้เข้าร่วม"), [[t("rv.type", "ประเภทผู้เข้าร่วม"), labelOf(PARTICIPANT_TYPES, d.type)]]),
     S(2, t("st1", "ข้อมูลส่วนตัว"), [
@@ -338,20 +317,14 @@ function reviewRows(d) {
       d.type === "vip" && [t("f.vipComp", "ผู้ติดตามในคณะ"), d.vipCompanions.length
         ? d.vipCompanions.map((c) => `${c.name} (${tr(VC_ROLES.find((r) => r.id === c.role) || {})}${c.rel ? " · " + c.rel : ""})`).join(", ")
         : labelOf(YESNO, "no")],
+      d.type === "vip" && [t("f.diet", "ข้อจำกัดด้านอาหาร"), labelOf(DIETS, d.diet) + (d.dietNote ? `: ${d.dietNote}` : "")],
+      d.medical && [t("f.medical", "ข้อมูลสุขภาพ / ความต้องการพิเศษ"), d.medical],
+      d.type !== "vip" && [t("fs.companion", "ผู้ติดตาม"), d.companion === "yes" ? `${d.compName}${d.compRel ? ` (${d.compRel})` : ""}` : labelOf(YESNO, "no")],
       (pendingFiles.profile || pendingFiles.slides) && [T("ไฟล์แนบ", "Attachments", "附件"), Object.values(pendingFiles).map((f) => f.name).join(", ")],
     ]),
     S(3, t("st3", "กิจกรรมที่สนใจ"), [
       [t("f.acts", "กิจกรรม"), labelsOf(ACTIVITIES, d.acts)],
       d.room && [T("ห้องย่อย", "Breakout room", "分组会场"), `${d.room}: ${labelOf(BREAKOUTS.map((b) => ({ id: b.id, ...b.t })), d.room)}`],
-    ]),
-    S(4, t("st4t", "การเดินทางและอาหาร"), [
-      d.travel && [t("fs.travel", "การเดินทาง"), travel],
-      d.type === "vip" && [t("f.pickup", "รถรับ-ส่งจากท่าอากาศยาน"), `${d.arrAirport ? labelOf(AIRPORTS, d.arrAirport) + " · " : ""}${d.pickup ? labelOf(PICKUP, d.pickup) : "-"}`],
-      d.medical && [t("f.medical", "ข้อมูลสุขภาพ / ความต้องการพิเศษ"), d.medical],
-      d.hotel && [t("f.hotel", "ที่พัก"), d.hotel === "other" ? d.hotelOther || labelOf(HOTELS, "other") : labelOf(HOTELS, d.hotel)],
-      d.type !== "vip" && [t("fs.companion", "ผู้ติดตาม"), d.companion === "yes" ? `${d.compName}${d.compRel ? ` (${d.compRel})` : ""}` : labelOf(YESNO, "no")],
-      [t("f.diet", "ข้อจำกัดด้านอาหาร"), labelOf(DIETS, d.diet) + (d.dietNote ? `: ${d.dietNote}` : "")],
-      [t("f.source", "ทราบข่าวจาก"), labelOf(SOURCES, d.source)],
     ]),
   ];
 }
@@ -443,13 +416,11 @@ function syncVip(rec) {
     nationality: rec.nationality, passport: rec.passport, position: rec.position, org: rec.org, phone: rec.phone, email: rec.email,
     diet: rec.diet, medical: [rec.medical, rec.dietNote].filter(Boolean).join(" · "),
     delegation: rec.delegation, country: rec.country, role: rec.vipRole,
-    arrFlight: rec.arrFlight, arrAt: rec.arrAt, arrAirport: rec.arrAirport ? AIRPORTS.find((a) => a.id === rec.arrAirport).th : "",
-    depFlight: rec.depFlight, depAt: rec.depAt, pickup: rec.pickup, acts: rec.acts,
-    hotelPref: rec.hotel === "other" ? rec.hotelOther : rec.hotel ? labelOf(HOTELS, rec.hotel) : "",
+    acts: rec.acts, // เที่ยวบิน รถรับ-ส่ง และที่พัก เจ้าหน้าที่กรอกในหน้า Admin (ฟอร์มลงทะเบียนไม่ถามแล้ว)
   };
   const now = new Date().toISOString();
   if (i >= 0) vips[i] = { ...vips[i], ...own, updatedAt: now };
-  else vips.push({ id: uid("VIP27"), status: "pending", notes: own.hotelPref ? `ที่พักที่แจ้ง: ${own.hotelPref}` : "", createdAt: now, ...own });
+  else vips.push({ id: uid("VIP27"), status: "pending", notes: "", createdAt: now, ...own });
   // ผู้ติดตามในคณะ: 1 รายการต่อคน (regComp = "รหัส#ลำดับ") เก็บข้อมูลที่เจ้าหน้าที่เติมไว้เดิม
   const comps = (rec.vipCompanions || []).filter((c) => c.name);
   comps.forEach((c, n) => {
@@ -457,7 +428,7 @@ function syncVip(rec) {
     const [first, ...rest] = c.name.split(/\s+/);
     const data = { regComp: key, title: "", first, middle: "", last: rest.join(" "), passport: c.passport, position: c.rel, org: rec.org,
       delegation: rec.delegation, country: rec.country, role: c.role, nationality: rec.nationality,
-      arrFlight: rec.arrFlight, arrAt: rec.arrAt, arrAirport: own.arrAirport, depFlight: rec.depFlight, depAt: rec.depAt, pickup: rec.pickup, acts: rec.acts };
+      acts: rec.acts };
     const j = vips.findIndex((v) => v.regComp === key);
     if (j >= 0) vips[j] = { ...vips[j], ...data, updatedAt: now };
     else vips.push({ id: uid("VIP27"), status: "pending", phone: "", email: "", diet: "none", medical: "", notes: `ผู้ติดตามของ ${fullName(rec)} (${rec.id})`, createdAt: now, ...data });
@@ -547,6 +518,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (f && e.target.type !== "file") f.classList.remove("invalid");
     const g = e.target.closest(".group");
     if (g) g.querySelectorAll("[data-err].invalid").forEach((x) => x.classList.remove("invalid"));
+    if (e.target.name === "pdpa" && e.target.checked) setErr(form.querySelector('[data-err="pdpa"]'), false);
     saveDraft();
   });
   form.addEventListener("input", (e) => {

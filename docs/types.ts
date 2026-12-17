@@ -177,7 +177,7 @@ export interface Registration {
   room?: BreakoutRoomId | "";
   /** สิทธิ์งานที่ต้องได้รับเชิญ เจ้าหน้าที่เป็นผู้มอบ (เช่น reception, gala) · สิทธิ์เช็กอิน = acts ∪ invites */
   invites?: ActivityId[];
-  /** การเดินทางและที่พัก (ไม่บังคับ) */
+  /** การเดินทางและที่พัก: ฟอร์มลงทะเบียนไม่ถามแล้ว คงไว้สำหรับข้อมูลเดิม / เจ้าหน้าที่กรอก */
   travel?: TravelModeId | "";
   arrFlight?: string;
   /** "YYYY-MM-DDTHH:mm" เวลาท้องถิ่นกรุงเทพฯ */

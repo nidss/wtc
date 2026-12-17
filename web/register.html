@@ -31,8 +31,7 @@
         <li class="on"><button type="button" data-go="1"><span data-i18n="st2">ประเภทผู้เข้าร่วม</span></button></li>
         <li><button type="button" data-go="2"><span data-i18n="st1">ข้อมูลส่วนตัว</span></button></li>
         <li><button type="button" data-go="3"><span data-i18n="st3">กิจกรรมที่สนใจ</span></button></li>
-        <li><button type="button" data-go="4"><span data-i18n="st4t">การเดินทางและอาหาร</span></button></li>
-        <li><button type="button" data-go="5"><span data-i18n="st4">ยืนยันข้อมูล</span></button></li>
+        <li><button type="button" data-go="4"><span data-i18n="st4">ยืนยันข้อมูล</span></button></li>
       </ol>
       <div class="stepper-bar"><i id="stepper-bar"></i></div>
     </nav>
@@ -220,7 +219,35 @@
               <div class="field" data-err="vc"><span class="err" data-i18n="f.vcErr">กรุณากรอกชื่อ - นามสกุลผู้ติดตามให้ครบ</span></div>
             </div>
           </div>
+          <h3 class="form-sub" data-i18n="fs.diet">อาหาร</h3>
+          <div class="grid-2">
+          <div class="field">
+            <label for="f-diet" data-i18n="f.diet">ข้อจำกัดด้านอาหาร</label>
+            <select id="f-diet" name="diet"></select>
+          </div>
+          <div class="field" id="dietNote-field" hidden>
+            <label for="f-dietNote" class="req" data-i18n="f.dietNote">ระบุอาหารที่แพ้ / ข้อจำกัดเพิ่มเติม</label>
+            <input id="f-dietNote" name="dietNote">
+            <span class="err" data-i18n="err.req">กรุณากรอกข้อมูล</span>
+          </div>
+          <div class="field span-2">
+            <label for="f-medical" data-i18n="f.medical">ข้อมูลสุขภาพ / แพ้ยา / ความต้องการพิเศษ (ถ้ามี)</label>
+            <input id="f-medical" name="medical">
+          </div>
+          </div>
         </div>
+        <div id="companion-sec">
+        <h3 class="form-sub" data-i18n="fs.companion">ผู้ติดตาม / คู่สมรส</h3>
+        <div class="chips" id="c-companion"></div>
+        <div class="cond" id="cond-companion">
+          <div class="grid-2" style="margin-top:16px">
+            <div class="field"><label for="f-compName" class="req" data-i18n="f.compName">ชื่อ - นามสกุลผู้ติดตาม</label><input id="f-compName" name="compName"><span class="err" data-i18n="err.req">กรุณากรอกข้อมูล</span></div>
+            <div class="field"><label for="f-compRel" data-i18n="f.compRel">ความสัมพันธ์</label><input id="f-compRel" name="compRel" data-i18n-ph="f.compRelPh" placeholder="เช่น คู่สมรส ผู้ช่วย"></div>
+          </div>
+          <p class="hint" style="margin-top:8px" data-i18n="f.compHint">ผู้ติดตามที่ไม่ได้ลงทะเบียนเข้าร่วมงานเอง เจ้าหน้าที่จะแจ้งกิจกรรมที่ผู้ติดตามเข้าร่วมได้</p>
+        </div>
+        </div>
+
       </fieldset>
 
       <!-- STEP 3 -->
@@ -240,86 +267,19 @@
           </div>
         </div>
         <p class="alert alert-ok vip-note" data-i18n="f.vipActNote">คณะผู้แทน (VIP) เลือกงานเลี้ยงต้อนรับ (วันที่ 1) และงานเลี้ยงรับรอง Gala Dinner ได้ เจ้าหน้าที่จะยืนยันที่นั่งให้อีกครั้ง</p>
-        <p class="alert alert-info invite-note" data-i18n="f.inviteNote">งานเลี้ยงต้อนรับ (วันที่ 1) และงานเลี้ยงรับรอง Gala Dinner สำหรับผู้ได้รับเชิญเท่านั้น หากท่านได้รับสิทธิ์ จะแสดงบน E-Ticket และแจ้งทางอีเมล</p>
       </fieldset>
 
       <!-- STEP 4 -->
       <fieldset class="fs" data-step="4">
-        <h2 data-i18n="st4t">การเดินทางและอาหาร</h2>
-        <p class="hint" data-i18n="f.travelHint">ใช้วางแผนรับ-ส่งและอำนวยความสะดวก ข้อมูลไม่บังคับ ยกเว้นที่มีเครื่องหมาย *</p>
-
-        <h3 class="form-sub" data-i18n="fs.travel">การเดินทางและที่พัก</h3>
-        <div class="chips" id="c-travel"></div>
-        <div class="cond" id="cond-flight">
-          <div class="grid-2" style="margin-top:16px">
-            <div class="field"><label for="f-arrFlight" data-i18n="f.arrFlight">เที่ยวบินขาเข้า</label><input id="f-arrFlight" name="arrFlight" placeholder="TG 615" autocapitalize="characters"></div>
-            <div class="field"><label for="f-arrAt" data-i18n="f.arrAt">วัน-เวลาถึง (Arrival)</label><input id="f-arrAt" name="arrAt" type="datetime-local"></div>
-            <div class="field"><label for="f-depFlight" data-i18n="f.depFlight">เที่ยวบินขาออก</label><input id="f-depFlight" name="depFlight" placeholder="TG 614" autocapitalize="characters"></div>
-            <div class="field"><label for="f-depAt" data-i18n="f.depAt">วัน-เวลาออกเดินทาง (Departure)</label><input id="f-depAt" name="depAt" type="datetime-local"></div>
-          </div>
-        </div>
-        <div class="cond" id="cond-vip-travel">
-          <div class="grid-2" style="margin-top:16px">
+        <h2 data-i18n="st4">ยืนยันข้อมูล</h2>
+        <div class="review" id="review"></div>
+        <div class="grid-2" style="margin-top:22px">
             <div class="field">
-              <label for="f-arrAirport" data-i18n="f.arrAirport">ท่าอากาศยานที่เดินทางถึง</label>
-              <select id="f-arrAirport" name="arrAirport"></select>
-            </div>
-            <div class="field">
-              <span class="lbl" data-i18n="f.pickup">รถรับ-ส่งจากท่าอากาศยาน</span>
-              <div class="chips" id="c-pickup"></div>
-            </div>
-            <div class="field span-2">
-              <label for="f-medical" data-i18n="f.medical">ข้อมูลสุขภาพ / แพ้ยา / ความต้องการพิเศษ (ถ้ามี)</label>
-              <input id="f-medical" name="medical">
-            </div>
-          </div>
-        </div>
-        <div class="grid-2" style="margin-top:16px">
-          <div class="field">
-            <label for="f-hotel" data-i18n="f.hotel">ที่พักระหว่างงาน</label>
-            <select id="f-hotel" name="hotel"></select>
-          </div>
-          <div class="field" id="hotelOther-field" hidden>
-            <label for="f-hotelOther" data-i18n="f.hotelOther">ชื่อโรงแรม</label>
-            <input id="f-hotelOther" name="hotelOther">
-          </div>
-        </div>
-
-        <div id="companion-sec">
-        <h3 class="form-sub" data-i18n="fs.companion">ผู้ติดตาม / คู่สมรส</h3>
-        <div class="chips" id="c-companion"></div>
-        <div class="cond" id="cond-companion">
-          <div class="grid-2" style="margin-top:16px">
-            <div class="field"><label for="f-compName" class="req" data-i18n="f.compName">ชื่อ - นามสกุลผู้ติดตาม</label><input id="f-compName" name="compName"><span class="err" data-i18n="err.req">กรุณากรอกข้อมูล</span></div>
-            <div class="field"><label for="f-compRel" data-i18n="f.compRel">ความสัมพันธ์</label><input id="f-compRel" name="compRel" data-i18n-ph="f.compRelPh" placeholder="เช่น คู่สมรส ผู้ช่วย"></div>
-          </div>
-          <p class="hint" style="margin-top:8px" data-i18n="f.compHint">ผู้ติดตามที่ไม่ได้ลงทะเบียนเข้าร่วมงานเอง เจ้าหน้าที่จะแจ้งกิจกรรมที่ผู้ติดตามเข้าร่วมได้</p>
-        </div>
-        </div>
-
-        <h3 class="form-sub" data-i18n="fs.diet">อาหาร</h3>
-        <div class="grid-2">
-          <div class="field">
-            <label for="f-diet" data-i18n="f.diet">ข้อจำกัดด้านอาหาร</label>
-            <select id="f-diet" name="diet"></select>
-          </div>
-          <div class="field" id="dietNote-field" hidden>
-            <label for="f-dietNote" class="req" data-i18n="f.dietNote">ระบุอาหารที่แพ้ / ข้อจำกัดเพิ่มเติม</label>
-            <input id="f-dietNote" name="dietNote">
-            <span class="err" data-i18n="err.req">กรุณากรอกข้อมูล</span>
-          </div>
-          <div class="field">
             <label for="f-source" class="req" data-i18n="f.source">ทราบข่าวการจัดงานจากช่องทางใด</label>
             <select id="f-source" name="source" required></select>
             <span class="err" data-i18n="err.req">กรุณากรอกข้อมูล</span>
           </div>
         </div>
-      </fieldset>
-
-      <!-- STEP 5 -->
-      <fieldset class="fs" data-step="5">
-        <h2 data-i18n="st4">ยืนยันข้อมูล</h2>
-        <div class="review" id="review"></div>
         <div class="consent" style="margin-top:22px">
           <input type="checkbox" id="f-pdpa" name="pdpa">
           <label for="f-pdpa"><span data-i18n="f.pdpa">ข้าพเจ้ายินยอมให้กรมการค้าต่างประเทศเก็บรวบรวม ใช้ และเปิดเผยข้อมูลส่วนบุคคลตามวัตถุประสงค์ของการจัดงาน ตามพระราชบัญญัติคุ้มครองข้อมูลส่วนบุคคล พ.ศ. 2562</span>
