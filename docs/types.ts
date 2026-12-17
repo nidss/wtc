@@ -357,6 +357,8 @@ export interface VipDelegate {
   id: string;
   /** Registration.id เมื่อ VIP ลงทะเบียนเอง (ใช้ E-Ticket / QR เดียวกับระบบลงทะเบียน) */
   reg?: string;
+  /** ผู้ติดตามที่เจ้าหน้าที่เพิ่มในหน้า Admin: VipDelegate.id ของรายการหลัก */
+  companionOf?: string;
   /** ผู้ติดตามที่ VIP ระบุตอนลงทะเบียน: "WTC27-XXXXXX#ลำดับ" */
   regComp?: string;
   /** ต้องการรถรับจากท่าอากาศยาน */

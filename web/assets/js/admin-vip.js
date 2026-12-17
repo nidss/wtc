@@ -66,10 +66,41 @@ function buildVipForm() {
         : `<input id="vf-${name}" name="${name}" type="${type}" ${req ? "required" : ""}>`;
       return `<div class="field ${cls || ""}"><label for="vf-${name}" class="${req ? "req" : ""}">${esc(label)}</label>${input}</div>`;
     }).join("")}</div>`).join("");
-  const acts = `<h4 class="vip-sec">กิจกรรมที่เข้าร่วม</h4>
+  const comps = `<div id="vip-comp-sec"><h4 class="vip-sec">ผู้ติดตาม (เจ้าหน้าที่ติดตาม / คู่สมรส)</h4>
+    <p class="hint" style="margin:0 0 8px">ผู้ติดตามแต่ละคนบันทึกเป็นอีกรายการในตาราง (คณะ ประเทศ เที่ยวบิน และกิจกรรม ใช้ตามรายการหลัก) แล้วแก้ไขรถ ห้องพัก และผู้ช่วยรายคนได้ภายหลัง</p>
+    <div id="vf-comps" class="vc-list free"></div>
+    <button type="button" class="btn btn-ghost btn-sm" id="vf-comp-add">+ เพิ่มผู้ติดตาม</button></div>
+    <p class="alert alert-info" id="vip-comp-of" style="display:none;margin-top:16px"></p>`;
+  const acts = comps + `<h4 class="vip-sec">กิจกรรมที่เข้าร่วม</h4>
     <div class="chips">${ACTIVITIES.map((a) => `<label class="chip"><input type="checkbox" name="acts" value="${a.id}"><span>${esc(a.th)}</span></label>`).join("")}</div>
     <div class="field" style="margin-top:14px"><label for="vf-notes">หมายเหตุ</label><textarea id="vf-notes" name="notes" style="min-height:70px"></textarea></div>`;
   document.getElementById("vip-fields").innerHTML = body + acts;
+}
+
+/* ---------- ผู้ติดตามของ VIP (บันทึกเป็นรายการแยก ผูกกับรายการหลัก) ---------- */
+const COMP_ROLES = VIP_ROLES.filter((r) => r.id === "official" || r.id === "spouse");
+const isComp = (v) => !!(v.companionOf || v.regComp);
+function compsOf(v, list = Vips.all()) {
+  if (!v) return [];
+  return list.filter((x) => x.id !== v.id && (x.companionOf === v.id || (v.reg && (x.regComp || "").startsWith(v.reg + "#"))));
+}
+function principalOf(c, list = Vips.all()) {
+  if (c.companionOf) return list.find((x) => x.id === c.companionOf);
+  if (c.regComp) return list.find((x) => x.reg === c.regComp.split("#")[0]);
+  return null;
+}
+function compRow(c = {}) {
+  return `<div class="vc-row"><input type="hidden" name="vfc_id" value="${esc(c.id || "")}">
+    <div class="field"><label>ชื่อ - นามสกุล</label><input name="vfc_name" value="${esc([c.title, c.first, c.middle, c.last].filter(Boolean).join(" "))}"></div>
+    <div class="field"><label>ประเภท</label><select name="vfc_role">${COMP_ROLES.map((r) => `<option value="${r.id}" ${c.role === r.id ? "selected" : ""}>${esc(r.th)}</option>`).join("")}</select></div>
+    <div class="field"><label>ตำแหน่ง / ความสัมพันธ์</label><input name="vfc_pos" value="${esc(c.position || "")}"></div>
+    <div class="field"><label>เลขหนังสือเดินทาง</label><input name="vfc_passport" value="${esc(c.passport || "")}" autocomplete="off"></div>
+    <button type="button" class="vc-del" aria-label="ลบผู้ติดตาม" title="ลบผู้ติดตาม">&times;</button></div>`;
+}
+function readComps(form) {
+  const g = (k) => [...form.querySelectorAll(`[name="${k}"]`)].map((i) => i.value.trim());
+  const ids = g("vfc_id"), names = g("vfc_name"), roles = g("vfc_role"), pos = g("vfc_pos"), pp = g("vfc_passport");
+  return names.map((name, i) => ({ id: ids[i], name, role: roles[i], position: pos[i], passport: pp[i] })).filter((c) => c.name);
 }
 
 function openVip(id) {
@@ -78,6 +109,13 @@ function openVip(id) {
   const v = id ? Vips.all().find((x) => x.id === id) : null;
   form.dataset.id = v ? v.id : "";
   document.getElementById("vip-modal-title").textContent = v ? `แก้ไขข้อมูล ${v.id}` : "เพิ่มคณะผู้แทน (VIP)";
+  const comp = v && isComp(v);
+  const p = comp ? principalOf(v) : null;
+  document.getElementById("vip-comp-sec").style.display = comp ? "none" : "";
+  const of = document.getElementById("vip-comp-of");
+  of.style.display = comp ? "" : "none";
+  of.textContent = comp ? `รายการนี้เป็นผู้ติดตามของ ${p ? `${vipName(p)} (${p.id})` : "รายการหลักที่ถูกลบไปแล้ว"} · เพิ่ม / ลบผู้ติดตามได้ที่รายการหลัก` : "";
+  document.getElementById("vf-comps").innerHTML = comp ? "" : compsOf(v).map(compRow).join("");
   if (v) {
     VIP_FORM.forEach(([, fields]) => fields.forEach(([name]) => { form.elements[name].value = v[name] ?? ""; }));
     form.elements.notes.value = v.notes || "";
@@ -98,16 +136,44 @@ function saveVip(e) {
   VIP_FORM.forEach(([, fields]) => fields.forEach(([name]) => { rec[name] = form.elements[name].value.trim(); }));
   rec.notes = form.elements.notes.value.trim();
   rec.acts = [...form.querySelectorAll('[name="acts"]:checked')].map((c) => c.value);
-  const list = Vips.all();
+  let list = Vips.all();
   const now = new Date().toISOString();
   const i = list.findIndex((x) => x.id === form.dataset.id);
+  let main;
   if (i >= 0) {
     list[i] = { ...list[i], ...rec, updatedAt: now };
+    main = list[i];
     Store.log(`[VIP] แก้ไขข้อมูล ${list[i].id} ${vipName(list[i])} (${rec.delegation})`);
   } else {
-    const v = { id: uid("VIP27"), ...rec, createdAt: now };
-    list.push(v);
-    Store.log(`[VIP] เพิ่มคณะผู้แทน ${v.id} ${vipName(v)} (${rec.delegation})`);
+    main = { id: uid("VIP27"), ...rec, createdAt: now };
+    list.push(main);
+    Store.log(`[VIP] เพิ่มคณะผู้แทน ${main.id} ${vipName(main)} (${rec.delegation})`);
+  }
+  // ผู้ติดตาม: เพิ่ม / แก้ไข / ลบ ตามแถวในแบบฟอร์ม (เฉพาะรายการหลัก)
+  if (!isComp(main)) {
+    const rows = readComps(form);
+    const before = compsOf(main, list);
+    const shared = { delegation: main.delegation, country: main.country, org: main.org, nationality: main.nationality,
+      arrFlight: main.arrFlight, arrAt: main.arrAt, arrAirport: main.arrAirport, depFlight: main.depFlight, depAt: main.depAt, acts: main.acts };
+    rows.forEach((c) => {
+      const [first, ...rest] = c.name.split(/\s+/);
+      const data = { first, middle: "", last: rest.join(" "), title: "", role: c.role, position: c.position, passport: c.passport, ...shared };
+      const j = c.id ? list.findIndex((x) => x.id === c.id) : -1;
+      if (j >= 0) list[j] = { ...list[j], ...data, updatedAt: now };
+      else {
+        const nc = { id: uid("VIP27"), status: main.status || "pending", companionOf: main.id, gender: "", dob: "", phone: "", email: "", diet: "none", lang: "", medical: "",
+          carPlate: "", carType: "", driver: "", driverPhone: "", hotel: "", roomType: "", roomNo: "", confNo: "", checkIn: "", checkOut: "",
+          asstName: "", asstPhone: "", asstEmail: "", asstLang: "", notes: `ผู้ติดตามของ ${vipName(main)} (${main.id})`, createdAt: now, ...data };
+        list.push(nc);
+        Store.log(`[VIP] เพิ่มผู้ติดตาม ${nc.id} ${c.name} ของ ${main.id}`);
+      }
+    });
+    const keep = new Set(rows.map((c) => c.id).filter(Boolean));
+    const gone = before.filter((c) => !keep.has(c.id));
+    if (gone.length) {
+      list = list.filter((x) => !gone.some((g) => g.id === x.id));
+      gone.forEach((g) => Store.log(`[VIP] ลบผู้ติดตาม ${g.id} ${vipName(g)} ของ ${main.id}`));
+    }
   }
   Vips.save(list);
   closeVip();
@@ -117,19 +183,28 @@ function saveVip(e) {
 function deleteVip(id) {
   const list = Vips.all();
   const v = list.find((x) => x.id === id);
-  if (!v || !confirm(`ลบข้อมูล ${vipName(v)} (${v.id})?`)) return;
-  Vips.save(list.filter((x) => x.id !== id));
-  Store.log(`[VIP] ลบข้อมูล ${v.id} ${vipName(v)}`);
+  if (!v) return;
+  const cs = isComp(v) ? [] : compsOf(v, list);
+  if (!confirm(`ลบข้อมูล ${vipName(v)} (${v.id})${cs.length ? ` พร้อมผู้ติดตาม ${cs.length} คน` : ""}?`)) return;
+  const drop = new Set([v.id, ...cs.map((c) => c.id)]);
+  Vips.save(list.filter((x) => !drop.has(x.id)));
+  Store.log(`[VIP] ลบข้อมูล ${v.id} ${vipName(v)}${cs.length ? ` และผู้ติดตาม ${cs.length} คน` : ""}`);
   renderVip();
 }
 
 function filteredVips() {
+  const all = Vips.all();
   const q = document.getElementById("vip-q").value.trim().toLowerCase();
   const c = document.getElementById("vip-country").value;
   const s = document.getElementById("vip-status").value;
-  return Vips.all().filter((v) => (!c || v.country === c) && (!s || v.status === s) &&
+  return all.filter((v) => (!c || v.country === c) && (!s || v.status === s) &&
     (!q || [v.id, vipName(v), v.delegation, v.org, v.position, v.passport, v.carPlate, v.driver, v.hotel, v.roomNo, v.asstName, v.arrFlight].join(" ").toLowerCase().includes(q)))
-    .sort((a, b) => (a.delegation || "").localeCompare(b.delegation || "") || (a.role === "head" ? -1 : b.role === "head" ? 1 : 0));
+    .sort((a, b) => {
+      // ผู้ติดตามเรียงต่อจากรายการหลักของตน
+      const pa = (isComp(a) && principalOf(a, all)) || a, pb = (isComp(b) && principalOf(b, all)) || b;
+      return (pa.delegation || "").localeCompare(pb.delegation || "") || ((pa.role === "head" ? 0 : 1) - (pb.role === "head" ? 0 : 1))
+        || pa.id.localeCompare(pb.id) || (isComp(a) - isComp(b));
+    });
 }
 
 function renderVip() {
@@ -154,8 +229,8 @@ function renderVip() {
   document.getElementById("vip-body").innerHTML = list.map((v) => {
     const st = vipStatus(v.status);
     return `<tr>
-    <td><b>${esc(v.id)}</b><br><span class="badge ${st.cls}">${esc(st.th)}</span>${v.reg ? `<br><span class="badge self" title="ลงทะเบียนเองผ่านหน้าเว็บ">ลงทะเบียนเอง · ${esc(v.reg)}</span>` : v.regComp ? `<br><span class="badge self" title="ผู้ติดตามที่ระบุตอนลงทะเบียน">ผู้ติดตามของ ${esc(v.regComp.split("#")[0])}</span>` : ""}</td>
-    <td><b>${esc(vipName(v))}</b><br><small class="hint">${esc(v.position)} · ${esc(v.org)}</small>${v.passport ? `<br><small class="hint">Passport ${esc(v.passport)}</small>` : ""}</td>
+    <td><b>${esc(v.id)}</b><br><span class="badge ${st.cls}">${esc(st.th)}</span>${v.reg ? `<br><span class="badge self" title="ลงทะเบียนเองผ่านหน้าเว็บ">ลงทะเบียนเอง · ${esc(v.reg)}</span>` : v.regComp ? `<br><span class="badge self" title="ผู้ติดตามที่ระบุตอนลงทะเบียน">ลงทะเบียนเอง · ${esc(v.regComp.split("#")[0])}</span>` : ""}</td>
+    <td><b>${esc(vipName(v))}</b>${isComp(v) ? (() => { const p = principalOf(v, all); return `<br><span class="badge g">ผู้ติดตามของ ${esc(p ? vipName(p) : "-")}</span>`; })() : compsOf(v, all).length ? `<br><span class="badge">ผู้ติดตาม ${compsOf(v, all).length} คน</span>` : ""}<br><small class="hint">${esc(v.position)} · ${esc(v.org)}</small>${v.passport ? `<br><small class="hint">Passport ${esc(v.passport)}</small>` : ""}</td>
     <td>${esc(v.delegation)}<br><small class="hint">${esc(v.country)} · ${esc(optLabel(VIP_ROLES.find((r) => r.id === v.role) || ""))}</small></td>
     <td>${v.arrFlight ? `${esc(v.arrFlight)}<br><small class="hint">${esc(dt(v.arrAt))} ${esc((v.arrAirport || "").split(" ")[0])}</small>` : "-"}${v.pickup === "yes" ? `<br><small class="hint">ต้องการรถรับ</small>` : ""}</td>
     <td>${v.carPlate ? `<b class="plate">${esc(v.carPlate)}</b><br><small class="hint">${esc(v.driver)} ${esc(v.driverPhone)}</small>` : miss}</td>
@@ -175,14 +250,14 @@ function vipExport() {
     "เที่ยวบินขาเข้า", "เวลาถึง", "ท่าอากาศยาน", "เที่ยวบินขาออก", "เวลาออก",
     "ทะเบียนรถ", "ประเภทรถ", "พนักงานขับรถ", "โทร.คนขับ",
     "โรงแรม", "ประเภทห้อง", "เลขห้อง", "เลขยืนยันการจอง", "เช็กอิน", "เช็กเอาต์",
-    "ผู้ช่วยส่วนตัว", "โทร.ผู้ช่วย", "อีเมลผู้ช่วย", "ภาษาผู้ช่วย", "กิจกรรม", "หมายเหตุ", "รหัสลงทะเบียน (ลงทะเบียนเอง)", "รถรับจากสนามบิน", "สร้างเมื่อ", "แก้ไขล่าสุด"];
+    "ผู้ช่วยส่วนตัว", "โทร.ผู้ช่วย", "อีเมลผู้ช่วย", "ภาษาผู้ช่วย", "กิจกรรม", "หมายเหตุ", "รหัสลงทะเบียน (ลงทะเบียนเอง)", "ผู้ติดตามของ", "รถรับจากสนามบิน", "สร้างเมื่อ", "แก้ไขล่าสุด"];
   const rows = filteredVips().map((v) => [v.id, vipStatus(v.status).th, v.delegation, v.country, optLabel(VIP_ROLES.find((r) => r.id === v.role) || ""),
     v.title, v.first, v.middle, v.last, v.gender, v.dob, v.nationality, v.passport, v.position, v.org, v.phone, v.email,
     optLabel(VIP_DIETS.find((d) => d.id === v.diet) || ""), v.lang, v.medical,
     v.arrFlight, dt(v.arrAt), v.arrAirport, v.depFlight, dt(v.depAt),
     v.carPlate, v.carType, v.driver, v.driverPhone,
     v.hotel, v.roomType, v.roomNo, v.confNo, v.checkIn, v.checkOut,
-    v.asstName, v.asstPhone, v.asstEmail, v.asstLang, LS(ACTIVITIES, v.acts), v.notes, v.reg || v.regComp || "", v.pickup === "yes" ? "ต้องการ" : v.pickup === "no" ? "ไม่ต้องการ" : "", v.createdAt, v.updatedAt || ""]);
+    v.asstName, v.asstPhone, v.asstEmail, v.asstLang, LS(ACTIVITIES, v.acts), v.notes, v.reg || v.regComp || "", isComp(v) ? (() => { const p = principalOf(v); return p ? `${vipName(p)} (${p.id})` : ""; })() : "", v.pickup === "yes" ? "ต้องการ" : v.pickup === "no" ? "ไม่ต้องการ" : "", v.createdAt, v.updatedAt || ""]);
   return { name: "WTC2027_VIP_Delegations", head, rows };
 }
 
@@ -227,6 +302,16 @@ document.addEventListener("DOMContentLoaded", () => {
   buildVipForm();
   document.getElementById("vip-status").innerHTML = `<option value="">ทุกสถานะ</option>` + VIP_STATUS.map((s) => `<option value="${s.id}">${s.th}</option>`).join("");
   document.getElementById("vip-add").addEventListener("click", () => openVip());
+  document.getElementById("vip-fields").addEventListener("click", (e) => {
+    if (e.target.closest("#vf-comp-add")) {
+      const box = document.getElementById("vf-comps");
+      if (box.children.length >= 10) return;
+      box.insertAdjacentHTML("beforeend", compRow({ role: "official" }));
+      box.lastElementChild.querySelector('[name="vfc_name"]').focus();
+    }
+    const del = e.target.closest(".vc-del");
+    if (del) del.closest(".vc-row").remove();
+  });
   document.getElementById("vip-form").addEventListener("submit", saveVip);
   document.querySelectorAll("[data-vclose]").forEach((b) => b.addEventListener("click", closeVip));
   document.getElementById("vip-modal").addEventListener("click", (e) => { if (e.target.id === "vip-modal") closeVip(); });
