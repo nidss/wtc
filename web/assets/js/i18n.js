@@ -14,7 +14,7 @@ window.I18N = {
     "foot.tel": "Tel.", "foot.fax": "Fax", "foot.rights": "All rights reserved", "foot.proto": "Prototype website for presentation purposes",
 
     "hero.sub": "Thai tapioca, driven by innovation, creating value for the world",
-    "hero.date": "14 – 16 March 2027 · 3 Days",
+    "hero.date": "14 - 16 March 2027",
     "hero.venue": "BANGKOK, THAILAND",
     "btn.register": "Register Now", "btn.bn": "Business Networking",
     "cd.days": "Days", "cd.hours": "Hours", "cd.mins": "Minutes", "cd.secs": "Seconds",
@@ -130,7 +130,7 @@ window.I18N = {
     "foot.tel": "电话", "foot.fax": "传真", "foot.rights": "版权所有", "foot.proto": "演示用原型网站",
 
     "hero.sub": "泰国木薯 以创新驱动 为世界创造价值",
-    "hero.date": "2027 年 3 月 14 日至 16 日 · 为期 3 天",
+    "hero.date": "2027 年 3 月 14 日 - 16 日",
     "hero.venue": "泰国 · 曼谷",
     "btn.register": "立即注册", "btn.bn": "商务对接",
     "cd.days": "天", "cd.hours": "小时", "cd.mins": "分钟", "cd.secs": "秒",
