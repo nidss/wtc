@@ -115,7 +115,7 @@
    - ถ้าเลือก `breakout` ต้องเลือก `room` (A–D) ห้องเต็มเมื่อถึง `BreakoutRoom.cap` ต้องตรวจซ้ำที่ server
    - กิจกรรมที่ `vip: true` (`reception`, `gala`) แสดงและรับลงทะเบียนเฉพาะ `type = "vip"` · ประเภทอื่นเจ้าหน้าที่มอบสิทธิ์ผ่าน `invites` · server ต้องตัด `reception` / `gala` ออกจาก `acts` ของประเภทอื่น
    - Field Trip เต็มเมื่อจำนวนคนเลือก `fieldtrip` ถึง `config.fieldTripQuota` ต้องตรวจซ้ำที่ server
-4. **ขั้น 4 ยืนยัน:** ต้องเลือก `source` และ `pdpa` ต้องเป็น `true` ก่อนบันทึก · หน้าสรุปแบ่งตามขั้น กด "แก้ไข" กลับไปขั้นนั้นได้
+4. **ขั้น 4 ยืนยัน:** `pdpa` ต้องเป็น `true` ก่อนบันทึก · หน้าสรุปแบ่งตามขั้น กด "แก้ไข" กลับไปขั้นนั้นได้
    - เมนูขั้นตอนด้านบนกดได้เฉพาะขั้นที่ไปถึงแล้ว ไปข้างหน้าต้องผ่านการตรวจของทุกขั้นก่อนหน้า
    - ร่างฟอร์มบันทึกอัตโนมัติที่ `wtc27_draft` (เก็บ 14 วัน) ล้างเมื่อบันทึกสำเร็จ
 5. **อีเมลซ้ำ:** อีเมลหนึ่งลงทะเบียนได้ครั้งเดียว ตรวจแบบไม่สนตัวพิมพ์ใหญ่เล็ก
@@ -338,7 +338,6 @@ export const RegistrationSchema = z.object({
   downstream: z.array(z.string()).default([]),
   acts: z.array(z.enum(["opening", "exhibition", "breakout", "networking", "fieldtrip"])).min(1),
   diet: z.enum(["none", "halal", "veg", "vegan", "allergy"]).default("none"),
-  source: z.string().min(1),
   pdpa: z.literal(true),
 }).superRefine((d, ctx) => {
   if (biz.includes(d.type) && !d.role.length) ctx.addIssue({ code: "custom", path: ["role"], message: "required" });

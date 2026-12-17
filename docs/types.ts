@@ -209,7 +209,8 @@ export interface Registration {
   files?: { id: string; kind: "profile" | "slides"; name: string; size: number }[];
   /** จำนวนครั้งที่พิมพ์บัตรหน้างาน */
   badgePrints?: number;
-  source: SourceId | "";
+  /** ช่องทางที่ทราบข่าว: ฟอร์มไม่ถามแล้ว คงไว้สำหรับข้อมูลเดิม */
+  source?: SourceId | "";
   /** ยินยอมตาม PDPA ต้องเป็น true จึงบันทึกได้ */
   pdpa: boolean;
   createdAt: ISODateTime;

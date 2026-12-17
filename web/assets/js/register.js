@@ -71,7 +71,6 @@ function buildOptions() {
   $("f-country").innerHTML = optionHTML(COUNTRIES.map((c) => ({ id: c, th: c })));
   $("f-app").innerHTML = `<option value="">-</option>` + CONTACT_APPS.map((a) => `<option>${a}</option>`).join("");
   $("f-diet").innerHTML = optionHTML(DIETS, false);
-  $("f-source").innerHTML = optionHTML(SOURCES);
   $("f-session").innerHTML = optionHTML(SESSIONS);
   $("c-type").innerHTML = PARTICIPANT_TYPES.map((o) => `<label class="type-opt"><input type="radio" name="type" value="${o.id}">
     <span><b>${esc(tr(o))}</b><small>${esc(tr(TYPE_DESC[o.id] || { th: "" }))}</small></span></label>`).join("");
@@ -128,7 +127,7 @@ function collectVc() {
 }
 
 /* ---------- อ่าน / เติมค่า ---------- */
-const TEXT_KEYS = ["title", "first", "middle", "last", "position", "org", "country", "phone", "email", "app", "appid", "diet", "dietNote", "source",
+const TEXT_KEYS = ["title", "first", "middle", "last", "position", "org", "country", "phone", "email", "app", "appid", "diet", "dietNote",
   "companyDesc", "website", "talk", "session", "bio", "compName", "compRel",
   "delegation", "vipRole", "nationality", "passport", "medical"];
 const VIP_ACTS = ACTIVITIES.filter((a) => a.vip).map((a) => a.id);
@@ -256,7 +255,7 @@ function validate(s) {
     pick("acts", !d.acts.length);
     pick("room", d.acts.includes("breakout") && !d.room);
   }
-  if (s === 4) { req("source"); pick("pdpa", !d.pdpa); }
+  if (s === 4) pick("pdpa", !d.pdpa);
   if (!ok) {
     const first = form.querySelector(`.fs[data-step="${s}"] .invalid`);
     if (first) first.scrollIntoView({ behavior: "smooth", block: "center" });
