@@ -1,21 +1,23 @@
 /* =========================================================
    WTC 2027 - หน้าแรก
    ========================================================= */
-let activeDay = PUBLIC_AGENDA[0].day;
+let activeDay = HOME_AGENDA[0].day;
 let activeBooth = null;
 
-/* การ์ดกว้าง 2 ช่อง ให้ 5 กิจกรรมสาธารณะเต็มกริด 4 คอลัมน์พอดี */
-const ACT_WIDE = ["networking", "fieldtrip"];
+/* การ์ดกว้าง 2 ช่อง (พิธีเปิด + ศึกษาดูงาน) ให้ 6 กิจกรรมเต็มกริด 4 คอลัมน์พอดี 2 แถว */
+const ACT_WIDE = ["fieldtrip"];
+const INVITE_LBL = { th: "เฉพาะผู้ได้รับเชิญ", en: "By invitation", zh: "仅限受邀嘉宾" };
 
 function renderActs() {
   const dayLbl = { th: "วันที่", en: "Day", zh: "第" };
   const dayEnd = { th: "", en: "", zh: "天" };
   const paxLbl = { th: "ผู้เข้าร่วมไม่น้อยกว่า", en: "Participants:", zh: "参与人数不少于" };
   const paxEnd = { th: " คน", en: "+", zh: " 人" };
-  document.getElementById("acts").innerHTML = PUBLIC_ACTS.map((a) => `
+  document.getElementById("acts").innerHTML = HOME_ACTS.map((a) => `
     <article class="act reveal in ${a.wide || ACT_WIDE.includes(a.id) ? "wide" : ""}">
       <div class="act-icon">${icon(a.icon)}</div>
       <div class="day">${tr(dayLbl)} ${a.day}${tr(dayEnd)} · ${dayDate(a.day)}</div>
+      ${a.vip ? `<span class="act-invite">${tr(INVITE_LBL)}</span>` : ""}
       <h3>${tr(a)}</h3>
       <p>${tr(a.desc)}</p>
       <div class="pax">${tr(paxLbl)} ${a.pax}${tr(paxEnd)}</div>
@@ -24,19 +26,19 @@ function renderActs() {
 
 function renderAgenda() {
   const tabs = document.getElementById("agenda-tabs");
-  tabs.innerHTML = PUBLIC_AGENDA.map((d) => `
+  tabs.innerHTML = HOME_AGENDA.map((d) => `
     <button class="tab ${d.day === activeDay ? "on" : ""}" role="tab" aria-selected="${d.day === activeDay}" data-day="${d.day}">
       <b>${tr(d.title)}</b><small>${dayDate(d.day, true)} · ${tr(d.sub)}</small>
     </button>`).join("");
   tabs.querySelectorAll(".tab").forEach((b) => b.addEventListener("click", () => { activeDay = +b.dataset.day; renderAgenda(); }));
 
-  document.getElementById("agenda-panels").innerHTML = PUBLIC_AGENDA.map((d) => `
+  document.getElementById("agenda-panels").innerHTML = HOME_AGENDA.map((d) => `
     <div class="timeline day-panel ${d.day === activeDay ? "on" : ""}" data-title="${esc(tr(d.title))} - ${esc(tr(d.sub))}">
       ${VENUES[d.day] ? `<div class="tl-venue"><span aria-hidden="true">📅</span> ${esc(dayDate(d.day, true))} <span aria-hidden="true">📍</span> ${esc(tr(VENUES[d.day]))}</div>` : ""}
       ${d.items.map((it) => `
         <div class="tl-item">
           <div class="tl-time">${it.time === "All day" ? tr({ th: "ตลอดวัน", en: "All day", zh: "全天" }) : it.time}</div>
-          <div><h4>${tr(it.t)}</h4>${/breakout/i.test((it.t && it.t.en) || "")
+          <div><h4>${tr(it.t)}${d.vip && it.tag === "event" ? ` <span class="tl-invite">${tr(INVITE_LBL)}</span>` : ""}</h4>${/breakout/i.test((it.t && it.t.en) || "")
             ? `<div class="tl-rooms">${BREAKOUTS.map((r) => `<span><i>${r.id}</i>${esc(tr(r.t))}</span>`).join("")}</div>`
             : tr(it.d) ? `<p>${tr(it.d)}</p>` : ""}</div>
           <span class="tl-tag ${it.tag === "event" || it.tag === "bn" ? "gold" : ""}">${tr(AGENDA_TAGS[it.tag])}</span>

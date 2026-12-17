@@ -29,8 +29,8 @@ window.I18N = {
     "obj3.t": "Build Partnerships", "obj3.d": "Connect importers from every region of the world with Thai producers and exporters.",
     "obj4.t": "Share Knowledge", "obj4.d": "A platform for government, industry and academia to exchange information and negotiate trade.",
 
-    "act.kicker": "Highlights", "act.title": "5 Highlights over 2 Days",
-    "act.lead": "From the opening and a world-class seminar to a full value-chain exhibition, business matching and an on-site field trip.",
+    "act.kicker": "Highlights", "act.title": "6 Highlights over 3 Days",
+    "act.lead": "From the welcome reception, the opening and a world-class seminar to a full value-chain exhibition, business matching and an on-site field trip.",
     "agenda.kicker": "Agenda", "agenda.title": "Programme",
     "agenda.note": "* Preliminary programme, subject to change. Speakers and seminar topics will be announced later.",
     "btn.pdf": "Download PDF",
@@ -140,8 +140,8 @@ window.I18N = {
     "obj3.t": "建立合作网络", "obj3.d": "连接全球各地进口商与泰国生产商和出口商。",
     "obj4.t": "交流知识", "obj4.d": "为政府、企业和学术界提供信息交流与贸易洽谈的平台。",
 
-    "act.kicker": "活动亮点", "act.title": "2 天 5 大亮点活动",
-    "act.lead": "从开幕式、国际研讨会、全产业链展览、商务对接，到实地考察。",
+    "act.kicker": "活动亮点", "act.title": "3 天 6 大亮点活动",
+    "act.lead": "从欢迎招待会、开幕式、国际研讨会、全产业链展览、商务对接，到实地考察。",
     "agenda.kicker": "日程", "agenda.title": "大会日程",
     "agenda.note": "* 初步日程，可能有所调整。演讲嘉宾及研讨主题将另行公布。",
     "btn.pdf": "下载 PDF",

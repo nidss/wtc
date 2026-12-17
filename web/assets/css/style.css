@@ -306,6 +306,9 @@ html[lang="th"] .hero-venue, html[lang="zh"] .hero-venue { font-family: var(--fo
 .act .day { font-size: .78rem; color: var(--gold-300); letter-spacing: .1em; text-transform: uppercase; font-family: var(--font-th); }
 .act h3 { font-size: 1.15rem; margin: 4px 0 8px; }
 .act p { color: #c3cff5; font-size: .93rem; margin: 0 0 12px; }
+.act-invite, .tl-invite { display: inline-block; font-size: .72rem; font-weight: 600; padding: 2px 10px; border-radius: 999px; background: rgba(220, 184, 102, .16); border: 1px solid rgba(220, 184, 102, .5); color: var(--gold-200); letter-spacing: 0; vertical-align: middle; }
+.act-invite { margin-top: 6px; }
+.tl-invite { background: rgba(201, 162, 74, .14); color: #8a6a1e; margin-left: 6px; }
 .act .pax { font-size: .82rem; color: var(--gold-200); border-top: 1px dashed rgba(220, 184, 102, .35); padding-top: 10px; }
 @media (max-width: 1000px) { .acts { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 560px) { .acts { grid-template-columns: 1fr; } .act.wide { grid-column: auto; } }
@@ -472,7 +475,10 @@ html[lang="th"] .hero-venue, html[lang="zh"] .hero-venue { font-family: var(--fo
 .span-2 { grid-column: span 2; }
 .field[hidden] { display: none; }
 /* ชื่อ: 2 แถว แถวละ 2 ช่อง (คำนำหน้า | ชื่อ) และ (ชื่อกลาง | นามสกุล) */
-.grid-name { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 20px; }
+/* ชื่อ - นามสกุล: 4 ช่องในแถวเดียว (desktop) ช่องคำนำหน้ากว้างพอดีกับตัวเลือกที่ยาวที่สุด */
+.grid-name { display: grid; grid-template-columns: max-content 1fr 1fr 1fr; gap: 18px 16px; }
+.grid-name select { width: auto; min-width: 0; }
+@media (max-width: 900px) { .grid-name { grid-template-columns: max-content 1fr; } }
 /* หัวข้อย่อยในฟอร์ม */
 .card .form-sub {
   display: flex; letter-spacing: 0; align-items: center; gap: 12px; margin: 36px 0 16px;
