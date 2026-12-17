@@ -28,7 +28,7 @@ export type ISODate = string;
 
 /* ---------- ค่าคงที่และรหัส ---------- */
 
-export type ParticipantTypeId = "th_biz" | "intl_biz" | "research" | "speaker" | "farmer" | "gov" | "media" | "public";
+export type ParticipantTypeId = "th_biz" | "intl_biz" | "research" | "speaker" | "vip" | "farmer" | "gov" | "media" | "public";
 export type BizRoleId = "producer" | "importer" | "exporter" | "trader" | "processor";
 export type MarketStatusId = "existing" | "new";
 export type BreakoutRoomId = "A" | "B" | "C" | "D";
@@ -190,6 +190,15 @@ export interface Registration {
   companion?: "yes" | "no";
   compName?: string;
   compRel?: string;
+  /** คณะผู้แทนต่างประเทศ (type = "vip") ลงทะเบียนเอง: บันทึกคู่กับ VipDelegate (VipDelegate.reg = Registration.id) */
+  delegation?: string;
+  vipRole?: VipRoleId | "";
+  nationality?: string;
+  /** เลขหนังสือเดินทาง: ต้องเข้ารหัสและจำกัดสิทธิ์ผู้ดู */
+  passport?: string;
+  arrAirport?: "BKK" | "DMK" | "other" | "";
+  pickup?: "yes" | "no" | "";
+  medical?: string;
   diet: DietId;
   /** รายละเอียดเมื่อ diet เป็น allergy หรือ other (บังคับกรอก) */
   dietNote?: string;
@@ -339,10 +348,16 @@ export interface MeetingRequest {
 export type VipRoleId = "head" | "member" | "official" | "spouse";
 export type VipStatusId = "pending" | "confirmed" | "arrived";
 
-/** samples/vip-delegates.json - เจ้าหน้าที่บันทึกในหลังบ้านเท่านั้น */
+/** samples/vip-delegates.json - เจ้าหน้าที่เพิ่มในหลังบ้าน หรือ VIP ลงทะเบียนเองผ่านหน้าเว็บ (มี reg) */
 export interface VipDelegate {
   /** "VIP27-XXXXXX" */
   id: string;
+  /** Registration.id เมื่อ VIP ลงทะเบียนเอง (ใช้ E-Ticket / QR เดียวกับระบบลงทะเบียน) */
+  reg?: string;
+  /** ต้องการรถรับจากท่าอากาศยาน */
+  pickup?: "yes" | "no" | "";
+  /** ที่พักที่ VIP แจ้งไว้ตอนลงทะเบียน */
+  hotelPref?: string;
   status: VipStatusId;
   title: string;
   first: string;

@@ -25,6 +25,12 @@
       "zh": "演讲嘉宾"
     },
     {
+      "id": "vip",
+      "th": "คณะผู้แทนต่างประเทศ (VIP)",
+      "en": "Official Delegation (VIP)",
+      "zh": "外国代表团（VIP）"
+    },
+    {
       "id": "farmer",
       "th": "เกษตรกร",
       "en": "Farmer",
@@ -489,19 +495,61 @@
   "vipRoles": [
     {
       "id": "head",
-      "th": "หัวหน้าคณะ"
+      "th": "หัวหน้าคณะ",
+      "en": "Head of delegation",
+      "zh": "代表团团长"
     },
     {
       "id": "member",
-      "th": "สมาชิกคณะ"
+      "th": "สมาชิกคณะ",
+      "en": "Delegation member",
+      "zh": "代表团成员"
     },
     {
       "id": "official",
-      "th": "เจ้าหน้าที่ติดตาม"
+      "th": "เจ้าหน้าที่ติดตาม",
+      "en": "Accompanying official",
+      "zh": "随行官员"
     },
     {
       "id": "spouse",
-      "th": "คู่สมรส / ผู้ติดตาม"
+      "th": "คู่สมรส / ผู้ติดตาม",
+      "en": "Spouse / companion",
+      "zh": "配偶 / 随行人员"
+    }
+  ],
+  "airports": [
+    {
+      "id": "BKK",
+      "th": "BKK - สุวรรณภูมิ",
+      "en": "BKK - Suvarnabhumi",
+      "zh": "BKK - 素万那普"
+    },
+    {
+      "id": "DMK",
+      "th": "DMK - ดอนเมือง",
+      "en": "DMK - Don Mueang",
+      "zh": "DMK - 廊曼"
+    },
+    {
+      "id": "other",
+      "th": "อื่น ๆ",
+      "en": "Other",
+      "zh": "其他"
+    }
+  ],
+  "pickup": [
+    {
+      "id": "yes",
+      "th": "ต้องการรถรับ-ส่งจากท่าอากาศยาน",
+      "en": "Airport pick-up required",
+      "zh": "需要机场接送"
+    },
+    {
+      "id": "no",
+      "th": "ไม่ต้องการ (เดินทางเอง)",
+      "en": "Not required",
+      "zh": "不需要"
     }
   ],
   "vipDiets": [

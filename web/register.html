@@ -186,6 +186,32 @@
             </div>
           </div>
         </div>
+        <div class="cond" id="cond-vip">
+          <h3 class="form-sub" data-i18n="fs.vip">ข้อมูลคณะผู้แทน (VIP)</h3>
+          <p class="hint" data-i18n="f.vipHint">เจ้าหน้าที่จะติดต่อยืนยันสิทธิ์ และจัดผู้ช่วยส่วนตัว (Liaison Officer) รถรับ-ส่ง และที่พักให้ภายหลังทางอีเมล</p>
+          <div class="grid-2" style="margin-top:14px">
+            <div class="field">
+              <label for="f-delegation" class="req" data-i18n="f.delegation">ชื่อคณะผู้แทน</label>
+              <input id="f-delegation" name="delegation" data-i18n-ph="f.delegationPh" placeholder="เช่น Ministry of Commerce Delegation">
+              <span class="err" data-i18n="err.req">กรุณากรอกข้อมูล</span>
+            </div>
+            <div class="field">
+              <label for="f-vipRole" class="req" data-i18n="f.vipRole">บทบาทในคณะ</label>
+              <select id="f-vipRole" name="vipRole"></select>
+              <span class="err" data-i18n="err.req">กรุณากรอกข้อมูล</span>
+            </div>
+            <div class="field">
+              <label for="f-nationality" data-i18n="f.nationality">สัญชาติ</label>
+              <input id="f-nationality" name="nationality">
+            </div>
+            <div class="field">
+              <label for="f-passport" class="req" data-i18n="f.passport">เลขหนังสือเดินทาง</label>
+              <input id="f-passport" name="passport" autocapitalize="characters" autocomplete="off">
+              <span class="err" data-i18n="err.req">กรุณากรอกข้อมูล</span>
+              <span class="hint" data-i18n="f.passportHint">ใช้ประสานงานช่องทางพิเศษที่ท่าอากาศยานเท่านั้น</span>
+            </div>
+          </div>
+        </div>
       </fieldset>
 
       <!-- STEP 3 -->
@@ -204,6 +230,7 @@
             <div class="field" data-err="room"><span class="err" data-i18n="err.room">กรุณาเลือกห้องประชุมกลุ่มย่อย</span></div>
           </div>
         </div>
+        <p class="alert alert-ok vip-note" data-i18n="f.vipActNote">คณะผู้แทน (VIP) เลือกงานเลี้ยงต้อนรับ (วันที่ 1) และงานเลี้ยงรับรอง Gala Dinner ได้ เจ้าหน้าที่จะยืนยันที่นั่งให้อีกครั้ง</p>
         <p class="alert alert-info invite-note" data-i18n="f.inviteNote">งานเลี้ยงต้อนรับ (วันที่ 1) และงานเลี้ยงรับรอง Gala Dinner สำหรับผู้ได้รับเชิญเท่านั้น หากท่านได้รับสิทธิ์ จะแสดงบน E-Ticket และแจ้งทางอีเมล</p>
       </fieldset>
 
@@ -220,6 +247,22 @@
             <div class="field"><label for="f-arrAt" data-i18n="f.arrAt">วัน-เวลาถึง (Arrival)</label><input id="f-arrAt" name="arrAt" type="datetime-local"></div>
             <div class="field"><label for="f-depFlight" data-i18n="f.depFlight">เที่ยวบินขาออก</label><input id="f-depFlight" name="depFlight" placeholder="TG 614" autocapitalize="characters"></div>
             <div class="field"><label for="f-depAt" data-i18n="f.depAt">วัน-เวลาออกเดินทาง (Departure)</label><input id="f-depAt" name="depAt" type="datetime-local"></div>
+          </div>
+        </div>
+        <div class="cond" id="cond-vip-travel">
+          <div class="grid-2" style="margin-top:16px">
+            <div class="field">
+              <label for="f-arrAirport" data-i18n="f.arrAirport">ท่าอากาศยานที่เดินทางถึง</label>
+              <select id="f-arrAirport" name="arrAirport"></select>
+            </div>
+            <div class="field">
+              <span class="lbl" data-i18n="f.pickup">รถรับ-ส่งจากท่าอากาศยาน</span>
+              <div class="chips" id="c-pickup"></div>
+            </div>
+            <div class="field span-2">
+              <label for="f-medical" data-i18n="f.medical">ข้อมูลสุขภาพ / แพ้ยา / ความต้องการพิเศษ (ถ้ามี)</label>
+              <input id="f-medical" name="medical">
+            </div>
           </div>
         </div>
         <div class="grid-2" style="margin-top:16px">

@@ -69,13 +69,18 @@ function buildOptions() {
   $("c-downstream").innerHTML = chipHTML("downstream", DOWNSTREAM);
   $("c-travel").innerHTML = chipHTML("travel", TRAVEL_MODES, "radio");
   $("c-companion").innerHTML = chipHTML("companion", YESNO, "radio");
+  $("f-vipRole").innerHTML = optionHTML(DELEGATION_ROLES);
+  $("f-arrAirport").innerHTML = optionHTML(AIRPORTS);
+  $("c-pickup").innerHTML = chipHTML("pickup", PICKUP, "radio");
 
   // กิจกรรม: การ์ดพร้อมวัน สถานที่ และที่นั่งคงเหลือ
   const ftLeft = Math.max(0, WTC_CONFIG.fieldTripQuota - fieldTripCount());
-  $("c-acts").innerHTML = PUBLIC_ACTS.map((a) => {
+  // งานเลี้ยงต้อนรับ / Gala Dinner แสดงเฉพาะเมื่อเลือกประเภท "คณะผู้แทนต่างประเทศ (VIP)"
+  $("c-acts").innerHTML = ACTIVITIES.map((a) => {
     const dis = a.id === "fieldtrip" && ftLeft <= 0;
-    const left = a.id === "fieldtrip" ? `<em>${esc(T("เหลือ", "Seats left", "剩余"))} ${ftLeft}</em>` : "";
-    return `<label class="act-opt"><input type="checkbox" name="acts" value="${a.id}" ${dis ? "disabled" : ""}>
+    const left = a.id === "fieldtrip" ? `<em>${esc(T("เหลือ", "Seats left", "剩余"))} ${ftLeft}</em>`
+      : a.vip ? `<em class="vip">${esc(T("เฉพาะ VIP", "VIP only", "仅限 VIP"))}</em>` : "";
+    return `<label class="act-opt ${a.vip ? "vip-only" : ""}"><input type="checkbox" name="acts" value="${a.id}" ${dis ? "disabled" : ""}>
       <span><b>${esc(tr(a))}</b><small>${esc(dayDate(a.day))} · ${esc(tr(VENUES[a.day]))}</small>${left}</span></label>`;
   }).join("");
   // ห้องย่อย: แสดงหัวข้อ วิทยากร และที่นั่งคงเหลือ
@@ -90,7 +95,9 @@ function buildOptions() {
 
 /* ---------- อ่าน / เติมค่า ---------- */
 const TEXT_KEYS = ["title", "first", "middle", "last", "position", "org", "country", "phone", "email", "app", "appid", "diet", "dietNote", "source",
-  "companyDesc", "website", "talk", "session", "bio", "arrFlight", "arrAt", "depFlight", "depAt", "hotel", "hotelOther", "compName", "compRel"];
+  "companyDesc", "website", "talk", "session", "bio", "arrFlight", "arrAt", "depFlight", "depAt", "hotel", "hotelOther", "compName", "compRel",
+  "delegation", "vipRole", "nationality", "passport", "arrAirport", "medical"];
+const VIP_ACTS = ACTIVITIES.filter((a) => a.vip).map((a) => a.id);
 function collect() {
   const fd = new FormData(form);
   const v = (k) => (fd.get(k) || "").toString().trim();
@@ -100,7 +107,7 @@ function collect() {
     appid: v("app") ? v("appid") : "",
     type: v("type"), role: fd.getAll("role"), products: fd.getAll("products"), downstream: fd.getAll("downstream"), market: v("market"),
     acts: fd.getAll("acts"), room: fd.getAll("acts").includes("breakout") ? v("room") : "",
-    travel: v("travel"), companion: v("companion") || "no",
+    travel: v("travel"), companion: v("companion") || "no", pickup: v("pickup"),
     diet: v("diet") || "none", pdpa: !!fd.get("pdpa"),
   });
   if (!["allergy", "other"].includes(d.diet)) d.dietNote = "";
@@ -110,6 +117,10 @@ function collect() {
   if (d.type !== "speaker") { d.talk = ""; d.session = ""; d.bio = ""; }
   if (!isBiz(d.type)) { d.role = []; d.products = []; d.market = ""; d.companyDesc = ""; d.website = ""; }
   if (d.type !== "intl_biz") d.downstream = [];
+  if (d.type !== "vip") {
+    ["delegation", "vipRole", "nationality", "passport", "arrAirport", "medical", "pickup"].forEach((k) => (d[k] = ""));
+    d.acts = d.acts.filter((a) => !VIP_ACTS.includes(a));
+  }
   return d;
 }
 function fill(d) {
@@ -131,6 +142,15 @@ function toggleConditional() {
   $("cond-biz").classList.toggle("on", isBiz(type));
   $("cond-intl").classList.toggle("on", type === "intl_biz");
   $("cond-speaker").classList.toggle("on", type === "speaker");
+  const vip = type === "vip";
+  $("cond-vip").classList.toggle("on", vip);
+  $("cond-vip-travel").classList.toggle("on", vip);
+  form.querySelectorAll(".vip-only").forEach((l) => {
+    l.hidden = !vip;
+    if (!vip) l.querySelector("input").checked = false;
+  });
+  form.querySelector(".vip-note").hidden = !vip;
+  form.querySelector(".invite-note").hidden = vip;
   $("cond-room").classList.toggle("on", !!form.querySelector('input[name="acts"][value="breakout"]:checked'));
   $("cond-flight").classList.toggle("on", checked("travel") === "intl");
   $("cond-companion").classList.toggle("on", checked("companion") === "yes");
@@ -187,6 +207,7 @@ function validate(s) {
     if (isBiz(d.type)) { pick("role", !d.role.length); pick("products", !d.products.length); }
     else { pick("role", false); pick("products", false); }
     if (d.type === "speaker") { req("talk"); req("session"); }
+    if (d.type === "vip") { req("delegation"); req("vipRole"); req("passport"); }
   }
   if (s === 3) {
     pick("acts", !d.acts.length);
@@ -256,6 +277,8 @@ function reviewRows(d) {
       d.type === "intl_biz" && [t("rv.downstream", "ธุรกิจปลายน้ำ"), labelsOf(DOWNSTREAM, d.downstream)],
       d.companyDesc && [t("fs.company", "ข้อมูลบริษัท"), d.companyDesc],
       d.type === "speaker" && [t("f.talk", "หัวข้อการบรรยาย"), `${d.talk} (${labelOf(SESSIONS, d.session)})`],
+      d.type === "vip" && [t("f.delegation", "ชื่อคณะผู้แทน"), `${d.delegation} · ${labelOf(DELEGATION_ROLES, d.vipRole)}`],
+      d.type === "vip" && [t("f.passport", "เลขหนังสือเดินทาง"), `${d.passport}${d.nationality ? ` · ${d.nationality}` : ""}`],
       (pendingFiles.profile || pendingFiles.slides) && [T("ไฟล์แนบ", "Attachments", "附件"), Object.values(pendingFiles).map((f) => f.name).join(", ")],
     ]),
     S(3, t("st3", "กิจกรรมที่สนใจ"), [
@@ -264,6 +287,8 @@ function reviewRows(d) {
     ]),
     S(4, t("st4t", "การเดินทางและอาหาร"), [
       d.travel && [t("fs.travel", "การเดินทาง"), travel],
+      d.type === "vip" && [t("f.pickup", "รถรับ-ส่งจากท่าอากาศยาน"), `${d.arrAirport ? labelOf(AIRPORTS, d.arrAirport) + " · " : ""}${d.pickup ? labelOf(PICKUP, d.pickup) : "-"}`],
+      d.medical && [t("f.medical", "ข้อมูลสุขภาพ / ความต้องการพิเศษ"), d.medical],
       d.hotel && [t("f.hotel", "ที่พัก"), d.hotel === "other" ? d.hotelOther || labelOf(HOTELS, "other") : labelOf(HOTELS, d.hotel)],
       [t("fs.companion", "ผู้ติดตาม"), d.companion === "yes" ? `${d.compName}${d.compRel ? ` (${d.compRel})` : ""}` : labelOf(YESNO, "no")],
       [t("f.diet", "ข้อจำกัดด้านอาหาร"), labelOf(DIETS, d.diet) + (d.dietNote ? `: ${d.dietNote}` : "")],
@@ -338,9 +363,35 @@ async function submit(e) {
     Store.log(`[NEW] ${rec.id} ${fullName(rec)} (${rec.country})${rec.type === "speaker" ? " [วิทยากร]" : ""}`);
   }
   Store.saveRegs(list);
+  syncVip(rec);
   localStorage.removeItem(DRAFT_KEY);
   btn.disabled = false;
   showDone(rec, !!editing);
+}
+
+/* VIP ที่ลงทะเบียนเอง: ส่งเข้ารายการคณะผู้แทนในหน้า Admin (wtc27_vips) สถานะ "รอยืนยัน"
+   เจ้าหน้าที่เติมรถรับ-ส่ง ห้องพัก และผู้ช่วยส่วนตัวต่อได้ ข้อมูลที่เจ้าหน้าที่กรอกไว้จะไม่ถูกทับ */
+function syncVip(rec) {
+  const vips = Store.get("wtc27_vips", []);
+  const i = vips.findIndex((v) => v.reg === rec.id);
+  if (rec.type !== "vip") {
+    if (i >= 0) { vips.splice(i, 1); Store.set("wtc27_vips", vips); Store.log(`[VIP] ${rec.id} เปลี่ยนประเภท - นำออกจากรายการคณะผู้แทน`); }
+    return;
+  }
+  const own = {
+    reg: rec.id, title: (TITLES.find((x) => x.id === rec.title) || {}).en || "", first: rec.first, middle: rec.middle, last: rec.last,
+    nationality: rec.nationality, passport: rec.passport, position: rec.position, org: rec.org, phone: rec.phone, email: rec.email,
+    diet: rec.diet, medical: [rec.medical, rec.dietNote].filter(Boolean).join(" · "),
+    delegation: rec.delegation, country: rec.country, role: rec.vipRole,
+    arrFlight: rec.arrFlight, arrAt: rec.arrAt, arrAirport: rec.arrAirport ? AIRPORTS.find((a) => a.id === rec.arrAirport).th : "",
+    depFlight: rec.depFlight, depAt: rec.depAt, pickup: rec.pickup, acts: rec.acts,
+    hotelPref: rec.hotel === "other" ? rec.hotelOther : rec.hotel ? labelOf(HOTELS, rec.hotel) : "",
+  };
+  const now = new Date().toISOString();
+  if (i >= 0) vips[i] = { ...vips[i], ...own, updatedAt: now };
+  else vips.push({ id: uid("VIP27"), status: "pending", notes: own.hotelPref ? `ที่พักที่แจ้ง: ${own.hotelPref}` : "", createdAt: now, ...own });
+  Store.set("wtc27_vips", vips);
+  Store.log(`[VIP] ${i >= 0 ? "แก้ไขข้อมูล" : "ลงทะเบียนเอง"} ${rec.id} ${fullName(rec)} (${rec.delegation})`);
 }
 
 // สิทธิ์เข้าร่วมทั้งหมด = กิจกรรมที่ลงทะเบียน + สิทธิ์พิเศษที่เจ้าหน้าที่มอบ (งานเลี้ยงต้อนรับ / กาล่า)
@@ -356,7 +407,7 @@ function showDone(rec, wasEdit) {
   $("done-msg").innerHTML = wasEdit
     ? t("done.edit", "บันทึกการแก้ไขเรียบร้อยแล้ว ระบบได้แจ้งเจ้าหน้าที่และส่งอีเมลยืนยันฉบับปรับปรุงให้ท่าน")
     : t("done.new", "ลงทะเบียนสำเร็จ! ระบบได้ส่งอีเมลยืนยันพร้อม E-Ticket ไปยังอีเมลของท่านแล้ว");
-  $("tk-name").textContent = `${labelOf(TITLES, rec.title)} ${fullName(rec)}`;
+  $("tk-name").innerHTML = `${esc(labelOf(TITLES, rec.title))} ${esc(fullName(rec))}${rec.type === "vip" ? ` <span class="tk-vip">VIP</span>` : ""}`;
   $("tk-meta").innerHTML = [
     [t("f.org", "บริษัท / หน่วยงาน"), rec.org],
     [t("f.country", "ประเทศ"), rec.country],
@@ -378,6 +429,7 @@ function showDone(rec, wasEdit) {
     <p><b>1) ${esc(t("mail.info", "ข้อมูลการลงทะเบียน"))}:</b> ${esc(rec.id)} · ${esc(rec.org)}</p>
     <p><b>2) ${esc(T("สิทธิ์เข้าร่วม", "Access rights", "参会权限"))}:</b> ${esc(rights(rec).map((a) => actLabel(rec, a)).join(", "))}</p>
     <p><b>3) E-Ticket / QR Code:</b> ${esc(t("mail.qr", "แสดง QR Code ที่จุดลงทะเบียนหน้างาน หากลืมบัตร แจ้งชื่อที่จุดลงทะเบียนเพื่อพิมพ์บัตรใหม่ได้ทันที"))}</p>
+    ${rec.type === "vip" ? `<p><b>VIP:</b> ${esc(T("เจ้าหน้าที่จะติดต่อยืนยันสิทธิ์ และแจ้งรายละเอียดผู้ช่วยส่วนตัว (Liaison Officer) รถรับ-ส่ง และที่พัก ภายใน 3 วันทำการ", "Our staff will confirm your status and send details of your liaison officer, transfers and accommodation within 3 working days.", "工作人员将在 3 个工作日内与您确认，并告知联络官、接送及住宿安排。"))}</p>` : ""}
     <p><b>4) ${esc(t("mail.edit", "ลิงก์แก้ไขข้อมูลเฉพาะของท่าน"))}:</b> <a href="${editUrl}">${esc(location.origin + location.pathname.replace(/[^/]*$/, "") + editUrl)}</a></p>
     <p style="color:var(--muted)">World Tapioca Conference 2027 Secretariat</p>`;
   window.scrollTo({ top: 0, behavior: "smooth" });
@@ -420,7 +472,11 @@ document.addEventListener("DOMContentLoaded", () => {
     if (g) g.querySelectorAll("[data-err].invalid").forEach((x) => x.classList.remove("invalid"));
     saveDraft();
   });
-  form.addEventListener("input", saveDraft);
+  form.addEventListener("input", (e) => {
+    const f = e.target.closest(".field.invalid");
+    if (f && e.target.value.trim()) f.classList.remove("invalid");
+    saveDraft();
+  });
   // Enter ในช่องกรอก = ถัดไป (ยกเว้นช่องข้อความหลายบรรทัด)
   form.addEventListener("keydown", (e) => {
     if (e.key === "Enter" && e.target.tagName === "INPUT" && e.target.type !== "checkbox" && step < STEPS) {

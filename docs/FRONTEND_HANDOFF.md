@@ -100,14 +100,17 @@
      - ไม่บังคับ: `market`, `companyDesc` (สูงสุด 800 ตัวอักษร), `website`, ไฟล์ Company Profile (PDF / รูปภาพ ≤ 5 MB, `kind: "profile"`)
    - ฟิลด์ `downstream` แสดงเฉพาะเมื่อ `type` เป็น `intl_biz`
    - ถ้า `type` เป็น `speaker` ต้องกรอก `talk` และ `session` · ไฟล์นำเสนอ PDF / PPT / PPTX / KEY ≤ 20 MB (`kind: "slides"`)
+   - ถ้า `type` เป็น `vip` (คณะผู้แทนต่างประเทศ) ต้องกรอก `delegation`, `vipRole`, `passport` · ไม่บังคับ `nationality`
 3. **ขั้น 3 กิจกรรม**
    - ต้องเลือก `acts` อย่างน้อย 1 รายการ
    - ถ้าเลือก `breakout` ต้องเลือก `room` (A–D) ห้องเต็มเมื่อถึง `BreakoutRoom.cap` ต้องตรวจซ้ำที่ server
-   - กิจกรรมที่ `vip: true` (`reception`, `gala`) ห้ามแสดงและห้ามรับลงทะเบียนจากหน้าสาธารณะ เจ้าหน้าที่มอบสิทธิ์ผ่าน `invites`
+   - กิจกรรมที่ `vip: true` (`reception`, `gala`) แสดงและรับลงทะเบียนเฉพาะ `type = "vip"` · ประเภทอื่นเจ้าหน้าที่มอบสิทธิ์ผ่าน `invites` · server ต้องตัด `reception` / `gala` ออกจาก `acts` ของประเภทอื่น
    - Field Trip เต็มเมื่อจำนวนคนเลือก `fieldtrip` ถึง `config.fieldTripQuota` ต้องตรวจซ้ำที่ server
 4. **ขั้น 4 การเดินทางและอาหาร**
    - ต้องเลือก `source`
    - `companion = "yes"` ต้องกรอก `compName` · `diet` เป็น `allergy` หรือ `other` ต้องกรอก `dietNote`
+   - VIP: `arrAirport`, `pickup`, `medical` (ไม่บังคับ)
+   - เมื่อบันทึก `type = "vip"` ให้สร้าง / อัปเดต `VipDelegate` ที่มี `reg` = รหัสผู้ลงทะเบียน สถานะ `pending` (ห้ามทับฟิลด์ที่เจ้าหน้าที่กรอก: รถ ห้องพัก ผู้ช่วย สถานะ) · เปลี่ยนประเภทออกจาก vip ให้ลบ `VipDelegate` ที่ผูกไว้
    - ฟิลด์เที่ยวบินแสดงเมื่อ `travel = "intl"` (ประเทศที่ไม่ใช่ไทยจะเลือก `intl` ให้ก่อน) · `hotelOther` เมื่อ `hotel = "other"`
    - ฟิลด์ที่ซ่อนอยู่ต้องล้างค่าก่อนบันทึก (ต้นแบบทำใน `collect()`)
 5. **ขั้น 5 ยืนยัน:** `pdpa` ต้องเป็น `true` ก่อนบันทึก · หน้าสรุปแบ่งตามขั้น กด "แก้ไข" กลับไปขั้นนั้นได้

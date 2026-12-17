@@ -19,7 +19,7 @@ const L = (list, id) => (list.find((o) => o.id === id) || {}).th || "";
 const DIET_TH = { halal: "ฮาลาล", veg: "มังสวิรัติ", vegan: "วีแกน", nopork: "ไม่ทานหมู", nobeef: "ไม่ทานเนื้อวัว", allergy: "แพ้อาหาร", other: "อาหารพิเศษ" };
 // ประเภทบนบัตร: สีแถบล่างของบัตรแยกตามกลุ่ม ให้เจ้าหน้าที่หน้าห้องมองเห็นได้ทันที
 function badgeClass(r) {
-  if ((r.invites || []).includes("gala")) return { k: "VIP GUEST", c: "#c9a24a" };
+  if (r.type === "vip" || (r.invites || []).includes("gala")) return { k: "VIP GUEST", c: "#c9a24a" };
   if (r.type === "speaker") return { k: "SPEAKER", c: "#7b3fe4" };
   if (r.type === "media") return { k: "MEDIA", c: "#e0603a" };
   if (r.type === "gov") return { k: "OFFICIAL", c: "#1f9d55" };

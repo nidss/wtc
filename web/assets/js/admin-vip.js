@@ -11,12 +11,7 @@ const Vips = {
 };
 
 const VIP_TITLES = ["H.E.", "Mr.", "Mrs.", "Ms.", "Dr.", "Prof.", "Hon."];
-const VIP_ROLES = [
-  { id: "head", th: "หัวหน้าคณะ" },
-  { id: "member", th: "สมาชิกคณะ" },
-  { id: "official", th: "เจ้าหน้าที่ติดตาม" },
-  { id: "spouse", th: "คู่สมรส / ผู้ติดตาม" },
-];
+const VIP_ROLES = DELEGATION_ROLES;
 const VIP_DIETS = [
   { id: "none", th: "ไม่มีข้อจำกัด" }, { id: "halal", th: "ฮาลาล" }, { id: "veg", th: "มังสวิรัติ" },
   { id: "vegan", th: "วีแกน" }, { id: "nopork", th: "ไม่ทานหมู" }, { id: "nobeef", th: "ไม่ทานเนื้อวัว" }, { id: "other", th: "อื่น ๆ (ระบุในหมายเหตุ)" },
@@ -159,10 +154,10 @@ function renderVip() {
   document.getElementById("vip-body").innerHTML = list.map((v) => {
     const st = vipStatus(v.status);
     return `<tr>
-    <td><b>${esc(v.id)}</b><br><span class="badge ${st.cls}">${esc(st.th)}</span></td>
+    <td><b>${esc(v.id)}</b><br><span class="badge ${st.cls}">${esc(st.th)}</span>${v.reg ? `<br><span class="badge self" title="ลงทะเบียนเองผ่านหน้าเว็บ">ลงทะเบียนเอง · ${esc(v.reg)}</span>` : ""}</td>
     <td><b>${esc(vipName(v))}</b><br><small class="hint">${esc(v.position)} · ${esc(v.org)}</small>${v.passport ? `<br><small class="hint">Passport ${esc(v.passport)}</small>` : ""}</td>
     <td>${esc(v.delegation)}<br><small class="hint">${esc(v.country)} · ${esc(optLabel(VIP_ROLES.find((r) => r.id === v.role) || ""))}</small></td>
-    <td>${v.arrFlight ? `${esc(v.arrFlight)}<br><small class="hint">${esc(dt(v.arrAt))} ${esc((v.arrAirport || "").split(" ")[0])}</small>` : "-"}</td>
+    <td>${v.arrFlight ? `${esc(v.arrFlight)}<br><small class="hint">${esc(dt(v.arrAt))} ${esc((v.arrAirport || "").split(" ")[0])}</small>` : "-"}${v.pickup === "yes" ? `<br><small class="hint">ต้องการรถรับ</small>` : ""}</td>
     <td>${v.carPlate ? `<b class="plate">${esc(v.carPlate)}</b><br><small class="hint">${esc(v.driver)} ${esc(v.driverPhone)}</small>` : miss}</td>
     <td>${v.hotel ? `${esc(v.hotel)}<br><small class="hint">${esc(v.roomType)}${v.roomNo ? ` · ห้อง ${esc(v.roomNo)}` : ""}</small>` : miss}</td>
     <td>${v.asstName ? `${esc(v.asstName)}<br><small class="hint">${esc(v.asstPhone)}</small>` : miss}</td>
@@ -180,14 +175,14 @@ function vipExport() {
     "เที่ยวบินขาเข้า", "เวลาถึง", "ท่าอากาศยาน", "เที่ยวบินขาออก", "เวลาออก",
     "ทะเบียนรถ", "ประเภทรถ", "พนักงานขับรถ", "โทร.คนขับ",
     "โรงแรม", "ประเภทห้อง", "เลขห้อง", "เลขยืนยันการจอง", "เช็กอิน", "เช็กเอาต์",
-    "ผู้ช่วยส่วนตัว", "โทร.ผู้ช่วย", "อีเมลผู้ช่วย", "ภาษาผู้ช่วย", "กิจกรรม", "หมายเหตุ", "สร้างเมื่อ", "แก้ไขล่าสุด"];
+    "ผู้ช่วยส่วนตัว", "โทร.ผู้ช่วย", "อีเมลผู้ช่วย", "ภาษาผู้ช่วย", "กิจกรรม", "หมายเหตุ", "รหัสลงทะเบียน (ลงทะเบียนเอง)", "รถรับจากสนามบิน", "สร้างเมื่อ", "แก้ไขล่าสุด"];
   const rows = filteredVips().map((v) => [v.id, vipStatus(v.status).th, v.delegation, v.country, optLabel(VIP_ROLES.find((r) => r.id === v.role) || ""),
     v.title, v.first, v.middle, v.last, v.gender, v.dob, v.nationality, v.passport, v.position, v.org, v.phone, v.email,
     optLabel(VIP_DIETS.find((d) => d.id === v.diet) || ""), v.lang, v.medical,
     v.arrFlight, dt(v.arrAt), v.arrAirport, v.depFlight, dt(v.depAt),
     v.carPlate, v.carType, v.driver, v.driverPhone,
     v.hotel, v.roomType, v.roomNo, v.confNo, v.checkIn, v.checkOut,
-    v.asstName, v.asstPhone, v.asstEmail, v.asstLang, LS(ACTIVITIES, v.acts), v.notes, v.createdAt, v.updatedAt || ""]);
+    v.asstName, v.asstPhone, v.asstEmail, v.asstLang, LS(ACTIVITIES, v.acts), v.notes, v.reg || "", v.pickup === "yes" ? "ต้องการ" : v.pickup === "no" ? "ไม่ต้องการ" : "", v.createdAt, v.updatedAt || ""]);
   return { name: "WTC2027_VIP_Delegations", head, rows };
 }
 
@@ -214,11 +209,11 @@ function seedVips() {
       position: head ? "Vice Minister" : pick2(["Director-General", "Counsellor", "Senior Officer"]), org: `${delegation} (Sample)`,
       phone: "+00 000 000 000", email: `${first.toLowerCase()}@example.org`, diet: pick2(["none", "none", "halal", "veg"]), lang: "English", medical: "",
       delegation, country, role: head ? "head" : "member",
-      arrFlight: `TG${600 + di * 11}`, arrAt: `2027-06-0${1 + (di % 2)}T${String(8 + di * 2).padStart(2, "0")}:30`, arrAirport: "BKK - สุวรรณภูมิ",
-      depFlight: `TG${601 + di * 11}`, depAt: "2027-06-04T14:00",
+      arrFlight: `TG${600 + di * 11}`, arrAt: `2027-03-1${3 + (di % 2)}T${String(8 + di * 2).padStart(2, "0")}:30`, arrAirport: "BKK - สุวรรณภูมิ",
+      depFlight: `TG${601 + di * 11}`, depAt: "2027-03-17T14:00",
       carPlate: n % 5 === 0 ? "" : `ฮค ${1000 + n * 17} กรุงเทพมหานคร`, carType: head ? "Mercedes-Benz S-Class" : "Toyota Alphard", driver: n % 5 === 0 ? "" : `นายสมศักดิ์ ใจดี ${n}`, driverPhone: "08x-xxx-xxxx",
       hotel: n % 6 === 0 ? "" : hotels[di % 3], roomType: head ? "Executive Suite" : "Deluxe King", roomNo: n % 6 === 0 ? "" : String(1500 + n * 3), confNo: `HB${7000 + n}`,
-      checkIn: "2027-06-01", checkOut: "2027-06-04",
+      checkIn: "2027-03-13", checkOut: "2027-03-17",
       asstName: `น.ส.ผู้ช่วย ตัวอย่าง ${n}`, asstPhone: "09x-xxx-xxxx", asstEmail: `lo${n}@example.org`, asstLang: nat === "Chinese" ? "จีน / อังกฤษ" : "อังกฤษ",
       acts: ACTIVITIES.map((a) => a.id), notes: "", createdAt: new Date().toISOString(),
     });

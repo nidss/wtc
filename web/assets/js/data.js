@@ -8,6 +8,7 @@ const PARTICIPANT_TYPES = [
   { id: "intl_biz", th: "ผู้ประกอบการต่างชาติ", en: "International Entrepreneur", zh: "外国企业" },
   { id: "research", th: "นักวิจัย / นักวิชาการ", en: "Researcher / Academic", zh: "研究人员 / 学者" },
   { id: "speaker", th: "วิทยากร / ผู้บรรยาย", en: "Speaker / Presenter", zh: "演讲嘉宾" },
+  { id: "vip", th: "คณะผู้แทนต่างประเทศ (VIP)", en: "Official Delegation (VIP)", zh: "外国代表团（VIP）" },
   { id: "farmer", th: "เกษตรกร", en: "Farmer", zh: "农民" },
   { id: "gov", th: "ข้าราชการ / หน่วยงานรัฐ", en: "Government Official", zh: "政府官员" },
   { id: "media", th: "สื่อมวลชน", en: "Media", zh: "媒体" },
@@ -27,6 +28,23 @@ const BIZ_ROLES = [
 const MARKET_STATUS = [
   { id: "existing", th: "ค้าขายอยู่แล้ว (ตลาดเดิม)", en: "Already trading (existing market)", zh: "已有贸易往来（现有市场）" },
   { id: "new", th: "รายใหม่ พร้อมเปิดตลาด", en: "New, ready to enter the market", zh: "新进入者，准备开拓市场" },
+];
+
+/* ---------------- คณะผู้แทนต่างประเทศ (VIP) ลงทะเบียนเองผ่านหน้าเว็บ ---------------- */
+const DELEGATION_ROLES = [
+  { id: "head", th: "หัวหน้าคณะ", en: "Head of delegation", zh: "代表团团长" },
+  { id: "member", th: "สมาชิกคณะ", en: "Delegation member", zh: "代表团成员" },
+  { id: "official", th: "เจ้าหน้าที่ติดตาม", en: "Accompanying official", zh: "随行官员" },
+  { id: "spouse", th: "คู่สมรส / ผู้ติดตาม", en: "Spouse / companion", zh: "配偶 / 随行人员" },
+];
+const AIRPORTS = [
+  { id: "BKK", th: "BKK - สุวรรณภูมิ", en: "BKK - Suvarnabhumi", zh: "BKK - 素万那普" },
+  { id: "DMK", th: "DMK - ดอนเมือง", en: "DMK - Don Mueang", zh: "DMK - 廊曼" },
+  { id: "other", th: "อื่น ๆ", en: "Other", zh: "其他" },
+];
+const PICKUP = [
+  { id: "yes", th: "ต้องการรถรับ-ส่งจากท่าอากาศยาน", en: "Airport pick-up required", zh: "需要机场接送" },
+  { id: "no", th: "ไม่ต้องการ (เดินทางเอง)", en: "Not required", zh: "不需要" },
 ];
 
 /* ---------------- วันที่จัดงาน (14 - 16 มีนาคม 2570) ---------------- */
