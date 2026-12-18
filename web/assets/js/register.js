@@ -191,7 +191,6 @@ function toggleConditional() {
     l.hidden = !vip;
     if (!vip) l.querySelector("input").checked = false;
   });
-  form.querySelector(".vip-note").hidden = !vip;
   $("companion-sec").hidden = vip;
   $("cond-vipcomp").classList.toggle("on", vip && checked("vipCompanion") === "yes");
   $("cond-room").classList.toggle("on", !!form.querySelector('input[name="acts"][value="breakout"]:checked'));
@@ -487,6 +486,11 @@ function showDone(rec, wasEdit) {
       return `<em>${esc(dayDate(act.day))} · ${esc(actLabel(rec, a).replace(/\s*\((Welcome Reception|Gala Dinner|Field Trip)\)/, ""))}</em>`;
     }).join("")}</div>`;
   $("tk-id").textContent = rec.id;
+  // รูปโปรไฟล์บน E-Ticket (เฉพาะ VIP ที่อัปโหลดรูป)
+  const tkPhoto = $("tk-photo");
+  const pf = rec.type === "vip" && (rec.files || []).find((f) => f.kind === "photo");
+  tkPhoto.hidden = true;
+  if (pf) FileStore.url(pf.id).then((u) => { if (u) { tkPhoto.src = u; tkPhoto.hidden = false; } }).catch(() => {});
   drawQR($("tk-qr"), `WTC2027|${rec.id}|${rec.token}`);
   $("edit-link").href = editUrl;
   $("bn-link").href = `networking.html?reg=${rec.id}#join`;
