@@ -12,7 +12,6 @@ const ECatalog = (() => {
     companies: { th: "บริษัท", en: "Companies", zh: "家企业" },
     countries: { th: "ประเทศ", en: "Countries", zh: "个国家" },
     pages: { th: "หน้า", en: "Pages", zh: "页" },
-    contents: { th: "สารบัญ", en: "Contents", zh: "目录" },
     g1: { th: "ผู้ผลิตและผู้ส่งออกไทย", en: "Thai Suppliers & Exporters", zh: "泰国生产商与出口商" },
     g1d: { th: "ผู้ผลิตแป้งมัน มันเส้น มันอัดเม็ด สาคู และผลิตภัณฑ์แปรรูป พร้อมส่งออกสู่ตลาดโลก", en: "Producers of starch, chips, pellets, sago and processed products, ready to export worldwide", zh: "淀粉、木薯片、木薯颗粒、西米及加工产品生产商，面向全球出口" },
     g2: { th: "ผู้นำเข้าต่างประเทศ", en: "International Buyers", zh: "海外采购商" },
@@ -85,13 +84,6 @@ const ECatalog = (() => {
       </div>
       <div class="ec-cover-date">${esc(tr(T.date))}</div>`;
   }
-  function contents(groups) {
-    return `<div class="ec-k dark">E-CATALOG</div><h2 class="ec-h">${esc(tr(T.contents))}</h2>
-      ${groups.map((g) => `<section class="ec-toc">
-        <h4><span>${g.no}</span>${esc(tr(g.title))}<em>${g.page}</em></h4>
-        <ol>${g.items.map((it) => `<li><a href="#p=${it.page}" data-go="${it.page}"><span>${esc(it.p.org)}</span><small>${esc(it.p.country)}</small><i></i><em>${it.page}</em></a></li>`).join("")}</ol>
-      </section>`).join("")}`;
-  }
   function divider(g) {
     return `<div class="ec-div-no">${g.no}</div>
       <div class="ec-div-body"><div class="ec-k">${esc(g.count)} ${esc(tr(T.companies))}</div><h2>${esc(tr(g.title))}</h2><p>${esc(tr(g.desc))}</p></div>
@@ -153,13 +145,12 @@ const ECatalog = (() => {
       { no: "01", title: T.g1, desc: T.g1d, list: thai, imgs: ["native-starch", "chips", "sago"].map((k) => IMG + k + ".webp") },
       { no: "02", title: T.g2, desc: T.g2d, list: intl, imgs: ["bubble-tea", "paper", "bioplastic"].map((k) => IMG + k + ".webp") },
     ].filter((g) => g.list.length);
-    // เลขหน้า: 1 ปก · 2 สารบัญ · แต่ละหมวด = หน้าคั่น + หน้าบริษัท · ท้ายเล่ม = ปกหลัง
-    let n = 3;
+    // เลขหน้า: 1 ปก · แต่ละหมวด = หน้าคั่น + หน้าบริษัท · ท้ายเล่ม = ปกหลัง (ไม่มีสารบัญ)
+    let n = 2;
     groups.forEach((g) => { g.page = n++; g.count = g.list.length; g.items = g.list.map((p) => ({ p, page: n++ })); });
     const total = n;
     const stats = { companies: all.length, countries: new Set(all.map((p) => p.country)).size, pages: total };
     const pages = [frame("ec-cover", cover(stats), 1, total)];
-    pages.push(frame("ec-contents", contents(groups), 2, total, tr(T.contents)));
     groups.forEach((g) => {
       pages.push(frame("ec-divider", divider(g), g.page, total));
       g.items.forEach((it) => pages.push(frame("ec-company", company(it.p), it.page, total, tr(g.title))));

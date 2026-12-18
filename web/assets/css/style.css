@@ -1168,17 +1168,7 @@ table.data tr:hover td { background: #f8f9fe; }
 .ec-back-contact { display: grid; gap: 1.6cqw; margin: 6cqw auto 4cqw; font-size: 2.6cqw; color: var(--gold-300); justify-items: center; }
 .ec-back small { font-size: 1.8cqw; color: #8ea0d8; }
 
-/* สารบัญ */
 .ec-h { font-size: 6.4cqw; margin: 1cqw 0 4cqw; color: var(--navy-800); }
-.ec-toc + .ec-toc { margin-top: 4cqw; }
-.ec-toc h4 { display: flex; align-items: center; gap: 2cqw; font-size: 3.1cqw; margin: 0 0 1.6cqw; color: var(--navy-800); }
-.ec-toc h4 span { font-family: var(--font-display); color: #fff; background: var(--navy-800); border-radius: 1cqw; padding: .4cqw 1.4cqw; font-size: 2.4cqw; }
-.ec-toc h4 em, .ec-toc li em { margin-left: auto; font-style: normal; font-family: var(--font-display); color: var(--gold-600); }
-.ec-toc ol { list-style: none; margin: 0; padding: 0; }
-.ec-toc li a { display: flex; align-items: baseline; gap: 1.4cqw; padding: 1.25cqw 0; font-size: 2.35cqw; color: var(--navy-900); text-decoration: none; }
-.ec-toc li a:hover span { color: var(--blue-500); text-decoration: underline; }
-.ec-toc li small { color: #8b97bd; font-size: 1.9cqw; white-space: nowrap; }
-.ec-toc li i { flex: 1; border-bottom: .25cqw dotted #c9cfe3; transform: translateY(-.6cqw); }
 
 /* หน้าคั่นหมวด */
 .ec-divider { background: linear-gradient(160deg, var(--navy-800), var(--navy-900)); color: #fff; }
