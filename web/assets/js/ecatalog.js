@@ -36,113 +36,81 @@ const ECatalog = (() => {
     ].map(([v, k]) => `<div><b>${v}</b><span>${esc(tr(k))}</span></div>`).join("");
   }
 
-  /* ---------- หน้าอ่านเต็ม: เปิดแบบนิตยสาร ลากหน้าเพื่อพลิก ---------- */
-  // จอกว้าง = เปิดเป็นคู่หน้า (ปกหน้าอยู่ขวาเดี่ยว) · จอแคบ = ทีละหน้า
-  // การพลิกทุกแบบคือ "พลิกไปข้างหน้าจาก spread a ไป a+1" ที่ความคืบหน้า p (0..1); ย้อนกลับ = เล่น p จาก 1 ไป 0
-  let pages = [], total = 1, spreads = [], si = 0, dbl = false, pw = 0, busy = false;
+  /* ---------- หน้าอ่านเต็ม: เปิดแบบนิตยสาร กระดาษโค้งพับตามจุดที่ลาก ----------
+     ใช้ StPageFlip (assets/js/vendor/page-flip.browser.js, MIT)
+     จอกว้าง (>= 900px) เปิดคู่หน้า ปกหน้า/ปกหลังแข็ง · จอแคบทีละหน้า
+     ขนาดหน้ากำหนดเอง (size: fixed) ให้พอดีความสูงจอ แล้วสร้างเล่มใหม่เมื่อขนาดจอเปลี่ยนมาก */
+  let pf = null, total = 1, dbl = false, pw = 0, idx = 0;
   const $ = (id) => document.getElementById(id);
-  const pageHtml = (n) => (n ? pages[n - 1] : "");
-  const spreadOf = (n) => Math.max(0, spreads.findIndex((s) => s.l === n || s.r === n));
-  const curPage = () => spreads[si].l || spreads[si].r;
+  const pageEl = (n) => `<div class="ec-pf-page" data-n="${n}"${n === 1 || n === total ? ' data-density="hard"' : ""}><img src="${src(n)}" alt="E-Catalog ${n}" draggable="false"${n > 3 ? ' loading="lazy"' : ""}></div>`;
 
-  function layout() {
+  // หน้าที่กำลังแสดง (เลขหน้า เริ่ม 1): จอกว้าง = คู่หน้า [ซ้าย, ขวา] ยกเว้นปกหน้า
+  function shown() {
+    const n = idx + 1;
+    if (!dbl || n === 1) return [n];
+    const l = n % 2 === 0 ? n : n - 1;
+    return l + 1 <= total ? [l, l + 1] : [l];
+  }
+  function sync() {
+    const s = shown(), n = s[0];
+    $("ec-num").value = n;
+    $("ec-prev").disabled = idx <= 0;
+    $("ec-next").disabled = s[s.length - 1] >= total;
+    $("ec-cap").textContent = `${tr(T.page)} ${s.join("–")} / ${total}`;
+    history.replaceState(null, "", n > 1 ? `#p=${n}` : location.pathname + location.search);
+  }
+  function size() {
     const book = $("ec-book");
     dbl = innerWidth >= 900;
     const bar = document.querySelector(".ec-bar");
     const availH = Math.max(360, innerHeight - (bar ? bar.offsetHeight : 60) - 150);
     const availW = book.clientWidth;
     pw = Math.floor(Math.min(dbl ? availW / 2 : availW, availH / 1.414));
-    spreads = [];
-    if (dbl) {
-      spreads.push({ l: 0, r: 1 });
-      for (let i = 2; i <= total; i += 2) spreads.push({ l: i, r: i + 1 <= total ? i + 1 : 0 });
-    } else {
-      for (let i = 1; i <= total; i++) spreads.push({ l: 0, r: i });
-    }
-    const sp = book.querySelector(".ec-spread");
-    sp.classList.toggle("dbl", dbl);
-    sp.style.setProperty("--pw", pw + "px");
   }
-  function fill(el, n) {
-    el.innerHTML = pageHtml(n);
-    el.dataset.n = n || "";
-    el.classList.toggle("empty", !n);
-  }
-  function show() {
-    const sp = $("ec-book").querySelector(".ec-spread");
-    const s = spreads[si];
-    fill(sp.querySelector(".ec-slot.l"), s.l);
-    fill(sp.querySelector(".ec-slot.r"), s.r);
-    sp.querySelector(".ec-leaf").hidden = true;
-    sp.classList.toggle("closed-front", dbl && !s.l);
-    sp.classList.toggle("closed-back", dbl && !s.r);
-    const n = curPage();
-    $("ec-num").value = n;
-    $("ec-prev").disabled = si <= 0;
-    $("ec-next").disabled = si >= spreads.length - 1;
-    $("ec-cap").textContent = `${tr(T.page)} ${s.l && s.r ? `${s.l}–${s.r}` : s.l || s.r} / ${total}`;
-    [spreads[si - 1], spreads[si + 1]].forEach((x) => x && [x.l, x.r].forEach((k) => { if (k) new Image().src = src(k); }));
-    history.replaceState(null, "", n > 1 ? `#p=${n}` : location.pathname + location.search);
-  }
-  // เตรียมใบที่กำลังพลิกจาก spread a ไป a+1
-  function setupTurn(a) {
-    const sp = $("ec-book").querySelector(".ec-spread");
-    const A = spreads[a], B = spreads[a + 1];
-    fill(sp.querySelector(".ec-slot.l"), A.l);
-    fill(sp.querySelector(".ec-slot.r"), B.r);
-    const leaf = sp.querySelector(".ec-leaf");
-    fill(leaf.querySelector(".front"), A.r);
-    fill(leaf.querySelector(".back"), dbl ? B.l : 0);
-    leaf.style.transition = "none";
-    leaf.hidden = false;
-    sp.classList.toggle("closed-front", dbl && !A.l);
-    sp.classList.toggle("closed-back", dbl && !B.r);
-    return leaf;
-  }
-  function setP(leaf, p) {
-    leaf.style.setProperty("--p", p.toFixed(3));
-    leaf.style.transform = `rotateY(${-180 * p}deg)`;
-  }
-  // เล่นแอนิเมชันจาก p ปัจจุบันไปยัง target แล้วจบที่ spread ปลายทาง
-  function finishTurn(leaf, a, target, done) {
-    busy = true;
-    const from = parseFloat(leaf.style.getPropertyValue("--p")) || 0;
-    const dur = Math.max(180, Math.abs(target - from) * 620);
-    leaf.style.transition = `transform ${dur}ms cubic-bezier(.3,.7,.3,1)`;
-    requestAnimationFrame(() => setP(leaf, target));
-    let ended = false;
-    const end = () => {
-      if (ended) return; ended = true;
-      busy = false;
-      si = target >= 1 ? a + 1 : a;
-      show();
-      done && done();
+  function mount(startPage) {
+    const book = $("ec-book");
+    if (pf) { try { pf.destroy(); } catch (e) { /* ignore */ } pf = null; }
+    size();
+    book.innerHTML = `<div class="ec-flip no-print" style="width:${dbl ? pw * 2 : pw}px;height:${Math.round(pw * 1.414)}px">
+        ${Array.from({ length: total }, (_, i) => pageEl(i + 1)).join("")}
+      </div>
+      <div class="ec-cap no-print" id="ec-cap"></div>`;
+    const el = book.querySelector(".ec-flip");
+    pf = new St.PageFlip(el, {
+      width: pw, height: Math.round(pw * 1.414), size: "fixed",
+      showCover: true, usePortrait: !dbl, autoSize: false,
+      flippingTime: 750, maxShadowOpacity: 0.55, drawShadow: true,
+      showPageCorners: true, disableFlipByClick: true, mobileScrollSupport: true,
+      swipeDistance: 25, startPage: Math.max(0, Math.min(total - 1, (startPage || 1) - 1)),
+    });
+    pf.on("flip", (e) => { idx = e.data; sync(); });
+    pf.on("init", (e) => { idx = e.data.page; sync(); });
+    pf.loadFromHTML(el.querySelectorAll(".ec-pf-page"));
+    // เกณฑ์ปล่อยมือ: เดิมต้องลากมุมข้ามสันเล่ม (บนมือถือคือขอบซ้ายจอ ลากแทบไม่ถึง)
+    // ปรับให้ลากเกินราวครึ่งหน้าก็พลิกไปเลย ไม่ถึงก็เด้งกลับ
+    const fc = pf.getFlipController();
+    fc.stopMove = function () {
+      if (this.calc === null) return;
+      const pos = this.calc.getPosition(), rect = this.getBoundsRect();
+      const y = this.calc.getCorner() === "bottom" ? rect.height : 0;
+      if (pos.x <= rect.pageWidth * 0.5) this.animateFlippingTo(pos, { x: -rect.pageWidth, y }, true);
+      else this.animateFlippingTo(pos, { x: rect.pageWidth, y }, false);
     };
-    leaf.addEventListener("transitionend", end, { once: true });
-    setTimeout(end, dur + 120);
-  }
-  function turn(dir) {
-    if (busy) return;
-    if (dir > 0 && si < spreads.length - 1) {
-      const leaf = setupTurn(si); setP(leaf, 0); leaf.offsetWidth; finishTurn(leaf, si, 1);
-    } else if (dir < 0 && si > 0) {
-      const a = si - 1, leaf = setupTurn(a); setP(leaf, 1); leaf.offsetWidth; finishTurn(leaf, a, 0);
-    }
+    idx = pf.getCurrentPageIndex();
+    sync();
   }
   function goPage(n) {
     n = Math.min(Math.max(1, n | 0), total);
-    const to = spreadOf(n);
-    if (to === si) return show();
-    if (Math.abs(to - si) === 1) return turn(to - si);
-    si = to; show();
+    const cur = shown();
+    if (cur.includes(n)) return;
+    if (Math.abs(n - cur[0]) <= 2) pf.flip(n - 1); else { pf.turnToPage(n - 1); idx = n - 1; sync(); }
   }
 
   function zoom(n) {
     const box = $("ec-zoom");
     if (n < 1 || n > total) return;
     box.dataset.n = n;
-    const zp = box.querySelector(".ec-zoom-page");
-    zp.innerHTML = pageHtml(n);
+    box.querySelector(".ec-zoom-page").innerHTML = `<article class="ec-page"><img src="${src(n)}" alt="E-Catalog ${n}"></article>`;
     box.querySelector(".ec-zoom-n").textContent = `${tr(T.page)} ${n} / ${total}`;
     box.querySelector("[data-zp]").disabled = n <= 1;
     box.querySelector("[data-zn]").disabled = n >= total;
@@ -155,120 +123,49 @@ const ECatalog = (() => {
     box.classList.remove("on");
     box.setAttribute("aria-hidden", "true");
     document.body.style.overflow = "";
-    si = spreadOf(+box.dataset.n || curPage());
-    show();
-  }
-
-  function render(keep) {
-    const b = build();
-    pages = b.pages; total = b.total;
-    const book = $("ec-book");
-    book.innerHTML = `<div class="ec-stage no-print"><div class="ec-spread">
-        <div class="ec-slot l"></div><div class="ec-slot r"></div>
-        <div class="ec-leaf" hidden><div class="ec-face front"></div><div class="ec-face back"></div></div>
-      </div></div>
-      <div class="ec-cap no-print" id="ec-cap"></div>`;
-    $("ec-total").textContent = total;
-    layout();
-    si = spreadOf(keep || 1);
-    show();
-    bindDrag(book.querySelector(".ec-spread"));
-  }
-
-  // ลากด้วยเมาส์/นิ้ว: ลากไปซ้าย = หน้าถัดไป, ลากไปขวา = หน้าก่อน
-  let lastDrag = 0;
-  function bindDrag(sp) {
-    let st = null;
-    sp.addEventListener("pointerdown", (e) => {
-      if (busy || e.button > 0 || e.target.closest("a, button")) return;
-      st = { x: e.clientX, y: e.clientY, t: performance.now(), dir: 0, leaf: null, a: 0, id: e.pointerId };
-    });
-    sp.addEventListener("pointermove", (e) => {
-      if (!st || e.pointerId !== st.id) return;
-      const dx = e.clientX - st.x, dy = e.clientY - st.y;
-      if (!st.dir) {
-        if (Math.abs(dx) < 8 || Math.abs(dx) < Math.abs(dy)) { if (Math.abs(dy) > 12) st = null; return; }
-        st.dir = dx < 0 ? 1 : -1;
-        if (st.dir > 0 && si >= spreads.length - 1) { st = null; return; }
-        if (st.dir < 0 && si <= 0) { st = null; return; }
-        st.a = st.dir > 0 ? si : si - 1;
-        st.leaf = setupTurn(st.a);
-        sp.setPointerCapture(e.pointerId);
-        sp.classList.add("dragging");
-      }
-      const W = dbl ? pw * 1.8 : pw * 1.1;
-      const p = st.dir > 0 ? Math.min(1, Math.max(0, -dx / W)) : 1 - Math.min(1, Math.max(0, dx / W));
-      st.p = p; st.vx = dx / Math.max(1, performance.now() - st.t);
-      setP(st.leaf, p);
-    });
-    const up = (e) => {
-      if (!st || e.pointerId !== st.id) return;
-      const s = st; st = null;
-      sp.classList.remove("dragging");
-      if (!s.dir) return;
-      lastDrag = Date.now();
-      const fast = Math.abs(s.vx) > 0.6;
-      let target;
-      if (s.dir > 0) target = s.p > 0.35 || (fast && s.vx < 0) ? 1 : 0;
-      else target = s.p < 0.65 || (fast && s.vx > 0) ? 0 : 1;
-      finishTurn(s.leaf, s.a, target);
-    };
-    sp.addEventListener("pointerup", up);
-    sp.addEventListener("pointercancel", up);
-
-    // ทัชแพด: ปัดสองนิ้วซ้าย/ขวา (wheel deltaX) ทำงานเหมือนการลาก
-    let wst = null, wTimer = 0, wLock = 0;
-    const wEnd = () => {
-      const s = wst; wst = null;
-      if (!s || !s.leaf) return;
-      wLock = Date.now() + 700; // กันแรงเฉื่อยของทัชแพดพลิกซ้ำ
-      const target = s.dir > 0 ? (s.p > 0.3 ? 1 : 0) : (s.p < 0.7 ? 0 : 1);
-      finishTurn(s.leaf, s.a, target);
-    };
-    sp.addEventListener("wheel", (e) => {
-      if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
-      e.preventDefault();
-      if (busy || Date.now() < wLock) return;
-      if (!wst) {
-        const dir = e.deltaX > 0 ? 1 : -1;
-        if ((dir > 0 && si >= spreads.length - 1) || (dir < 0 && si <= 0)) return;
-        const a = dir > 0 ? si : si - 1;
-        wst = { dir, a, dx: 0, leaf: setupTurn(a), p: dir > 0 ? 0 : 1 };
-      }
-      wst.dx -= e.deltaX;
-      const W = dbl ? pw * 1.4 : pw;
-      wst.p = wst.dir > 0 ? Math.min(1, Math.max(0, -wst.dx / W)) : 1 - Math.min(1, Math.max(0, wst.dx / W));
-      setP(wst.leaf, wst.p);
-      clearTimeout(wTimer);
-      wTimer = setTimeout(wEnd, 140);
-    }, { passive: false });
-  }
-  // ตอนเปิดหน้า: มุมกระดาษกระดกขึ้นเล็กน้อยแล้วกลับ ให้รู้ว่าลากพลิกได้
-  function peek() {
-    if (busy || si >= spreads.length - 1 || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const leaf = setupTurn(si);
-    setP(leaf, 0); leaf.offsetWidth;
-    busy = true;
-    leaf.style.transition = "transform 520ms cubic-bezier(.3,.7,.3,1)";
-    setP(leaf, dbl ? 0.13 : 0.18);
-    setTimeout(() => { busy = false; finishTurn(leaf, si, 0); }, 620);
+    const n = +box.dataset.n;
+    if (n && !shown().includes(n)) { pf.turnToPage(n - 1); idx = n - 1; sync(); }
   }
 
   function initBook() {
+    total = CATALOG.pages;
+    $("ec-total").textContent = total;
     const m = location.hash.match(/p=(\d+)/);
-    render(m ? +m[1] : 1);
-    setTimeout(peek, 900);
-    $("ec-prev").addEventListener("click", () => turn(-1));
-    $("ec-next").addEventListener("click", () => turn(1));
+    mount(m ? +m[1] : 1);
+    $("ec-prev").addEventListener("click", () => pf.flipPrev());
+    $("ec-next").addEventListener("click", () => pf.flipNext());
     $("ec-form").addEventListener("submit", (e) => { e.preventDefault(); goPage(+$("ec-num").value || 1); });
     $("ec-print").href = CATALOG.pdf;
+    $("ec-zoombtn").addEventListener("click", () => zoom(shown()[0]));
     const book = $("ec-book");
-    book.addEventListener("click", (e) => {
-      if (Date.now() - lastDrag < 350 || busy) return;
-      if (e.target.closest("a")) return;
-      const slot = e.target.closest(".ec-slot:not(.empty)");
-      if (slot) zoom(+slot.dataset.n);
+    // ดับเบิลคลิก / แตะสองครั้งที่หน้า = ขยาย
+    book.addEventListener("dblclick", (e) => {
+      const pg = e.target.closest(".ec-pf-page");
+      if (pg) zoom(+pg.dataset.n);
     });
+    // จอสัมผัส: ถ้านิ้วลากแนวนอน กันเบราว์เซอร์แย่ง gesture ไปเลื่อนจอ (ไม่งั้นหน้ากระดาษไม่ขยับตามนิ้ว)
+    // ลากแนวตั้งยังเลื่อนหน้าเว็บได้ตามปกติ
+    let t0 = null;
+    book.addEventListener("touchstart", (e) => { const t = e.touches[0]; t0 = t ? { x: t.clientX, y: t.clientY, h: null } : null; }, { passive: true });
+    book.addEventListener("touchmove", (e) => {
+      if (!t0 || !e.cancelable) return;
+      const t = e.touches[0], dx = Math.abs(t.clientX - t0.x), dy = Math.abs(t.clientY - t0.y);
+      if (t0.h === null && dx + dy > 4) t0.h = dx > dy;
+      if (t0.h) e.preventDefault();
+    }, { passive: false });
+    // ทัชแพด: ปัดสองนิ้วซ้าย/ขวา = พลิกหน้า
+    let wAcc = 0, wLock = 0, wT = 0;
+    book.addEventListener("wheel", (e) => {
+      if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+      e.preventDefault();
+      if (Date.now() < wLock) return;
+      wAcc += e.deltaX;
+      clearTimeout(wT); wT = setTimeout(() => { wAcc = 0; }, 200);
+      if (Math.abs(wAcc) > 60) {
+        wAcc > 0 ? pf.flipNext() : pf.flipPrev();
+        wAcc = 0; wLock = Date.now() + 900;
+      }
+    }, { passive: false });
     const box = $("ec-zoom");
     box.addEventListener("click", (e) => {
       const n = +box.dataset.n;
@@ -280,15 +177,20 @@ const ECatalog = (() => {
       if (e.target.matches("input")) return;
       const open = box.classList.contains("on");
       if (e.key === "Escape" && open) unzoom();
-      if (e.key === "ArrowRight") open ? zoom(+box.dataset.n + 1) : turn(1);
-      if (e.key === "ArrowLeft") open ? zoom(+box.dataset.n - 1) : turn(-1);
+      if (e.key === "ArrowRight") open ? zoom(+box.dataset.n + 1) : pf.flipNext();
+      if (e.key === "ArrowLeft") open ? zoom(+box.dataset.n - 1) : pf.flipPrev();
     });
-    let rz;
+    // ขนาดจอเปลี่ยน: สร้างเล่มใหม่ที่หน้าเดิม
+    let rz, lastW = innerWidth, lastH = innerHeight;
     addEventListener("resize", () => {
       clearTimeout(rz);
-      rz = setTimeout(() => { if (busy) return; const keep = curPage(); layout(); si = spreadOf(keep); show(); }, 150);
+      rz = setTimeout(() => {
+        if (Math.abs(innerWidth - lastW) < 40 && Math.abs(innerHeight - lastH) < 120) return; // แถบที่อยู่มือถือยืด/หด ไม่ต้องสร้างใหม่
+        lastW = innerWidth; lastH = innerHeight;
+        mount(shown()[0]);
+      }, 200);
     });
-    onLang(() => render(curPage()));
+    onLang(sync);
   }
 
   return { build, home, initBook };

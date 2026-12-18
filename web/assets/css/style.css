@@ -1160,37 +1160,12 @@ table.data tr:hover td { background: #f8f9fe; }
 .ec-goto input { width: 68px; height: 40px; text-align: center; border: 1px solid #d7dcee; border-radius: 10px; font: inherit; color: var(--navy-900); }
 .ec-goto b { color: var(--navy-800); font-weight: 600; }
 .ec-print .lc { width: 16px; height: 16px; }
-/* เล่มแบบนิตยสาร: --pw = ความกว้างหน้า, ใบที่พลิกหมุนรอบสัน (ขอบซ้ายของหน้าขวา) */
+/* เล่มแบบนิตยสาร (StPageFlip) */
 .ec-book { max-width: 1240px; margin: 0 auto; }
-.ec-stage { display: flex; justify-content: center; perspective: 2400px; padding: 6px 0 4px; }
-.ec-spread { position: relative; display: flex; width: var(--pw); touch-action: pan-y; user-select: none; -webkit-user-select: none; cursor: grab; }
-.ec-spread.dbl { width: calc(var(--pw) * 2); }
-.ec-spread.dragging { cursor: grabbing; }
-.ec-spread img { -webkit-user-drag: none; pointer-events: none; }
-.ec-slot { position: relative; width: var(--pw); flex: none; }
-.ec-spread:not(.dbl) .ec-slot.l { display: none; }
-.ec-slot.empty { visibility: hidden; }
-.ec-slot .ec-page, .ec-face .ec-page { border-radius: 0; box-shadow: none; }
-.ec-slot:not(.empty) { box-shadow: 0 30px 60px -30px rgba(6, 20, 64, .55), 0 0 0 1px rgba(6, 20, 64, .06); }
-/* เงาสันกลางเล่ม */
-.ec-spread.dbl .ec-slot.l::after, .ec-spread.dbl .ec-slot.r::after { content: ""; position: absolute; top: 0; bottom: 0; width: 9%; pointer-events: none; z-index: 1; }
-.ec-spread.dbl .ec-slot.l::after { right: 0; background: linear-gradient(270deg, rgba(6, 20, 64, .22), rgba(6, 20, 64, 0)); }
-.ec-spread.dbl .ec-slot.r::after { left: 0; background: linear-gradient(90deg, rgba(6, 20, 64, .2), rgba(6, 20, 64, 0)); }
-.ec-spread.dbl.closed-front .ec-slot.r::after, .ec-spread.dbl.closed-back .ec-slot.l::after { display: none; }
-.ec-slot:not(.empty) { cursor: inherit; }
-.ec-leaf { position: absolute; top: 0; left: 0; width: var(--pw); height: 100%; z-index: 5; transform-origin: left center; -webkit-transform-style: preserve-3d; transform-style: preserve-3d; will-change: transform; --p: 0; pointer-events: none; }
-.ec-spread.dbl .ec-leaf { left: var(--pw); }
-.ec-leaf[hidden] { display: none; }
-.ec-face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; background: #fff; overflow: hidden;
-  box-shadow: 0 0 40px -10px rgba(6, 20, 64, calc(.15 + var(--p) * .25)); }
-.ec-face.back { transform: rotateY(180deg); }
-.ec-face.empty { background: #f4f6fb; }
-/* แสงเงาบนใบที่พลิก: ด้านหน้ามืดลงเมื่อพลิกไปมาก ด้านหลังสว่างขึ้นเมื่อใกล้ปิด */
-.ec-face::after { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 2; }
-.ec-face.front::after { background: linear-gradient(90deg, rgba(6, 20, 64, .25), rgba(255, 255, 255, 0) 30%, rgba(6, 20, 64, .12)); opacity: calc(var(--p) * 2); }
-.ec-face.back::after { background: linear-gradient(270deg, rgba(6, 20, 64, .25), rgba(255, 255, 255, 0) 30%, rgba(6, 20, 64, .12)); opacity: calc((1 - var(--p)) * 2); }
-/* โหมดทีละหน้า: ใบที่พลิกจางหายเมื่อเลยครึ่ง */
-.ec-spread:not(.dbl) .ec-face { opacity: calc(2 - var(--p) * 2); } /* ใส่ที่ face ไม่ใส่ที่ leaf: opacity บน leaf ทำให้ 3D แบน */
+.ec-flip { margin: 6px auto 0; user-select: none; -webkit-user-select: none; }
+.ec-pf-page { background: #fff; overflow: hidden; }
+.ec-pf-page img { display: block; width: 100%; height: 100%; object-fit: cover; pointer-events: none; -webkit-user-drag: none; }
+.ec-flip .stf__block { filter: drop-shadow(0 26px 34px rgba(6, 20, 64, .28)); }
 .ec-cap { text-align: center; font-size: .85rem; color: var(--muted); margin-top: 16px; }
 div.ec-zoom { position: fixed; inset: 0; z-index: 200; background: rgba(4, 12, 40, .88); display: none; align-items: center; justify-content: center; padding: 56px 70px; }
 div.ec-zoom.on { display: flex; }
@@ -1209,6 +1184,10 @@ div.ec-zoom.on { display: flex; }
   .ec-print span { display: none; }
   .ec-goto { gap: 6px; font-size: .85rem; }
   .ec-goto input { width: 52px; }
+  .ec-bar { gap: 6px; padding: 8px; }
+  .ec-goto label, .ec-goto [type=submit] { display: none; }
+  .ec-nav { width: 38px; height: 38px; }
+  .ec-print { padding-inline: 12px; }
   div.ec-zoom { padding: 56px 8px; }
   .ec-zoom-nav { top: auto !important; bottom: 8px; transform: none !important; }
 }

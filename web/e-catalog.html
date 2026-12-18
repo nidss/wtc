@@ -20,7 +20,7 @@
   <div class="container">
     <div class="crumb"><a href="index.html">WTC 2027</a> / <a href="index.html#partners-catalog" data-i18n="ec.kicker">แนะนำคู่ธุรกิจ</a> / E-Catalog</div>
     <h1 data-i18n="ec.title">แคตตาล็อกคู่ธุรกิจ</h1>
-    <p data-i18n="ec.hint">ลากหน้าไปทางซ้ายหรือขวาเพื่อพลิกหน้า · แตะหน้าเพื่อขยาย · ใช้ปุ่มลูกศรบนคีย์บอร์ดได้</p>
+    <p data-i18n="ec.hint">ลากมุมหรือขอบหน้ากระดาษเพื่อพลิก · ดับเบิลคลิกหน้าเพื่อขยาย · ใช้ปุ่มลูกศรบนคีย์บอร์ดได้</p>
   </div>
 </section>
 
@@ -34,6 +34,7 @@
         <span>/ <b id="ec-total">-</b></span>
         <button type="submit" class="btn btn-navy btn-sm" data-i18n="ec.go">ไป</button>
       </div>
+      <button type="button" class="ec-nav ec-zoombtn" id="ec-zoombtn" aria-label="Zoom"><svg class="lc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" x2="16.65" y1="21" y2="16.65"/><line x1="11" x2="11" y1="8" y2="14"/><line x1="8" x2="14" y1="11" y2="11"/></svg></button>
       <a class="btn btn-ghost btn-sm ec-print" id="ec-print" href="assets/catalog/WTC-2027-E-Catalog.pdf" target="_blank" rel="noopener" download><svg class="lc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg> <span data-i18n="ec.pdf">ดาวน์โหลด PDF</span></a>
       <button type="button" class="ec-nav" id="ec-next" aria-label="Next page"><svg class="lc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
     </form>
@@ -54,6 +55,7 @@
 <script src="assets/js/i18n.js"></script>
 <script src="assets/js/common.js"></script>
 <script src="assets/js/data.js"></script>
+<script src="assets/js/vendor/page-flip.browser.js"></script>
 <script src="assets/js/ecatalog.js"></script>
 <script>
   document.addEventListener("DOMContentLoaded", () => {
