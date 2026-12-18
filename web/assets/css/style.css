@@ -1178,7 +1178,7 @@ table.data tr:hover td { background: #f8f9fe; }
 .ec-spread.dbl .ec-slot.r::after { left: 0; background: linear-gradient(90deg, rgba(6, 20, 64, .2), rgba(6, 20, 64, 0)); }
 .ec-spread.dbl.closed-front .ec-slot.r::after, .ec-spread.dbl.closed-back .ec-slot.l::after { display: none; }
 .ec-slot:not(.empty) { cursor: inherit; }
-.ec-leaf { position: absolute; top: 0; left: 0; width: var(--pw); height: 100%; z-index: 5; transform-origin: left center; transform-style: preserve-3d; --p: 0; pointer-events: none; }
+.ec-leaf { position: absolute; top: 0; left: 0; width: var(--pw); height: 100%; z-index: 5; transform-origin: left center; -webkit-transform-style: preserve-3d; transform-style: preserve-3d; will-change: transform; --p: 0; pointer-events: none; }
 .ec-spread.dbl .ec-leaf { left: var(--pw); }
 .ec-leaf[hidden] { display: none; }
 .ec-face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; background: #fff; overflow: hidden;
@@ -1190,7 +1190,7 @@ table.data tr:hover td { background: #f8f9fe; }
 .ec-face.front::after { background: linear-gradient(90deg, rgba(6, 20, 64, .25), rgba(255, 255, 255, 0) 30%, rgba(6, 20, 64, .12)); opacity: calc(var(--p) * 2); }
 .ec-face.back::after { background: linear-gradient(270deg, rgba(6, 20, 64, .25), rgba(255, 255, 255, 0) 30%, rgba(6, 20, 64, .12)); opacity: calc((1 - var(--p)) * 2); }
 /* โหมดทีละหน้า: ใบที่พลิกจางหายเมื่อเลยครึ่ง */
-.ec-spread:not(.dbl) .ec-leaf { opacity: calc(2 - var(--p) * 2); }
+.ec-spread:not(.dbl) .ec-face { opacity: calc(2 - var(--p) * 2); } /* ใส่ที่ face ไม่ใส่ที่ leaf: opacity บน leaf ทำให้ 3D แบน */
 .ec-cap { text-align: center; font-size: .85rem; color: var(--muted); margin-top: 16px; }
 div.ec-zoom { position: fixed; inset: 0; z-index: 200; background: rgba(4, 12, 40, .88); display: none; align-items: center; justify-content: center; padding: 56px 70px; }
 div.ec-zoom.on { display: flex; }

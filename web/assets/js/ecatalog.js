@@ -215,11 +215,49 @@ const ECatalog = (() => {
     };
     sp.addEventListener("pointerup", up);
     sp.addEventListener("pointercancel", up);
+
+    // ทัชแพด: ปัดสองนิ้วซ้าย/ขวา (wheel deltaX) ทำงานเหมือนการลาก
+    let wst = null, wTimer = 0, wLock = 0;
+    const wEnd = () => {
+      const s = wst; wst = null;
+      if (!s || !s.leaf) return;
+      wLock = Date.now() + 700; // กันแรงเฉื่อยของทัชแพดพลิกซ้ำ
+      const target = s.dir > 0 ? (s.p > 0.3 ? 1 : 0) : (s.p < 0.7 ? 0 : 1);
+      finishTurn(s.leaf, s.a, target);
+    };
+    sp.addEventListener("wheel", (e) => {
+      if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+      e.preventDefault();
+      if (busy || Date.now() < wLock) return;
+      if (!wst) {
+        const dir = e.deltaX > 0 ? 1 : -1;
+        if ((dir > 0 && si >= spreads.length - 1) || (dir < 0 && si <= 0)) return;
+        const a = dir > 0 ? si : si - 1;
+        wst = { dir, a, dx: 0, leaf: setupTurn(a), p: dir > 0 ? 0 : 1 };
+      }
+      wst.dx -= e.deltaX;
+      const W = dbl ? pw * 1.4 : pw;
+      wst.p = wst.dir > 0 ? Math.min(1, Math.max(0, -wst.dx / W)) : 1 - Math.min(1, Math.max(0, wst.dx / W));
+      setP(wst.leaf, wst.p);
+      clearTimeout(wTimer);
+      wTimer = setTimeout(wEnd, 140);
+    }, { passive: false });
+  }
+  // ตอนเปิดหน้า: มุมกระดาษกระดกขึ้นเล็กน้อยแล้วกลับ ให้รู้ว่าลากพลิกได้
+  function peek() {
+    if (busy || si >= spreads.length - 1 || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const leaf = setupTurn(si);
+    setP(leaf, 0); leaf.offsetWidth;
+    busy = true;
+    leaf.style.transition = "transform 520ms cubic-bezier(.3,.7,.3,1)";
+    setP(leaf, dbl ? 0.13 : 0.18);
+    setTimeout(() => { busy = false; finishTurn(leaf, si, 0); }, 620);
   }
 
   function initBook() {
     const m = location.hash.match(/p=(\d+)/);
     render(m ? +m[1] : 1);
+    setTimeout(peek, 900);
     $("ec-prev").addEventListener("click", () => turn(-1));
     $("ec-next").addEventListener("click", () => turn(1));
     $("ec-form").addEventListener("submit", (e) => { e.preventDefault(); goPage(+$("ec-num").value || 1); });
