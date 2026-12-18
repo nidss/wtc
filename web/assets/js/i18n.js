@@ -4,6 +4,7 @@
    ========================================================= */
 window.I18N = {
   en: {
+    "nav.ticket": "E-Ticket", "tk.title": "E-Ticket", "tk.lead": "Open your E-Ticket any time and show the QR code at the registration desk.", "tk.use": "Use the phone number and email you registered with.", "tk.phone": "Registered phone number", "tk.email": "Registered email", "tk.open": "Open E-Ticket", "tk.noReg": "Not registered yet?", "tk.reg": "Register now", "tk.miss": "No registration matches this phone number and email. Please check and try again.", "tk.show": "Show this QR code at the registration desk, or print / save it.", "tk.again": "Open another ticket",
     "nav.about": "About", "nav.agenda": "Agenda", "nav.exhibition": "Exhibition", "nav.bn": "Business Networking",
     "nav.news": "News", "nav.register": "Register",
     "md.title": "Media Kit", "md.admin": "Staff (Admin)", "md.brand": "Design concept, colours and fonts", "md.motion": "30-second event video", "md.deck": "Design concept, 18 slides (Thai)",
@@ -104,6 +105,7 @@ window.I18N = {
     "err.link": "Record not found or the edit link is invalid.",
 
     "bnp.lead": "One-on-one business matchmaking between Thai exporters and international importers, held on the afternoon of Day 2. Create your business profile in advance so partners can find and book you.",
+    "bnp.dlTitle": "Find Business Partners", "bnp.dlSub": "Search companies, pick a partner group, then view profiles and request meetings right away.", "bnp.zAll": "All", "bnp.zTh": "Thai Suppliers & Exporters", "bnp.zIntl": "International Buyers", "bnp.clear": "Clear filters",
     "bnp.tabDir": "Find Partners", "bnp.tabJoin": "Create / Edit Profile", "bnp.search": "Search company, product or keyword",
     "bnp.need": "Enter your registration ID (e.g. WTC27-AB12CD) to import your details from the main registration system automatically.",
     "bnp.regId": "Registration ID", "bnp.load": "Load", "bnp.regErr": "Registration ID not found", "bnp.noReg": "Not registered yet?",
@@ -124,6 +126,7 @@ window.I18N = {
 
   zh: {
     "md.title": "宣传资料", "md.admin": "工作人员入口（Admin）", "md.brand": "设计理念、色彩与字体", "md.motion": "30 秒活动视频", "md.deck": "设计理念 18 页演示文稿（泰语）",
+    "nav.ticket": "电子门票", "tk.title": "电子门票 (E-Ticket)", "tk.lead": "随时打开您的电子门票，在现场登记处出示二维码。", "tk.use": "请使用注册时填写的电话号码和电子邮箱。", "tk.phone": "注册电话号码", "tk.email": "注册电子邮箱", "tk.open": "打开电子门票", "tk.noReg": "尚未注册？", "tk.reg": "立即注册", "tk.miss": "未找到与该电话号码和邮箱匹配的注册信息，请检查后重试。", "tk.show": "请在现场登记处出示此二维码，或打印 / 保存。", "tk.again": "打开其他门票",
     "nav.about": "关于大会", "nav.agenda": "日程", "nav.exhibition": "展览", "nav.bn": "商务对接",
     "nav.news": "新闻", "nav.register": "注册",
     "foot.about": "第八届世界木薯大会，由泰国商务部对外贸易厅联合政府、企业及农业界共同举办。",
@@ -223,6 +226,7 @@ window.I18N = {
     "err.link": "未找到记录，或修改链接无效。",
 
     "bnp.lead": "泰国出口商与外国进口商一对一商务洽谈，于大会第二天下午举行。请提前创建企业档案，方便合作伙伴查找并预约。",
+    "bnp.dlTitle": "寻找商业伙伴", "bnp.dlSub": "搜索公司、选择伙伴类别，即可查看简介并预约洽谈。", "bnp.zAll": "全部", "bnp.zTh": "泰国生产商与出口商", "bnp.zIntl": "海外采购商", "bnp.clear": "清除筛选",
     "bnp.tabDir": "寻找合作伙伴", "bnp.tabJoin": "创建 / 修改档案", "bnp.search": "搜索公司名称、产品或关键词",
     "bnp.need": "请输入注册编号（例如 WTC27-AB12CD），系统将自动导入您的注册信息。",
     "bnp.regId": "注册编号", "bnp.load": "导入", "bnp.regErr": "未找到注册编号", "bnp.noReg": "尚未注册？",

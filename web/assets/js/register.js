@@ -4,13 +4,6 @@
    - บันทึกร่างอัตโนมัติ (กลับมากรอกต่อได้ถ้าปิดหน้าไปก่อน)
    - ไฟล์แนบ (Company Profile / ไฟล์นำเสนอวิทยากร) เก็บใน FileStore (IndexedDB)
    ========================================================= */
-const TITLES = [
-  { id: "mr", th: "นาย", en: "Mr.", zh: "先生" },
-  { id: "mrs", th: "นาง", en: "Mrs.", zh: "女士" },
-  { id: "ms", th: "นางสาว", en: "Ms.", zh: "小姐" },
-  { id: "dr", th: "ดร.", en: "Dr.", zh: "博士" },
-  { id: "prof", th: "ศ. / Prof.", en: "Prof.", zh: "教授" },
-];
 const DIETS = [
   { id: "none", th: "ไม่มี", en: "None", zh: "无" },
   { id: "halal", th: "ฮาลาล", en: "Halal", zh: "清真" },
@@ -51,7 +44,6 @@ let editing = null;   // ข้อมูลที่กำลังแก้ไ�
 const pendingFiles = {}; // { profile: File, slides: File } ที่เลือกไว้แต่ยังไม่บันทึก
 const form = document.getElementById("reg-form");
 const $ = (id) => document.getElementById(id);
-const T = (th, en, zh) => tr({ th, en, zh });
 
 /* ---------- สร้างตัวเลือก ---------- */
 function chipHTML(name, list, type = "checkbox") {
@@ -303,7 +295,6 @@ function goTo(n) {
   go(n);
 }
 
-const labelOf = (list, id) => tr(list.find((o) => o.id === id)) || "-";
 const labelsOf = (list, ids) => (ids && ids.length ? ids.map((i) => labelOf(list, i)).join(", ") : "-");
 const dt = (v) => (v ? v.replace("T", " ") : "");
 
@@ -462,9 +453,6 @@ function syncVip(rec) {
   Store.log(`[VIP] ${i >= 0 ? "แก้ไขข้อมูล" : "ลงทะเบียนเอง"} ${rec.id} ${fullName(rec)} (${rec.delegation})${comps.length ? ` พร้อมผู้ติดตาม ${comps.length} คน` : ""}`);
 }
 
-// สิทธิ์เข้าร่วมทั้งหมด = กิจกรรมที่ลงทะเบียน + สิทธิ์พิเศษที่เจ้าหน้าที่มอบ (งานเลี้ยงต้อนรับ / กาล่า)
-const rights = (r) => [...new Set([...(r.invites || []), ...r.acts])].sort((a, b) => ACTIVITIES.findIndex((x) => x.id === a) - ACTIVITIES.findIndex((x) => x.id === b));
-const actLabel = (r, id) => labelOf(ACTIVITIES, id) + (id === "breakout" && r.room ? ` (${T("ห้อง", "Room", "会场")} ${r.room})` : "");
 
 function showDone(rec, wasEdit) {
   $("form-shell").style.display = "none";
@@ -475,23 +463,7 @@ function showDone(rec, wasEdit) {
   $("done-msg").innerHTML = wasEdit
     ? t("done.edit", "บันทึกการแก้ไขเรียบร้อยแล้ว ระบบได้แจ้งเจ้าหน้าที่และส่งอีเมลยืนยันฉบับปรับปรุงให้ท่าน")
     : t("done.new", "ลงทะเบียนสำเร็จ! ระบบได้ส่งอีเมลยืนยันพร้อม E-Ticket ไปยังอีเมลของท่านแล้ว");
-  $("tk-name").innerHTML = `${esc(labelOf(TITLES, rec.title))} ${esc(fullName(rec))}${rec.type === "vip" ? ` <span class="tk-vip">VIP</span>` : ""}`;
-  $("tk-meta").innerHTML = [
-    [t("f.org", "บริษัท / หน่วยงาน"), rec.org],
-    [t("f.country", "ประเทศ"), rec.country],
-    [t("rv.type", "ประเภทผู้เข้าร่วม"), labelOf(PARTICIPANT_TYPES, rec.type)],
-  ].map(([k, v]) => `<div><span>${esc(k)}</span>${esc(v)}</div>`).join("")
-    + `<div class="tk-rights"><span>${esc(T("สิทธิ์เข้าร่วม", "Access rights", "参会权限"))}</span>${rights(rec).map((a) => {
-      const act = ACTIVITIES.find((x) => x.id === a);
-      return `<em>${esc(dayDate(act.day))} · ${esc(actLabel(rec, a).replace(/\s*\((Welcome Reception|Gala Dinner|Field Trip)\)/, ""))}</em>`;
-    }).join("")}</div>`;
-  $("tk-id").textContent = rec.id;
-  // รูปโปรไฟล์บน E-Ticket (เฉพาะ VIP ที่อัปโหลดรูป)
-  const tkPhoto = $("tk-photo");
-  const pf = rec.type === "vip" && (rec.files || []).find((f) => f.kind === "photo");
-  tkPhoto.hidden = true;
-  if (pf) FileStore.url(pf.id).then((u) => { if (u) { tkPhoto.src = u; tkPhoto.hidden = false; } }).catch(() => {});
-  drawQR($("tk-qr"), `WTC2027|${rec.id}|${rec.token}`);
+  renderTicket(rec);
   $("edit-link").href = editUrl;
   $("bn-link").href = `networking.html?reg=${rec.id}#join`;
   $("bn-link").style.display = isBiz(rec.type) ? "" : "none";

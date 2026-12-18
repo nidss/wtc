@@ -77,6 +77,20 @@ function companyLogo(p, sampleLogo) {
   return `<div class="avatar">${esc(initials)}</div>`;
 }
 
+// ---------- รายชื่อคู่ค้าแบบตาราง (จัดกลุ่มตามตัวอักษรแรก) ----------
+let zone = "";
+const collator = new Intl.Collator(["th", "en"], { sensitivity: "base", numeric: true });
+// ชื่อที่ใช้เรียง/จัดกลุ่ม: ตัดคำนำหน้านิติบุคคล และสระหน้าไทย (เ แ โ ใ ไ) ออก
+const sortName = (org) => org.replace(/^(บริษัท|ห้างหุ้นส่วนจำกัด|หจก\.|สหกรณ์)\s*/, "").trim();
+function groupLetter(org) {
+  const n = sortName(org).replace(/^[เแโใไ]/, "");
+  const c = n.charAt(0).toUpperCase();
+  if (/[A-Z]/.test(c)) return c;
+  if (/[ก-ฮ]/.test(c)) return c;
+  return "#";
+}
+const labelsOf = (arr, ids) => (ids || []).map((i) => tr(arr.find((o) => o.id === i) || { th: i }));
+
 function renderDir() {
   const q = document.getElementById("q").value.trim().toLowerCase();
   const fc = document.getElementById("fl-country").value;
@@ -86,39 +100,66 @@ function renderDir() {
   const profiles = allProfiles();
   const logos = sampleLogos(profiles);
   const matches = profiles.filter((p) =>
+    (!zone || (zone === "th") === (p.country === "Thailand")) &&
     (!fc || p.country === fc) && (!fr || p.roles.includes(fr)) && (!fp || p.products.includes(fp)) && (!fl || p.langs.includes(fl)) &&
-    (!q || [p.org, p.desc, p.country, ...p.products.map((x) => tr(PRODUCTS.find((o) => o.id === x)))].join(" ").toLowerCase().includes(q)));
+    (!q || [p.org, p.desc, p.country, ...labelsOf(PRODUCTS, p.products)].join(" ").toLowerCase().includes(q)));
 
-  // รวมเฉพาะการ์ดตัวอย่างหลังค้นหา เพื่อให้ยังค้นเจอข้อมูลของทุกโปรไฟล์
+  // รวมเฉพาะรายการตัวอย่างที่ชื่อซ้ำหลังค้นหา เพื่อให้ยังค้นเจอข้อมูลของทุกโปรไฟล์
   const shown = new Set();
-  const list = matches.filter(p => {
+  const list = matches.filter((p) => {
     if (!logos.has(p.org)) return true;
     if (shown.has(p.org)) return false;
     shown.add(p.org);
     return true;
+  }).sort((a, b) => {
+    const la = groupLetter(a.org), lb = groupLetter(b.org);
+    const ta = /[ก-ฮ]/.test(la), tb = /[ก-ฮ]/.test(lb);
+    if (ta !== tb) return ta ? -1 : 1; // ชื่อไทยก่อน แล้วตามด้วย A-Z
+    return collator.compare(sortName(a.org).replace(/^[เแโใไ]/, ""), sortName(b.org).replace(/^[เแโใไ]/, ""));
   });
-  document.getElementById("dir-count").textContent = `${t("bnp.found", "พบ")} ${list.length} ${t("bnp.companies", "บริษัท")} · ${t("bnp.sample", "* ข้อมูลบริษัทตัวอย่าง (สมมติ) เพื่อสาธิตระบบ")}`;
-  const lbl = (arr, ids) => ids.map((i) => `<span class="tag">${esc(tr(arr.find((o) => o.id === i)))}</span>`).join("");
-  document.getElementById("dir").innerHTML = list.length ? list.map((p) => {
-    const isImp = p.roles.includes("importer");
-    return `<article class="biz ${isImp ? "imp" : ""}" data-biz="${esc(p.id)}" tabindex="0" role="button" aria-label="${esc(p.org)}">
-      <div class="biz-head">${companyLogo(p, logos.get(p.org))}
-        <div><h4>${esc(p.org)} ${p.mine ? `<span class="badge ok">${esc(t("bnp.you", "โปรไฟล์ของคุณ"))}</span>` : ""}</h4><div class="country">${esc(p.country)}</div></div></div>
-      <div class="tags">${p.roles.map((r) => `<span class="tag g">${esc(tr(BIZ_ROLES.find((o) => o.id === r)))}</span>`).join("")}${lbl(PRODUCTS, p.products)}</div>
-      <p>${esc(p.desc)}</p>
-      <div class="hint">${esc(t("bnp.langs", "ภาษาที่ใช้ในการเจรจา"))}: ${esc(p.langs.map((l) => tr(LANGS_SPOKEN.find((o) => o.id === l))).join(", "))}</div>
-      <div class="biz-foot">
-        <span class="biz-more">${esc(tr(TXT.more))} ${lc("arrow-right")}</span>
-        ${p.mine ? "" : `<button class="btn btn-navy btn-sm" data-meet="${p.id}">${esc(tr(TXT.meetShort))}</button>`}
-      </div>
-    </article>`;
-  }).join("") : `<div class="empty">${esc(t("bnp.none", "ไม่พบคู่ค้าที่ตรงกับเงื่อนไข"))}</div>`;
 
-  document.querySelectorAll("#dir [data-meet]").forEach((b) => b.addEventListener("click", (e) => { e.stopPropagation(); openMeet(b.dataset.meet); }));
-  document.querySelectorAll("#dir [data-biz]").forEach((c) => {
+  document.getElementById("dir-count").innerHTML = `${esc(tr(TXT.foundN))}: <b>${list.length}</b>`;
+  document.getElementById("dir-note").textContent = t("bnp.sample", "* ข้อมูลบริษัทตัวอย่าง (สมมติ) เพื่อสาธิตระบบ");
+  const filtered = q || fc || fr || fp || fl;
+  document.getElementById("dl-clear").hidden = !filtered;
+  document.querySelectorAll("#dl-zones button").forEach((b) => b.classList.toggle("on", b.dataset.zone === zone));
+
+  const table = document.getElementById("dir");
+  const index = document.getElementById("dl-index");
+  if (!list.length) {
+    table.innerHTML = `<tbody><tr><td class="empty">${esc(t("bnp.none", "ไม่พบคู่ค้าที่ตรงกับเงื่อนไข"))}</td></tr></tbody>`;
+    index.innerHTML = "";
+    return;
+  }
+  const letters = [];
+  let body = "", last = null;
+  list.forEach((p) => {
+    const L1 = groupLetter(p.org);
+    if (L1 !== last) {
+      last = L1; letters.push(L1);
+      body += `<tr class="dl-group" id="dl-g-${encodeURIComponent(L1)}"><th colspan="5" scope="rowgroup">${esc(L1)}</th></tr>`;
+    }
+    const prods = labelsOf(PRODUCTS, p.products);
+    body += `<tr class="dl-row" data-biz="${esc(p.id)}" tabindex="0" aria-label="${esc(p.org)}">
+      <td class="dl-name"><div><span class="dl-logo">${companyLogo(p, logos.get(p.org))}</span><span><b>${esc(p.org)}</b>${p.mine ? ` <span class="badge ok">${esc(t("bnp.you", "โปรไฟล์ของคุณ"))}</span>` : ""}</span></div></td>
+      <td class="dl-prod" data-k="${esc(tr(TXT.colProd))}">${esc(prods.slice(0, 2).join(", "))}${prods.length > 2 ? ` <span class="dl-more">+${prods.length - 2}</span>` : ""}</td>
+      <td class="dl-country" data-k="${esc(tr(TXT.colCountry))}">${esc(p.country)}</td>
+      <td class="dl-role" data-k="${esc(tr(TXT.colRole))}">${esc(labelsOf(BIZ_ROLES, p.roles).join(", "))}</td>
+      <td class="dl-act">${p.mine ? "" : `<button type="button" class="btn btn-ghost btn-sm" data-meet="${esc(p.id)}">${esc(tr(TXT.meetShort))}</button>`}${lc("chevron-right", "lc dl-go")}</td>
+    </tr>`;
+  });
+  table.innerHTML = `<thead><tr><th scope="col">${esc(tr(TXT.colName))}</th><th scope="col">${esc(tr(TXT.colProd))}</th><th scope="col">${esc(tr(TXT.colCountry))}</th><th scope="col">${esc(tr(TXT.colRole))}</th><th scope="col"><span class="sr-only">${esc(tr(TXT.meetShort))}</span></th></tr></thead><tbody>${body}</tbody>`;
+  index.innerHTML = letters.map((l) => `<a href="#dl-g-${encodeURIComponent(l)}" data-l="${esc(l)}">${esc(l)}</a>`).join("");
+
+  table.querySelectorAll("[data-meet]").forEach((b) => b.addEventListener("click", (e) => { e.stopPropagation(); openMeet(b.dataset.meet); }));
+  table.querySelectorAll("[data-biz]").forEach((c) => {
     c.addEventListener("click", () => goCompany(c.dataset.biz));
     c.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); goCompany(c.dataset.biz); } });
   });
+}
+function clearFilters() {
+  ["q", "fl-country", "fl-role", "fl-product", "fl-lang"].forEach((id) => (document.getElementById(id).value = ""));
+  renderDir();
 }
 
 /* ---------- นัดหมาย ---------- */
@@ -270,6 +311,16 @@ document.addEventListener("DOMContentLoaded", () => {
   }));
   ["q", "fl-country", "fl-role", "fl-product", "fl-lang"].forEach((id) =>
     document.getElementById(id).addEventListener("input", renderDir));
+  document.getElementById("dl-clear").addEventListener("click", clearFilters);
+  document.querySelectorAll("#dl-zones button").forEach((b) => b.addEventListener("click", () => { zone = b.dataset.zone; renderDir(); }));
+  // ดัชนีตัวอักษร: เลื่อนไปกลุ่มนั้นโดยไม่เปลี่ยน hash (hash ใช้สลับหน้าค้นหา/สร้างโปรไฟล์)
+  document.getElementById("dl-index").addEventListener("click", (e) => {
+    const a = e.target.closest("a[data-l]");
+    if (!a) return;
+    e.preventDefault();
+    document.getElementById("dl-g-" + encodeURIComponent(a.dataset.l)).scrollIntoView({ behavior: "smooth", block: "start" });
+    document.querySelectorAll("#dl-index a").forEach((x) => x.classList.toggle("on", x === a));
+  });
   document.getElementById("b-load").addEventListener("click", () => loadReg(false));
   document.getElementById("b-file").addEventListener("change", (e) => {
     document.getElementById("b-file-name").textContent = e.target.files[0] ? e.target.files[0].name : "";
@@ -298,6 +349,11 @@ document.addEventListener("DOMContentLoaded", () => {
    ========================================================= */
 const TXT = {
   more: { th: "ดูรายละเอียด", en: "View details", zh: "查看详情" },
+  foundN: { th: "พบคู่ค้า", en: "Partners found", zh: "找到合作伙伴" },
+  colName: { th: "ชื่อบริษัท", en: "Company", zh: "公司名称" },
+  colProd: { th: "สินค้า", en: "Products", zh: "产品" },
+  colCountry: { th: "ประเทศ", en: "Country", zh: "国家" },
+  colRole: { th: "บทบาท", en: "Role", zh: "角色" },
   meetShort: { th: "ขอนัดหมาย", en: "Request meeting", zh: "预约洽谈" },
   meet: { th: "ขอนัดหมายเจรจาธุรกิจ", en: "Request a meeting", zh: "预约商务洽谈" },
   dl: { th: "ดาวน์โหลดโปรไฟล์ (PDF)", en: "Download profile (PDF)", zh: "下载企业简介 (PDF)" },

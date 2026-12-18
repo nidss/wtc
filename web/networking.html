@@ -33,18 +33,37 @@
       </div>
     </div>
 
-    <!-- DIRECTORY -->
+    <!-- DIRECTORY: รายชื่อแบบตาราง จัดกลุ่มตามตัวอักษร -->
     <section id="v-directory">
-      <div class="dir-tools">
-        <div class="field"><label for="q" class="sr-only">Search</label>
-          <input id="q" type="search" data-i18n-ph="bnp.search" placeholder="ค้นหาชื่อบริษัท สินค้า หรือคำสำคัญ"></div>
-        <div class="field"><select id="fl-country"></select></div>
-        <div class="field"><select id="fl-role"></select></div>
-        <div class="field"><select id="fl-product"></select></div>
-        <div class="field"><select id="fl-lang"></select></div>
+      <div class="dl-head">
+        <div>
+          <div class="kicker">Business Networking</div>
+          <h2 data-i18n="bnp.dlTitle">ค้นหาคู่ค้าทางธุรกิจ</h2>
+          <p data-i18n="bnp.dlSub">ค้นหาบริษัท เลือกกลุ่มคู่ค้า แล้วดูโปรไฟล์และขอนัดหมายได้ทันที</p>
+        </div>
+        <a class="btn btn-ghost dl-cat" href="e-catalog.html"><svg class="lc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg> E-Catalog</a>
       </div>
-      <p class="hint" id="dir-count"></p>
-      <div class="dir-grid" id="dir"></div>
+      <div class="dl-zones" role="tablist" id="dl-zones">
+        <button type="button" role="tab" data-zone="" class="on" data-i18n="bnp.zAll">ทั้งหมด</button>
+        <button type="button" role="tab" data-zone="th" data-i18n="bnp.zTh">ผู้ผลิตและผู้ส่งออกไทย</button>
+        <button type="button" role="tab" data-zone="intl" data-i18n="bnp.zIntl">ผู้นำเข้าต่างประเทศ</button>
+      </div>
+      <div class="dl-filter">
+        <label for="q" class="sr-only">Search</label>
+        <input id="q" type="search" data-i18n-ph="bnp.search" placeholder="ค้นหาชื่อบริษัท สินค้า หรือคำสำคัญ">
+        <div class="dl-selects">
+          <select id="fl-product" aria-label="Product"></select>
+          <select id="fl-country" aria-label="Country"></select>
+          <select id="fl-role" aria-label="Role"></select>
+          <select id="fl-lang" aria-label="Language"></select>
+        </div>
+      </div>
+      <div class="dl-count"><span id="dir-count"></span><button type="button" class="link-btn" id="dl-clear" data-i18n="bnp.clear">ล้างตัวกรอง</button></div>
+      <div class="dl-wrap">
+        <div class="dl-table-wrap"><table class="dl-table" id="dir"></table></div>
+        <nav class="dl-index" id="dl-index" aria-label="A-Z"></nav>
+      </div>
+      <p class="hint dl-note" id="dir-note"></p>
     </section>
 
     <!-- รายละเอียดบริษัท (แสดงเป็นหน้า ไม่ใช่ popup) : networking.html?c=ID -->

@@ -405,6 +405,7 @@ function renderHeader(active, solid) {
       <li><a href="${home}#agenda" data-i18n="nav.agenda">กำหนดการ</a></li>
       <li><a href="networking.html" class="${active === "bn" ? "active" : ""}" data-i18n="nav.bn">Business Networking</a></li>
       <li><a href="${home}#news" data-i18n="nav.news">ข่าวสาร</a></li>
+      <li><a href="ticket.html" class="${active === "ticket" ? "active" : ""}" data-i18n="nav.ticket">บัตรเข้างาน</a></li>
     </ul>
     <div class="lang-switch" role="group" aria-label="Language">
       <button data-lang="th">TH</button><button data-lang="en">EN</button><button data-lang="zh">中文</button>
@@ -436,6 +437,7 @@ function renderFooter() {
         <h5 data-i18n="foot.links">ลิงก์ด่วน</h5>
         <ul>
           <li><a href="register.html" data-i18n="nav.register">ลงทะเบียน</a></li>
+          <li><a href="ticket.html" data-i18n="nav.ticket">บัตรเข้างาน</a></li>
           <li><a href="networking.html" data-i18n="nav.bn">Business Networking</a></li>
           <li><a href="e-catalog.html">E-Catalog</a></li>
           <li><a href="index.html#agenda" data-i18n="nav.agenda">กำหนดการ</a></li>

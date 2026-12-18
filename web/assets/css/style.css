@@ -106,7 +106,7 @@ p { margin: 0 0 1em; }
 .brand-text small { font-size: .7rem; color: var(--gold-300); letter-spacing: .14em; }
 .nav-links { display: flex; gap: 4px; margin-left: auto; list-style: none; padding: 0; margin-block: 0; }
 .nav-links a {
-  display: block; padding: 8px 12px; color: #dfe6ff; text-decoration: none;
+  display: block; padding: 8px 12px; color: #dfe6ff; text-decoration: none; white-space: nowrap;
   font-family: var(--font-th); font-size: .95rem; border-radius: 8px;
 }
 .nav-links a:hover, .nav-links a.active { color: var(--gold-300); }
@@ -119,7 +119,8 @@ p { margin: 0 0 1em; }
 .nav-cta { margin-left: 8px; }
 .menu-toggle { display: none; background: none; border: 0; color: #fff; cursor: pointer; padding: 6px; }
 
-@media (max-width: 1080px) {
+/* เมนูครบ 6 รายการ + ภาษา + ปุ่มลงทะเบียน ต้องกว้างราว 1180px จึงเปลี่ยนเป็นเมนูพับก่อนถึงขนาดนั้น */
+@media (max-width: 1200px) {
   .nav-links, .nav-cta { display: none; }
   .menu-toggle { display: block; margin-left: auto; }
   .site-header.open .nav-links {
@@ -661,32 +662,89 @@ html[lang="th"] .hero-date, html[lang="zh"] .hero-date { font-family: var(--font
 .modal-box h3 { color: var(--navy-800); }
 .modal-close { position: absolute; right: 16px; top: 14px; background: none; border: 0; font-size: 1.6rem; cursor: pointer; color: var(--muted); }
 
-/* ---------- Directory ---------- */
-.dir-tools { display: grid; grid-template-columns: 2fr repeat(4, 1fr); gap: 12px; margin-bottom: 22px; }
-.dir-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-.biz {
-  background: #fff; border-radius: var(--radius); padding: 22px; box-shadow: 0 10px 30px -20px rgba(6, 20, 64, .45);
-  display: flex; flex-direction: column; gap: 10px; border-top: 4px solid var(--navy-700);
-}
-.biz.imp { border-top-color: var(--gold-500); }
-.biz-head, #meet-with { display: flex; gap: 12px; align-items: center; }
+/* ---------- หน้าบัตรเข้างาน (ticket.html) ---------- */
+.tk-main { background: #f3f5fb; }
+.tk-find { max-width: 560px; margin: 0 auto; background: #fff; border: 1px solid #e3e7f3; border-radius: 18px; padding: 28px; box-shadow: 0 20px 50px -34px rgba(6, 20, 64, .45); display: grid; gap: 16px; }
+.tk-find h2 { margin: 0; color: var(--navy-800); font-size: 1.4rem; }
+.tk-find > .hint { margin: 0; font-size: .95rem; }
+.tk-find .alert { margin: 0; }
+.tk-find[hidden], .tk-find [hidden], .tk-result[hidden] { display: none; }
+.tk-submit { display: flex; justify-content: flex-end; }
+.tk-reg { display: flex; justify-content: space-between; align-items: center; gap: 12px; border-top: 1px solid #e9ecf5; padding-top: 16px; color: var(--muted); font-size: .92rem; }
+.tk-reg .lc { width: 16px; height: 16px; }
+.tk-result { max-width: 920px; margin: 0 auto; }
+.tk-show { text-align: center; margin: 16px 0 0; }
+.tk-actions { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; margin-top: 18px; }
+@media (max-width: 520px) { .tk-find { padding: 20px; } .tk-submit .btn { width: 100%; } }
+
+/* ---------- Directory: รายชื่อคู่ค้าแบบตาราง ---------- */
+#meet-with { display: flex; gap: 12px; align-items: center; }
 .company-logo { width: 52px; height: 52px; flex: none; }
 .sample-wordmark { flex: 0 0 52px; text-align: center; color: var(--navy-800); font: 600 1.2rem/1.2 var(--font-display); }
 .sample-wordmark small { display: block; color: var(--gold-700); font-size: .75rem; }
 #meet-with .company-logo { width: 36px; height: 36px; }
 .avatar { width: 46px; height: 46px; border-radius: 12px; background: var(--navy-800); color: var(--gold-300); display: grid; place-items: center; font-family: var(--font-display); font-size: 1.1rem; flex: none; }
-.biz h4 { margin: 0; color: var(--navy-800); font-size: 1.02rem; }
-.biz .country { font-size: .82rem; color: var(--muted); }
-.biz p { margin: 0; color: var(--muted); font-size: .9rem; flex: 1; }
-.biz-file { font-size: .88rem; color: var(--blue-500); text-decoration: none; font-weight: 500; }
-.biz-file:hover { text-decoration: underline; }
-/* การ์ดกดเปิดรายละเอียดได้ */
-.biz[data-biz] { cursor: pointer; transition: transform .2s, box-shadow .2s; }
-.biz[data-biz]:hover, .biz[data-biz]:focus-visible { transform: translateY(-3px); box-shadow: 0 18px 40px -22px rgba(6, 20, 64, .6); outline: none; }
-.biz[data-biz]:focus-visible { box-shadow: 0 0 0 3px rgba(220, 184, 102, .6); }
-.biz-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 4px; }
-.biz-more { font-size: .88rem; font-weight: 600; color: var(--blue-500); }
-.biz[data-biz]:hover .biz-more { text-decoration: underline; }
+.dl-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; margin-bottom: 20px; }
+.dl-head h2 { color: var(--navy-800); margin: 4px 0 6px; font-size: clamp(1.5rem, 2.6vw, 2rem); }
+.dl-head p { margin: 0; color: var(--muted); }
+.dl-cat { flex: none; background: #fff; }
+.dl-cat .lc { width: 18px; height: 18px; }
+.dl-zones { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
+.dl-zones button { border: 1px solid #dfe4f2; background: #fff; color: var(--navy-700); border-radius: 12px; padding: 13px 10px; font: 600 .95rem var(--font-th); cursor: pointer; transition: background .2s, color .2s; }
+.dl-zones button:hover { background: #f3f6ff; }
+.dl-zones button.on { background: var(--navy-800); border-color: var(--navy-800); color: #fff; }
+.dl-filter { background: #fff; border: 1px solid #e3e7f3; border-radius: 16px; padding: 14px; display: grid; gap: 10px; }
+.dl-filter input, .dl-filter select { width: 100%; height: 46px; border: 1px solid #dfe4f2; border-radius: 10px; padding: 0 14px; font: inherit; color: var(--navy-900); background-color: #fafbff; }
+.dl-selects { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.dl-count { display: flex; justify-content: space-between; align-items: center; margin: 18px 2px 10px; color: var(--muted); font-size: .92rem; }
+.dl-count b { color: var(--navy-800); }
+.dl-count .link-btn { text-decoration: none; font-weight: 600; }
+.dl-count .link-btn:hover { text-decoration: underline; }
+.dl-count [hidden] { display: none; }
+.dl-wrap { display: grid; grid-template-columns: 1fr 34px; gap: 14px; align-items: start; }
+.dl-table-wrap { background: #fff; border: 1px solid #e3e7f3; border-radius: 16px; overflow: hidden; }
+.dl-table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+.dl-table thead th { background: #f3f5fb; color: #5b678f; font-weight: 600; font-size: .8rem; text-align: left; padding: 12px 16px; border-bottom: 1px solid #e3e7f3; }
+.dl-table td { padding: 12px 16px; border-bottom: 1px solid #eef1f8; color: #46527a; vertical-align: middle; }
+.dl-group th { background: #fafbfe; text-align: left; padding: 6px 16px; font: 600 .82rem var(--font-display); color: var(--navy-800); border-bottom: 1px solid #eef1f8; scroll-margin-top: 96px; }
+.dl-row { cursor: pointer; transition: background .15s; }
+.dl-row:hover, .dl-row:focus-visible { background: #f6f8ff; outline: none; }
+.dl-row:focus-visible { box-shadow: inset 3px 0 0 var(--gold-500); }
+.dl-name > div { display: flex; align-items: center; gap: 12px; min-width: 240px; }
+.dl-name b { color: var(--navy-800); font-weight: 600; }
+.dl-logo { width: 36px; height: 36px; flex: none; display: grid; place-items: center; }
+.dl-logo .company-logo { width: 36px; height: 36px; }
+.dl-logo .avatar { width: 34px; height: 34px; border-radius: 9px; font-size: .85rem; }
+.dl-logo .sample-wordmark { flex: none; font-size: .8rem; }
+.dl-logo .sample-wordmark small { font-size: .55rem; }
+.dl-more { display: inline-block; font-size: .72rem; background: #eef2ff; color: var(--navy-700); border-radius: 99px; padding: 1px 7px; }
+.dl-act { text-align: right; white-space: nowrap; }
+.dl-act .btn { margin-right: 6px; }
+.dl-go { width: 18px; height: 18px; color: #a7b0cc; vertical-align: middle; }
+.dl-index { position: sticky; top: 96px; display: flex; flex-direction: column; align-items: center; gap: 2px; font: 600 .78rem var(--font-th); }
+.dl-index a { width: 28px; height: 22px; display: grid; place-items: center; border-radius: 99px; color: var(--navy-700); text-decoration: none; }
+.dl-index a:hover { background: #e8edfb; }
+.dl-index a.on { background: var(--navy-800); color: #fff; }
+.dl-note { margin-top: 12px; }
+.dl-table .empty { padding: 50px; }
+@media (max-width: 1000px) { .dl-selects { grid-template-columns: 1fr 1fr; } .dl-role, .dl-table thead th:nth-child(4) { display: none; } }
+@media (max-width: 720px) {
+  .dl-head { flex-direction: column; align-items: flex-start; }
+  .dl-zones { grid-template-columns: 1fr; gap: 6px; }
+  .dl-wrap { grid-template-columns: 1fr; }
+  .dl-index { display: none; }
+  .dl-table thead { display: none; }
+  .dl-table, .dl-table tbody { display: block; }
+  .dl-row { display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; padding: 12px 14px; border-bottom: 1px solid #eef1f8; }
+  .dl-row td { padding: 0; border: 0; }
+  .dl-row .dl-name { grid-column: 1; }
+  .dl-row .dl-name > div { min-width: 0; }
+  .dl-row .dl-act { grid-column: 2; grid-row: 1 / span 3; align-self: center; }
+  .dl-row .dl-act .btn { display: none; }
+  .dl-row .dl-prod, .dl-row .dl-country { grid-column: 1; padding-left: 48px; font-size: .84rem; }
+  .dl-group { display: block; }
+  .dl-group th { display: block; }
+}
 
 /* หน้าต่างรายละเอียดบริษัท */
 /* หน้ารายละเอียดบริษัท (แสดงในหน้า ไม่ใช่ popup) */
@@ -738,8 +796,6 @@ body.bn-company .page-hero p { display: none; }
 .tag { font-size: .74rem; padding: 3px 9px; border-radius: 999px; background: #eef2ff; color: var(--navy-700); font-family: var(--font-th); }
 .tag.g { background: #fbf3dc; color: var(--gold-700); }
 .empty { text-align: center; padding: 50px; color: var(--muted); grid-column: 1/-1; }
-@media (max-width: 1000px) { .dir-tools { grid-template-columns: 1fr 1fr; } .dir-tools .field:first-child { grid-column: span 2; } .dir-grid { grid-template-columns: repeat(2, 1fr); } }
-@media (max-width: 620px) { .dir-tools { grid-template-columns: 1fr; } .dir-tools .field:first-child { grid-column: auto; } .dir-grid { grid-template-columns: 1fr; } }
 
 .split-tabs { display: inline-flex; background: #fff; border-radius: 999px; padding: 5px; box-shadow: var(--shadow); margin-bottom: 30px; }
 .split-tabs button { border: 0; background: none; padding: 10px 22px; border-radius: 999px; cursor: pointer; font-family: var(--font-th); color: var(--navy-800); font-size: .95rem; }
