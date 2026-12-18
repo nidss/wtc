@@ -162,6 +162,8 @@ function printSection(cls) {
 
 function renderAll() {
   renderActs(); renderAgenda(); renderZones(); renderMap(); renderExhibitors(); renderNews(); renderPartners();
+  const ec = document.getElementById("ec-home");
+  if (ec) ECatalog.home(ec);
 }
 
 document.addEventListener("DOMContentLoaded", () => {

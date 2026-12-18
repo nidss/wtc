@@ -408,3 +408,38 @@ const NEWS_DEFAULT = JSON.parse(JSON.stringify(NEWS));
   const cms = Store.get("wtc27_cms", null);
   if (cms && Array.isArray(cms.news)) NEWS.splice(0, NEWS.length, ...cms.news);
 })();
+
+/* ---------- Business Networking / E-Catalog: บริษัทตัวอย่างและรูปสินค้า ---------- */
+// โปรไฟล์ตัวอย่าง (บริษัทสมมติ เพื่อสาธิตระบบค้นหา)
+const SAMPLE_BN = [
+  { id: "S1", logo: "golden-root.svg", org: "Golden Root Starch Co., Ltd.", country: "Thailand", roles: ["producer", "exporter"], products: ["native", "modified"], langs: ["th", "en", "zh"], interp: "none",
+    desc: "Native and modified tapioca starch producer, 1,200 t/day capacity. FSSC 22000, Halal, Kosher certified.",
+    founded: 1996, staff: "350", volume: "1,200 t/day", certs: ["FSSC 22000", "Halal", "Kosher", "ISO 14001"], markets: "China, Japan, Indonesia, EU", web: "goldenroot.example", use: ["food", "paper"], contact: "Mr. Somchai P. · Export Manager" },
+  { id: "S2", logo: "isan-tapioca.svg", org: "Isan Tapioca Export Co., Ltd.", country: "Thailand", roles: ["exporter"], products: ["chips", "pellets"], langs: ["th", "en"], interp: "th-zh",
+    desc: "Tapioca chips and pellets exporter from Nakhon Ratchasima, shipping bulk and container to Asia and Europe.",
+    founded: 2004, staff: "120", volume: "40,000 t/month", certs: ["GMP", "HACCP"], markets: "China, Vietnam, Netherlands", web: "isantapioca.example", use: ["feed", "energy"], contact: "Ms. Kanokwan S. · Sales Director" },
+  { id: "S3", logo: "chao-phraya.svg", org: "Chao Phraya Sago Industry", country: "Thailand", roles: ["producer", "exporter"], products: ["sago", "native"], langs: ["th", "en"], interp: "none",
+    desc: "Tapioca pearl and sago manufacturer for bubble tea and dessert brands worldwide.",
+    founded: 1988, staff: "210", volume: "150 t/day", certs: ["BRCGS", "Halal", "FDA"], markets: "Taiwan, USA, Australia, Middle East", web: "cpsago.example", use: ["food"], contact: "Mr. Anan T. · Managing Director" },
+  { id: "S4", logo: "anatolia.svg", org: "Anatolia Food Ingredients", country: "Türkiye", roles: ["importer"], products: ["native", "modified"], langs: ["en"], interp: "th-en",
+    desc: "Food ingredient distributor seeking modified starch for confectionery and dairy applications.",
+    founded: 2011, staff: "85", volume: "2,000 t/month (target)", certs: ["ISO 22000"], markets: "Türkiye, Balkans, Caucasus", web: "anatoliafood.example", use: ["food"], contact: "Mr. Emre K. · Procurement Head" },
+  { id: "S5", logo: "guangxi-feed.svg", org: "Guangxi Feed Trading", country: "China", roles: ["importer"], products: ["chips", "pellets", "pulp"], langs: ["zh"], interp: "th-zh",
+    desc: "Animal feed and ethanol raw material buyer, 30,000 t/month import volume.",
+    founded: 2002, staff: "160", volume: "30,000 t/month", certs: ["ISO 9001"], markets: "Southern China", web: "gxfeed.example", use: ["feed", "energy"], contact: "Mr. Li Wei · General Manager" },
+  { id: "S6", logo: "seoul-bio.svg", org: "Seoul Bio Materials", country: "Korea", roles: ["importer"], products: ["modified"], langs: ["en"], interp: "th-en",
+    desc: "Bioplastic and packaging company looking for long-term starch supply partners.",
+    founded: 2015, staff: "60", volume: "800 t/month", certs: ["ISO 9001", "OK Compost"], markets: "Korea, Japan", web: "seoulbio.example", use: ["bioplastic"], contact: "Ms. Park Ji-yeon · Sourcing Lead" },
+  { id: "S7", logo: "rio-paper.svg", org: "Rio Paper Solutions", country: "Brazil", roles: ["importer"], products: ["modified"], langs: ["en", "other"], interp: "th-en",
+    desc: "Paper mill group sourcing cationic and oxidized tapioca starch.",
+    founded: 1979, staff: "1,400", volume: "5,000 t/month", certs: ["FSC", "ISO 14001"], markets: "Brazil, Latin America", web: "riopaper.example", use: ["paper"], contact: "Mr. Carlos M. · Raw Materials Buyer" },
+  { id: "S8", logo: "gulf-dessert.svg", org: "Gulf Dessert Trading LLC", country: "United Arab Emirates", roles: ["importer"], products: ["sago", "native"], langs: ["en"], interp: "th-en",
+    desc: "Importer of tapioca pearls and starch for the Middle East food service market.",
+    founded: 2009, staff: "45", volume: "600 t/month", certs: ["Halal", "ISO 22000"], markets: "UAE, Saudi Arabia, Oman, Qatar", web: "gulfdessert.example", use: ["food"], contact: "Mr. Omar H. · Partner" },
+  { id: "S9", logo: "mumbai-textile.svg", org: "Mumbai Textile Sizing", country: "India", roles: ["importer"], products: ["modified", "native"], langs: ["en"], interp: "th-en",
+    desc: "Textile sizing agent manufacturer seeking consistent quality starch supply.",
+    founded: 1998, staff: "230", volume: "1,500 t/month", certs: ["ISO 9001"], markets: "India, Bangladesh, Sri Lanka", web: "mumbaitextile.example", use: ["textile"], contact: "Mr. Rakesh S. · Purchase Manager" },
+];
+/* รูปสินค้า (ภาพตัดพื้น) ตามประเภทสินค้าและอุตสาหกรรมปลายน้ำ */
+const PRODUCT_IMG = { chips: "chips", pellets: "pellets", native: "native-starch", modified: "modified-starch", pulp: "pulp", sago: "sago" };
+const USE_IMG = { food: "bubble-tea", feed: "animal-feed", paper: "paper", textile: "textile", energy: "bioethanol", bioplastic: "bioplastic", pharma: "cosmetics" };

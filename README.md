@@ -22,6 +22,7 @@
 | หน้าแรก | [`web/index.html`](https://nidss.github.io/wtc/web/) | Hero, นับถอยหลัง, ไฮไลต์กิจกรรม, กำหนดการ, นิทรรศการ 3 โซน, ข่าว, หน่วยงานร่วม |
 | ลงทะเบียน | [`web/register.html`](https://nidss.github.io/wtc/web/register.html) | ฟอร์ม 4 ขั้น (เมนูขั้นตอนด้านบน), เลือกห้องย่อย, วิทยากรแนบไฟล์นำเสนอ, ผู้ติดตาม, อาหาร (เฉพาะ VIP), บันทึกร่างอัตโนมัติ, PDPA, E-Ticket + QR Code, ลิงก์แก้ไขข้อมูล |
 | Business Networking | [`web/networking.html`](https://nidss.github.io/wtc/web/networking.html) | ทำเนียบบริษัท ค้นหา/กรอง, สร้างโปรไฟล์ + อัปโหลดเอกสาร, ขอนัดหมายเจรจา |
+| E-Catalog แนะนำคู่ธุรกิจ | [`web/e-catalog.html`](https://nidss.github.io/wtc/web/e-catalog.html) | แคตตาล็อกอ่านทีละหน้า (ปก สารบัญ หน้าคั่นหมวด หน้าบริษัท) สร้างจากข้อมูล Business Networking, ไปหน้าที่ต้องการ, ขยายหน้า, พิมพ์ / บันทึก PDF |
 | หลังบ้าน (Dashboard) | [`web/admin.html`](https://nidss.github.io/wtc/web/admin.html) | ภาพรวม, ผู้ลงทะเบียน (มอบสิทธิ์งานเลี้ยง), คณะผู้แทน VIP, ห้องย่อยและวิทยากร, MOU / MOA, BN + e-Catalog, เช็กอิน, CMS, คลังไฟล์, รายงาน Excel / PDF |
 | เช็กอินหน้างาน | [`web/checkin.html`](https://nidss.github.io/wtc/web/checkin.html) | สแกน QR / กรอกรหัส / ค้นหาชื่อ แยกตามกิจกรรม (รวมงานที่ต้องได้รับเชิญ) พิมพ์บัตรใหม่หน้างาน พร้อมยอดแบบ real-time |
 | จอ Business Matching | [`web/matching-board.html`](https://nidss.github.io/wtc/web/matching-board.html) | จอหน้างานแสดงคู่เจรจา NOW / NEXT และหมายเลขโต๊ะ อัปเดตอัตโนมัติ |
