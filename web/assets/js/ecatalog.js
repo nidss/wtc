@@ -168,42 +168,114 @@ const ECatalog = (() => {
     ].map(([v, k]) => `<div><b>${v}</b><span>${esc(tr(k))}</span></div>`).join("");
   }
 
-  /* ---------- หน้าอ่านเต็ม ---------- */
-  let cur = 1, total = 1, io = null, jumping = 0;
-  function book(el) {
-    const b = build();
-    total = b.total;
-    el.innerHTML = b.pages.map((p, i) => `<div class="ec-sheet" id="p${i + 1}">${p}
-      <button type="button" class="ec-zbtn no-print" data-zoom="${i + 1}" aria-label="${esc(tr(T.page))} ${i + 1}">${lc("zoom-in")}</button>
-      <div class="ec-cap no-print">${esc(tr(T.page))} ${i + 1} / ${total}</div></div>`).join("");
-    document.getElementById("ec-total").textContent = total;
-    if (io) io.disconnect();
-    io = new IntersectionObserver((ents) => {
-      if (Date.now() < jumping) return; // ระหว่างเลื่อนไปหน้าที่เลือก ไม่ต้องอัปเดตเลขหน้าตามหน้าที่ผ่าน
-      ents.forEach((e) => { if (e.isIntersecting) setCur(+e.target.id.slice(1), false); });
-    }, { rootMargin: "-45% 0px -50% 0px" });
-    el.querySelectorAll(".ec-sheet").forEach((s) => io.observe(s));
-  }
-  function setCur(n, scroll = true, smooth = true) {
-    cur = Math.min(Math.max(1, n), total);
-    document.getElementById("ec-num").value = cur;
-    document.getElementById("ec-prev").disabled = cur <= 1;
-    document.getElementById("ec-next").disabled = cur >= total;
-    if (scroll) {
-      const s = document.getElementById("p" + cur);
-      const top = s.getBoundingClientRect().top + scrollY - document.querySelector(".ec-bar").offsetHeight - 90;
-      jumping = Date.now() + (smooth ? 900 : 150);
-      scrollTo({ top, behavior: smooth ? "smooth" : "instant" });
+  /* ---------- หน้าอ่านเต็ม: เปิดแบบนิตยสาร ลากหน้าเพื่อพลิก ---------- */
+  // จอกว้าง = เปิดเป็นคู่หน้า (ปกหน้าอยู่ขวาเดี่ยว) · จอแคบ = ทีละหน้า
+  // การพลิกทุกแบบคือ "พลิกไปข้างหน้าจาก spread a ไป a+1" ที่ความคืบหน้า p (0..1); ย้อนกลับ = เล่น p จาก 1 ไป 0
+  let pages = [], total = 1, spreads = [], si = 0, dbl = false, pw = 0, busy = false;
+  const $ = (id) => document.getElementById(id);
+  const pageHtml = (n) => (n ? pages[n - 1] : "");
+  const spreadOf = (n) => Math.max(0, spreads.findIndex((s) => s.l === n || s.r === n));
+  const curPage = () => spreads[si].l || spreads[si].r;
+
+  function layout() {
+    const book = $("ec-book");
+    dbl = innerWidth >= 900;
+    const bar = document.querySelector(".ec-bar");
+    const availH = Math.max(360, innerHeight - (bar ? bar.offsetHeight : 60) - 150);
+    const availW = book.clientWidth;
+    pw = Math.floor(Math.min(dbl ? availW / 2 : availW, availH / 1.414));
+    spreads = [];
+    if (dbl) {
+      spreads.push({ l: 0, r: 1 });
+      for (let i = 2; i <= total; i += 2) spreads.push({ l: i, r: i + 1 <= total ? i + 1 : 0 });
+    } else {
+      for (let i = 1; i <= total; i++) spreads.push({ l: 0, r: i });
     }
-    history.replaceState(null, "", cur > 1 ? `#p=${cur}` : location.pathname + location.search);
-    if (document.getElementById("ec-zoom").classList.contains("on")) zoom(cur);
+    const sp = book.querySelector(".ec-spread");
+    sp.classList.toggle("dbl", dbl);
+    sp.style.setProperty("--pw", pw + "px");
   }
+  function fill(el, n) {
+    el.innerHTML = pageHtml(n);
+    el.dataset.n = n || "";
+    el.classList.toggle("empty", !n);
+    if (n && typeof hydrateFiles === "function") hydrateFiles(el);
+  }
+  function show() {
+    const sp = $("ec-book").querySelector(".ec-spread");
+    const s = spreads[si];
+    fill(sp.querySelector(".ec-slot.l"), s.l);
+    fill(sp.querySelector(".ec-slot.r"), s.r);
+    sp.querySelector(".ec-leaf").hidden = true;
+    sp.classList.toggle("closed-front", dbl && !s.l);
+    sp.classList.toggle("closed-back", dbl && !s.r);
+    const n = curPage();
+    $("ec-num").value = n;
+    $("ec-prev").disabled = si <= 0;
+    $("ec-next").disabled = si >= spreads.length - 1;
+    $("ec-cap").textContent = `${tr(T.page)} ${s.l && s.r ? `${s.l}–${s.r}` : s.l || s.r} / ${total}`;
+    history.replaceState(null, "", n > 1 ? `#p=${n}` : location.pathname + location.search);
+  }
+  // เตรียมใบที่กำลังพลิกจาก spread a ไป a+1
+  function setupTurn(a) {
+    const sp = $("ec-book").querySelector(".ec-spread");
+    const A = spreads[a], B = spreads[a + 1];
+    fill(sp.querySelector(".ec-slot.l"), A.l);
+    fill(sp.querySelector(".ec-slot.r"), B.r);
+    const leaf = sp.querySelector(".ec-leaf");
+    fill(leaf.querySelector(".front"), A.r);
+    fill(leaf.querySelector(".back"), dbl ? B.l : 0);
+    leaf.style.transition = "none";
+    leaf.hidden = false;
+    sp.classList.toggle("closed-front", dbl && !A.l);
+    sp.classList.toggle("closed-back", dbl && !B.r);
+    return leaf;
+  }
+  function setP(leaf, p) {
+    leaf.style.setProperty("--p", p.toFixed(3));
+    leaf.style.transform = `rotateY(${-180 * p}deg)`;
+  }
+  // เล่นแอนิเมชันจาก p ปัจจุบันไปยัง target แล้วจบที่ spread ปลายทาง
+  function finishTurn(leaf, a, target, done) {
+    busy = true;
+    const from = parseFloat(leaf.style.getPropertyValue("--p")) || 0;
+    const dur = Math.max(180, Math.abs(target - from) * 620);
+    leaf.style.transition = `transform ${dur}ms cubic-bezier(.3,.7,.3,1)`;
+    requestAnimationFrame(() => setP(leaf, target));
+    let ended = false;
+    const end = () => {
+      if (ended) return; ended = true;
+      busy = false;
+      si = target >= 1 ? a + 1 : a;
+      show();
+      done && done();
+    };
+    leaf.addEventListener("transitionend", end, { once: true });
+    setTimeout(end, dur + 120);
+  }
+  function turn(dir) {
+    if (busy) return;
+    if (dir > 0 && si < spreads.length - 1) {
+      const leaf = setupTurn(si); setP(leaf, 0); leaf.offsetWidth; finishTurn(leaf, si, 1);
+    } else if (dir < 0 && si > 0) {
+      const a = si - 1, leaf = setupTurn(a); setP(leaf, 1); leaf.offsetWidth; finishTurn(leaf, a, 0);
+    }
+  }
+  function goPage(n) {
+    n = Math.min(Math.max(1, n | 0), total);
+    const to = spreadOf(n);
+    if (to === si) return show();
+    if (Math.abs(to - si) === 1) return turn(to - si);
+    si = to; show();
+  }
+
   function zoom(n) {
-    const box = document.getElementById("ec-zoom");
-    const src = document.getElementById("p" + n);
-    if (!src) return;
-    cur = n;
-    box.querySelector(".ec-zoom-page").innerHTML = src.querySelector(".ec-page").outerHTML;
+    const box = $("ec-zoom");
+    if (n < 1 || n > total) return;
+    box.dataset.n = n;
+    const zp = box.querySelector(".ec-zoom-page");
+    zp.innerHTML = pageHtml(n);
+    if (typeof hydrateFiles === "function") hydrateFiles(zp);
     box.querySelector(".ec-zoom-n").textContent = `${tr(T.page)} ${n} / ${total}`;
     box.querySelector("[data-zp]").disabled = n <= 1;
     box.querySelector("[data-zn]").disabled = n >= total;
@@ -212,49 +284,108 @@ const ECatalog = (() => {
     document.body.style.overflow = "hidden";
   }
   function unzoom() {
-    const box = document.getElementById("ec-zoom");
+    const box = $("ec-zoom");
     box.classList.remove("on");
     box.setAttribute("aria-hidden", "true");
     document.body.style.overflow = "";
-    setCur(cur);
+    si = spreadOf(+box.dataset.n || curPage());
+    show();
   }
-  function initBook() {
-    const el = document.getElementById("ec-book");
-    book(el);
-    // เปิดลิงก์ #p=N: รอรูปและฟอนต์โหลดก่อนแล้วกระโดดไปหน้านั้นทันที (ตำแหน่งจะไม่คลาด)
-    const m = location.hash.match(/p=(\d+)/);
-    setCur(m ? +m[1] : 1, false);
-    if (m) {
-      const jump = () => setCur(+m[1], true, false);
-      if (document.readyState === "complete") jump(); else addEventListener("load", jump, { once: true });
-    }
-    document.getElementById("ec-prev").addEventListener("click", () => setCur(cur - 1));
-    document.getElementById("ec-next").addEventListener("click", () => setCur(cur + 1));
-    document.getElementById("ec-form").addEventListener("submit", (e) => { e.preventDefault(); setCur(+document.getElementById("ec-num").value || 1); });
-    document.getElementById("ec-print").addEventListener("click", () => print());
-    el.addEventListener("click", (e) => {
-      const go = e.target.closest("[data-go]");
-      if (go) { e.preventDefault(); return setCur(+go.dataset.go); }
-      if (e.target.closest("a")) return;
-      const z = e.target.closest("[data-zoom]") || e.target.closest(".ec-sheet");
-      if (z) zoom(+(z.dataset.zoom || z.id.slice(1)));
+
+  function render(keep) {
+    const b = build();
+    pages = b.pages; total = b.total;
+    const book = $("ec-book");
+    book.innerHTML = `<div class="ec-stage no-print"><div class="ec-spread">
+        <div class="ec-slot l"></div><div class="ec-slot r"></div>
+        <div class="ec-leaf" hidden><div class="ec-face front"></div><div class="ec-face back"></div></div>
+      </div></div>
+      <div class="ec-cap no-print" id="ec-cap"></div>
+      <div class="ec-print-all">${pages.map((p) => `<div class="ec-sheet">${p}</div>`).join("")}</div>`;
+    if (typeof hydrateFiles === "function") hydrateFiles(book.querySelector(".ec-print-all"));
+    $("ec-total").textContent = total;
+    layout();
+    si = spreadOf(keep || 1);
+    show();
+    bindDrag(book.querySelector(".ec-spread"));
+  }
+
+  // ลากด้วยเมาส์/นิ้ว: ลากไปซ้าย = หน้าถัดไป, ลากไปขวา = หน้าก่อน
+  let lastDrag = 0;
+  function bindDrag(sp) {
+    let st = null;
+    sp.addEventListener("pointerdown", (e) => {
+      if (busy || e.button > 0 || e.target.closest("a, button")) return;
+      st = { x: e.clientX, y: e.clientY, t: performance.now(), dir: 0, leaf: null, a: 0, id: e.pointerId };
     });
-    const box = document.getElementById("ec-zoom");
+    sp.addEventListener("pointermove", (e) => {
+      if (!st || e.pointerId !== st.id) return;
+      const dx = e.clientX - st.x, dy = e.clientY - st.y;
+      if (!st.dir) {
+        if (Math.abs(dx) < 8 || Math.abs(dx) < Math.abs(dy)) { if (Math.abs(dy) > 12) st = null; return; }
+        st.dir = dx < 0 ? 1 : -1;
+        if (st.dir > 0 && si >= spreads.length - 1) { st = null; return; }
+        if (st.dir < 0 && si <= 0) { st = null; return; }
+        st.a = st.dir > 0 ? si : si - 1;
+        st.leaf = setupTurn(st.a);
+        sp.setPointerCapture(e.pointerId);
+        sp.classList.add("dragging");
+      }
+      const W = dbl ? pw * 1.8 : pw * 1.1;
+      const p = st.dir > 0 ? Math.min(1, Math.max(0, -dx / W)) : 1 - Math.min(1, Math.max(0, dx / W));
+      st.p = p; st.vx = dx / Math.max(1, performance.now() - st.t);
+      setP(st.leaf, p);
+    });
+    const up = (e) => {
+      if (!st || e.pointerId !== st.id) return;
+      const s = st; st = null;
+      sp.classList.remove("dragging");
+      if (!s.dir) return;
+      lastDrag = Date.now();
+      const fast = Math.abs(s.vx) > 0.6;
+      let target;
+      if (s.dir > 0) target = s.p > 0.35 || (fast && s.vx < 0) ? 1 : 0;
+      else target = s.p < 0.65 || (fast && s.vx > 0) ? 0 : 1;
+      finishTurn(s.leaf, s.a, target);
+    };
+    sp.addEventListener("pointerup", up);
+    sp.addEventListener("pointercancel", up);
+  }
+
+  function initBook() {
+    const m = location.hash.match(/p=(\d+)/);
+    render(m ? +m[1] : 1);
+    $("ec-prev").addEventListener("click", () => turn(-1));
+    $("ec-next").addEventListener("click", () => turn(1));
+    $("ec-form").addEventListener("submit", (e) => { e.preventDefault(); goPage(+$("ec-num").value || 1); });
+    $("ec-print").addEventListener("click", () => print());
+    const book = $("ec-book");
+    book.addEventListener("click", (e) => {
+      if (Date.now() - lastDrag < 350 || busy) return;
+      if (e.target.closest("a")) return;
+      const slot = e.target.closest(".ec-slot:not(.empty)");
+      if (slot) zoom(+slot.dataset.n);
+    });
+    const box = $("ec-zoom");
     box.addEventListener("click", (e) => {
-      if (e.target.closest("[data-zp]")) return zoom(cur - 1);
-      if (e.target.closest("[data-zn]")) return zoom(cur + 1);
+      const n = +box.dataset.n;
+      if (e.target.closest("[data-zp]")) return zoom(n - 1);
+      if (e.target.closest("[data-zn]")) return zoom(n + 1);
       if (e.target.closest("[data-zc]") || e.target === box) return unzoom();
-      const go = e.target.closest("[data-go]");
-      if (go) { e.preventDefault(); zoom(+go.dataset.go); }
     });
     document.addEventListener("keydown", (e) => {
       if (e.target.matches("input")) return;
       const open = box.classList.contains("on");
       if (e.key === "Escape" && open) unzoom();
-      if (e.key === "ArrowRight") open ? cur < total && zoom(cur + 1) : setCur(cur + 1);
-      if (e.key === "ArrowLeft") open ? cur > 1 && zoom(cur - 1) : setCur(cur - 1);
+      if (e.key === "ArrowRight") open ? zoom(+box.dataset.n + 1) : turn(1);
+      if (e.key === "ArrowLeft") open ? zoom(+box.dataset.n - 1) : turn(-1);
     });
-    onLang(() => { const keep = cur; book(el); setCur(keep, false); });
+    let rz;
+    addEventListener("resize", () => {
+      clearTimeout(rz);
+      rz = setTimeout(() => { if (busy) return; const keep = curPage(); layout(); si = spreadOf(keep); show(); }, 150);
+    });
+    onLang(() => render(curPage()));
   }
 
   return { build, home, initBook };
