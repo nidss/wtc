@@ -69,7 +69,7 @@ const ECatalog = (() => {
     ${label ? `<div class="ec-foot"><span>WTC 2027 · E-CATALOG</span><span>${esc(label)}</span><span>${n} / ${total}</span></div>` : ""}</article>`;
 
   function cover(stats) {
-    return `<div class="ec-cover-bg" aria-hidden="true"><img src="assets/img/hero-leaf.webp" alt=""></div>
+    return `<div class="ec-cover-bg" aria-hidden="true"><img src="assets/img/hero-art.webp" alt=""></div>
       <div class="ec-cover-top"><img src="assets/img/logo-moc.png" alt=""><i></i><img src="assets/img/logo-dft.png" alt=""></div>
       <div class="ec-cover-body">
         <div class="ec-k">E-CATALOG</div>
@@ -130,7 +130,7 @@ const ECatalog = (() => {
       </div>`;
   }
   function back() {
-    return `<div class="ec-cover-bg" aria-hidden="true"><img src="assets/img/hero-leaf.webp" alt=""></div>
+    return `<div class="ec-cover-bg" aria-hidden="true"><img src="assets/img/hero-art.webp" alt=""></div>
       <div class="ec-back">
         <div class="ec-k">Business Networking</div>
         <h2>${esc(tr(T.backT))}</h2>
