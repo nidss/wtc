@@ -23,7 +23,7 @@
 | ลงทะเบียน | [`web/register.html`](https://nidss.github.io/wtc/web/register.html) | ฟอร์ม 4 ขั้น (เมนูขั้นตอนด้านบน), เลือกห้องย่อย, วิทยากรแนบไฟล์นำเสนอ, ผู้ติดตาม, อาหาร (เฉพาะ VIP), บันทึกร่างอัตโนมัติ, PDPA, E-Ticket + QR Code, ลิงก์แก้ไขข้อมูล |
 | บัตรเข้างาน | [`web/ticket.html`](https://nidss.github.io/wtc/web/ticket.html) | เปิด E-Ticket + QR Code ด้วยเบอร์โทรและอีเมลที่ลงทะเบียน, พิมพ์ / บันทึกบัตร, ลิงก์แก้ไขข้อมูล |
 | Business Networking | [`web/networking.html`](https://nidss.github.io/wtc/web/networking.html) | รายชื่อคู่ค้าแบบตาราง แยกกลุ่มผู้ส่งออกไทย / ผู้นำเข้า, ค้นหา/กรอง, จัดกลุ่มและดัชนีตามตัวอักษร, สร้างโปรไฟล์ + อัปโหลดเอกสาร, ขอนัดหมายเจรจา |
-| E-Catalog แนะนำคู่ธุรกิจ | [`web/e-catalog.html`](https://nidss.github.io/wtc/web/e-catalog.html) | แคตตาล็อกเปิดอ่านแบบนิตยสาร ลากหน้าเพื่อพลิก (จอใหญ่เปิดคู่หน้า มือถือทีละหน้า) เนื้อหาจากไฟล์ PDF `web/assets/catalog/WTC-2027-E-Catalog.pdf` (แปลงเป็นภาพทีละหน้า), ไปหน้าที่ต้องการ, ขยายหน้า, ดาวน์โหลด PDF |
+| E-Catalog แนะนำคู่ธุรกิจ | [`web/e-catalog.html`](https://nidss.github.io/wtc/web/e-catalog.html) | แคตตาล็อกเปิดอ่านแบบนิตยสาร ลากหน้าเพื่อพลิก กระดาษโค้งพับตามจุดลาก ใช้ไลบรารี [StPageFlip](https://github.com/Nodlik/StPageFlip) (จอใหญ่เปิดคู่หน้า มือถือทีละหน้า) เนื้อหาจากไฟล์ PDF `web/assets/catalog/WTC-2027-E-Catalog.pdf` (แปลงเป็นภาพทีละหน้า), ไปหน้าที่ต้องการ, ขยายหน้า, ดาวน์โหลด PDF |
 | หลังบ้าน (Dashboard) | [`web/admin.html`](https://nidss.github.io/wtc/web/admin.html) | ภาพรวม, ผู้ลงทะเบียน (มอบสิทธิ์งานเลี้ยง), คณะผู้แทน VIP, ห้องย่อยและวิทยากร, MOU / MOA, BN + e-Catalog, เช็กอิน, CMS, คลังไฟล์, รายงาน Excel / PDF |
 | เช็กอินหน้างาน | [`web/checkin.html`](https://nidss.github.io/wtc/web/checkin.html) | สแกน QR / กรอกรหัส / ค้นหาชื่อ แยกตามกิจกรรม (รวมงานที่ต้องได้รับเชิญ) พิมพ์บัตรใหม่หน้างาน พร้อมยอดแบบ real-time |
 | จอ Business Matching | [`web/matching-board.html`](https://nidss.github.io/wtc/web/matching-board.html) | จอหน้างานแสดงคู่เจรจา NOW / NEXT และหมายเลขโต๊ะ อัปเดตอัตโนมัติ |
@@ -131,4 +131,6 @@ GitHub Pages ใช้ branch `main` จากโฟลเดอร์ root ไ�
 ## สัญญาอนุญาตของไลบรารีภายนอก
 
 - [jsQR](https://github.com/cozmo/jsQR) 1.4.0: Apache License 2.0 (`web/assets/js/vendor/jsQR.min.js`)
+- [StPageFlip](https://github.com/Nodlik/StPageFlip) (npm `page-flip`) 2.0.7: MIT License (`web/assets/js/vendor/page-flip.browser.js`) ใช้ทำ E-Catalog ให้เปิดอ่านและพลิกหน้าเหมือนหนังสือ
+- [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) 1.4.4: MIT License (โหลดจาก jsDelivr) ใช้สร้าง QR Code บน E-Ticket
 - ฟอนต์จาก Google Fonts (Anuphan, Oswald, Anton, Noto Sans SC): SIL Open Font License

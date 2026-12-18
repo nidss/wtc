@@ -166,6 +166,21 @@
   - ทดสอบเวลาได้ด้วย `?t=14:10` · นอกเวลาเจรจาจะเลื่อนช่วงเวลาให้ดูอัตโนมัติ (โหมดสาธิต)
 - **e-Catalog:** รวม `companyDesc` จากการลงทะเบียน (หรือ `desc` จากโปรไฟล์ BN) ของผู้ประกอบการ แยกผู้ประกอบการไทย / ผู้นำเข้าต่างประเทศ พิมพ์เป็น PDF
 
+### E-Catalog แบบเปิดอ่านเหมือนหนังสือ (`e-catalog.html`)
+
+- **ไลบรารี:** [StPageFlip](https://github.com/Nodlik/StPageFlip) เวอร์ชัน 2.0.7 (npm: `page-flip`, MIT License) ไม่มี dependency อื่น
+  - เก็บไฟล์ไว้ในโปรเจกต์ที่ `web/assets/js/vendor/page-flip.browser.js` (ไม่โหลดจาก CDN) ใช้ผ่าน global `St.PageFlip`
+  - ทำให้หน้ากระดาษโค้งพับตามจุดที่ลากเมาส์ / นิ้ว มีเงา ปกหน้า-ปกหลังพลิกแบบแผ่นแข็ง หน้าในพลิกแบบกระดาษอ่อน
+- **ไลบรารีไม่ได้อ่าน PDF โดยตรง:** แปลง PDF เป็นภาพทีละหน้าก่อน (`assets/catalog/p01.webp` … กว้าง 1240px) แล้วให้ StPageFlip แสดงภาพเหล่านั้นแบบ HTML (`loadFromHTML`)
+  - เปลี่ยนเล่มใหม่: วาง PDF ทับ `assets/catalog/WTC-2027-E-Catalog.pdf` แปลงภาพใหม่ เช่น `pdftoppm -r 150 -png <pdf> p` แล้วแปลงเป็น WebP และแก้ `CATALOG` (จำนวนหน้า, สถิติบนการ์ดหน้าแรก) ใน `assets/js/ecatalog.js`
+  - ถ้าระบบจริงต้องการให้อัปโหลด PDF แล้วแสดงทันที ให้ backend แปลงเป็นภาพตอนอัปโหลด หรือใช้ [PDF.js](https://mozilla.github.io/pdf.js/) render หน้าเป็นภาพฝั่ง browser ก่อนส่งให้ StPageFlip
+- **การตั้งค่าที่ใช้** (`mount()` ใน `ecatalog.js`): `size: "fixed"` คำนวณขนาดหน้าเองให้พอดีความสูงจอ, `showCover: true`, `usePortrait` เปิดเฉพาะจอแคบกว่า 900px (ทีละหน้า), `disableFlipByClick: true`, `showPageCorners: true`, `flippingTime: 750` และสร้างเล่มใหม่เมื่อขนาดจอเปลี่ยนมาก
+- **ส่วนที่ปรับเพิ่มจากค่าเดิมของไลบรารี:**
+  - แทน `getFlipController().stopMove` ให้ลากเกินราวครึ่งหน้าก็พลิกได้ (ค่าเดิมต้องลากข้ามสันเล่ม ซึ่งบนมือถือคือขอบซ้ายจอ)
+  - กัน browser แย่ง gesture เมื่อปัดนิ้วแนวนอน (`touchmove` + `preventDefault`) แต่ปัดแนวตั้งยังเลื่อนหน้าเว็บได้
+  - รองรับทัชแพดปัดสองนิ้ว (`wheel` deltaX), ดับเบิลคลิก / ปุ่มแว่นขยายเพื่อขยายหน้า, ปุ่มลูกศรคีย์บอร์ด, ลิงก์ `#p=N`
+- **ถ้าย้ายไป React:** ใช้ [`react-pageflip`](https://github.com/Nodlik/react-pageflip) ซึ่งเป็น wrapper ของไลบรารีเดียวกัน ตั้งค่าแบบเดียวกันได้
+
 ### หลังบ้าน (`admin.html`)
 
 - **CMS:** แก้ข่าว กำหนดการ และค่าตั้งต้นของงานได้ ภาษาไทยต้องมี ภาษาอื่นไม่บังคับ
