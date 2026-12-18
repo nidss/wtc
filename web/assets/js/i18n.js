@@ -15,7 +15,6 @@ window.I18N = {
 
     "hero.sub": "Thai tapioca, driven by innovation, creating value for the world",
     "hero.date": "14 - 16 March 2027",
-    "hero.venue": "BANGKOK, THAILAND",
     "btn.register": "Register Now", "btn.bn": "Business Networking",
     "cd.days": "Days", "cd.hours": "Hours", "cd.mins": "Minutes", "cd.secs": "Seconds",
     "cd.note": "* Venues: Bangkok Marriott Marquis Queen's Park (14 Mar) and Queen Sirikit National Convention Center (15 Mar) · Programme subject to change by the Department of Foreign Trade",
@@ -133,7 +132,6 @@ window.I18N = {
 
     "hero.sub": "泰国木薯 以创新驱动 为世界创造价值",
     "hero.date": "2027 年 3 月 14 日 - 16 日",
-    "hero.venue": "泰国 · 曼谷",
     "btn.register": "立即注册", "btn.bn": "商务对接",
     "cd.days": "天", "cd.hours": "小时", "cd.mins": "分钟", "cd.secs": "秒",
     "cd.note": "* 地点：曼谷万豪侯爵皇后公园酒店（3 月 14 日）及诗丽吉王后国家会议中心（3 月 15 日）· 日程如有调整以泰国对外贸易厅公布为准",

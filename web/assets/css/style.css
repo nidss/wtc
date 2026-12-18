@@ -165,14 +165,13 @@ p { margin: 0 0 1em; }
 }
 .hero-rule { height: 2px; background: linear-gradient(90deg, transparent, #fff 30%, #fff); margin: 0 0 24px auto; width: 60%; opacity: .55; }
 .hero-slogan { font-family: var(--font-display); color: var(--cyan-400); letter-spacing: .14em; font-size: clamp(.95rem, 1.35vw, 1.2rem); margin: 0 0 10px; }
-.hero-sub { color: #c8d4ff; font-family: var(--font-th); font-size: 1rem; line-height: 1.7; margin: 0 0 38px; }
+.hero-sub { color: #c8d4ff; font-family: var(--font-th); font-size: 1rem; line-height: 1.7; margin: 0 0 18px; }
+/* วันที่จัดงาน: ตัวอักษรทองไล่สีแบบเดียวกับชื่องาน ไม่มีกรอบ */
 .hero-date {
-  display: inline-block; background: var(--gold-grad); color: var(--navy-900);
-  font-family: var(--font-th); font-weight: 500; font-size: clamp(.95rem, 1.35vw, 1.12rem);
-  padding: 9px 24px; border-radius: 10px; letter-spacing: .04em;
+  font-family: var(--font-display); font-weight: 600; font-size: clamp(1.45rem, 2.4vw, 2rem);
+  line-height: 1.25; letter-spacing: .06em; margin: 0 0 36px;
 }
-.hero-venue { font-family: var(--font-display); letter-spacing: .16em; font-size: 1.02rem; margin: 16px 0 38px; color: #dfe6ff; }
-html[lang="th"] .hero-venue, html[lang="zh"] .hero-venue { font-family: var(--font-th); letter-spacing: .04em; }
+html[lang="th"] .hero-date, html[lang="zh"] .hero-date { font-family: var(--font-th); letter-spacing: .02em; }
 .hero-ctas { display: flex; gap: 14px; justify-content: flex-end; flex-wrap: wrap; }
 
 .countdown { display: flex; gap: 10px; justify-content: flex-end; margin-top: 46px; }
