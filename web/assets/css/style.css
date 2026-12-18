@@ -1142,9 +1142,12 @@ table.data tr:hover td { background: #f8f9fe; }
 /* ปกหน้า / ปกหลัง */
 .ec-cover { background: radial-gradient(120% 80% at 80% 10%, #1c3fa8 0%, var(--navy-800) 45%, var(--navy-900) 100%); color: #fff; }
 .ec-cover-bg { position: absolute; inset: 0; pointer-events: none; }
-.ec-cover-bg img { position: absolute; width: 84%; right: -16%; top: 3%; opacity: .95; }
-.ec-cover-bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(6, 20, 64, .85) 0%, rgba(6, 20, 64, .35) 55%, rgba(6, 20, 64, 0) 80%), linear-gradient(0deg, rgba(6, 20, 64, .9) 0%, rgba(6, 20, 64, 0) 45%); }
-.ec-backcover .ec-cover-bg img { right: auto; left: 50%; top: 4%; transform: translateX(-50%); width: 80%; opacity: .16; }
+.ec-cover-bg img { position: absolute; width: 72%; right: -14%; bottom: -7%; opacity: .95; }
+/* ปกหน้า: ข้อความอยู่ครึ่งบน ภาพใบมันอยู่มุมขวาล่าง */
+.ec-cover:not(.ec-backcover) .ec-cover-body { margin-top: 13cqw; }
+.ec-cover:not(.ec-backcover) .ec-cover-date { margin-top: auto; max-width: 40cqw; border-top: 0; padding-top: 0; }
+.ec-cover-bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(6, 20, 64, .85) 0%, rgba(6, 20, 64, .35) 55%, rgba(6, 20, 64, 0) 80%), linear-gradient(0deg, rgba(6, 20, 64, .35) 0%, rgba(6, 20, 64, 0) 30%); }
+.ec-backcover .ec-cover-bg img { right: auto; bottom: auto; left: 50%; top: 4%; transform: translateX(-50%); width: 80%; opacity: .16; }
 .ec-cover-top { display: flex; align-items: center; gap: 2.4cqw; position: relative; }
 .ec-cover-top img { height: 9cqw; width: auto; flex: none; max-width: none; }
 .ec-cover-top i { width: .25cqw; height: 7cqw; background: rgba(255, 255, 255, .35); }
