@@ -74,6 +74,36 @@
     </div>
   </section>
 
+  <!-- ================= EXHIBITION ================= -->
+  <section class="section" id="exhibition">
+    <div class="container">
+      <div class="print-only"><h2>World Tapioca Conference 2027 · Exhibition Map</h2></div>
+      <div class="agenda-tools">
+        <div class="section-head reveal" style="margin-bottom:24px">
+          <div class="kicker" data-i18n="ex.kicker">นิทรรศการ</div>
+          <h2 class="section-title" data-i18n="ex.title">จากต้นน้ำ สู่ปลายน้ำ</h2>
+          <p class="section-lead" data-i18n="ex.lead">นิทรรศการแบบ Storytelling ที่เชื่อมโยงเรื่องราวอุตสาหกรรมมันสำปะหลังไทยครบทั้งห่วงโซ่อุปทาน</p>
+        </div>
+        <button class="btn btn-navy btn-sm no-print" id="map-pdf">
+          <svg class="lc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg>
+          <span data-i18n="btn.mapPdf">ดาวน์โหลดผังนิทรรศการ (PDF)</span>
+        </button>
+      </div>
+      <div class="zones" id="zones"></div>
+      <div class="map-wrap">
+        <div class="map-card reveal">
+          <h4 style="color:var(--navy-800)" data-i18n="ex.map">ผังนิทรรศการ (Exhibition Map)</h4>
+          <div id="floor-map"></div>
+          <p class="hint" data-i18n="ex.mapHint">คลิกที่บูธเพื่อดูรายชื่อหน่วยงาน · ผังเบื้องต้น ขนาดจริงขึ้นกับสถานที่จัดงาน</p>
+        </div>
+        <div class="exhibitor-list reveal">
+          <h4 data-i18n="ex.list">รายชื่อผู้ร่วมจัดแสดง</h4>
+          <div id="exhibitors"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- ================= ACTIVITIES ================= -->
   <section class="section section-dark" id="activities">
     <div class="container">
@@ -103,36 +133,6 @@
       <div class="tabs" id="agenda-tabs" role="tablist"></div>
       <div id="agenda-panels"></div>
       <p class="note" data-i18n="agenda.note">* กำหนดการเบื้องต้น อาจมีการเปลี่ยนแปลงตามความเหมาะสม รายชื่อวิทยากรและหัวข้อสัมมนาจะประกาศให้ทราบภายหลัง</p>
-    </div>
-  </section>
-
-  <!-- ================= EXHIBITION ================= -->
-  <section class="section section-white" id="exhibition">
-    <div class="container">
-      <div class="print-only"><h2>World Tapioca Conference 2027 · Exhibition Map</h2></div>
-      <div class="agenda-tools">
-        <div class="section-head reveal" style="margin-bottom:24px">
-          <div class="kicker" data-i18n="ex.kicker">นิทรรศการ</div>
-          <h2 class="section-title" data-i18n="ex.title">จากต้นน้ำ สู่ปลายน้ำ</h2>
-          <p class="section-lead" data-i18n="ex.lead">นิทรรศการแบบ Storytelling ที่เชื่อมโยงเรื่องราวอุตสาหกรรมมันสำปะหลังไทยครบทั้งห่วงโซ่อุปทาน</p>
-        </div>
-        <button class="btn btn-navy btn-sm no-print" id="map-pdf">
-          <svg class="lc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg>
-          <span data-i18n="btn.mapPdf">ดาวน์โหลดผังนิทรรศการ (PDF)</span>
-        </button>
-      </div>
-      <div class="zones" id="zones"></div>
-      <div class="map-wrap">
-        <div class="map-card reveal">
-          <h4 style="color:var(--navy-800)" data-i18n="ex.map">ผังนิทรรศการ (Exhibition Map)</h4>
-          <div id="floor-map"></div>
-          <p class="hint" data-i18n="ex.mapHint">คลิกที่บูธเพื่อดูรายชื่อหน่วยงาน · ผังเบื้องต้น ขนาดจริงขึ้นกับสถานที่จัดงาน</p>
-        </div>
-        <div class="exhibitor-list reveal">
-          <h4 data-i18n="ex.list">รายชื่อผู้ร่วมจัดแสดง</h4>
-          <div id="exhibitors"></div>
-        </div>
-      </div>
     </div>
   </section>
 

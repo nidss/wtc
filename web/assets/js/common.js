@@ -394,8 +394,8 @@ function renderHeader(active, solid) {
       <img src="assets/img/wordmark.svg" alt="World Tapioca Conference 2027" width="647" height="194"></a>
     <ul class="nav-links">
       <li><a href="${home}#about" data-i18n="nav.about">เกี่ยวกับงาน</a></li>
-      <li><a href="${home}#agenda" data-i18n="nav.agenda">กำหนดการ</a></li>
       <li><a href="${home}#exhibition" data-i18n="nav.exhibition">นิทรรศการ</a></li>
+      <li><a href="${home}#agenda" data-i18n="nav.agenda">กำหนดการ</a></li>
       <li><a href="networking.html" class="${active === "bn" ? "active" : ""}" data-i18n="nav.bn">Business Networking</a></li>
       <li><a href="${home}#news" data-i18n="nav.news">ข่าวสาร</a></li>
     </ul>
