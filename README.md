@@ -27,7 +27,7 @@
 | หลังบ้าน (Dashboard) | [`web/admin.html`](https://nidss.github.io/wtc/web/admin.html) | ภาพรวม, ผู้ลงทะเบียน (มอบสิทธิ์งานเลี้ยง), คณะผู้แทน VIP, ห้องย่อยและวิทยากร, MOU / MOA, BN + e-Catalog, เช็กอิน, CMS, คลังไฟล์, รายงาน Excel / PDF |
 | เช็กอินหน้างาน | [`web/checkin.html`](https://nidss.github.io/wtc/web/checkin.html) | สแกน QR / กรอกรหัส / ค้นหาชื่อ แยกตามกิจกรรม (รวมงานที่ต้องได้รับเชิญ) พิมพ์บัตรใหม่หน้างาน พร้อมยอดแบบ real-time |
 | จอ Business Matching | [`web/matching-board.html`](https://nidss.github.io/wtc/web/matching-board.html) | จอหน้างานแสดงคู่เจรจา NOW / NEXT และหมายเลขโต๊ะ อัปเดตอัตโนมัติ |
-| แนวคิดการออกแบบ | [`web/brand.html`](https://nidss.github.io/wtc/web/brand.html) | Big Idea, สี, ฟอนต์, องค์ประกอบกราฟิก, Responsive, ตัวอย่างหน้าจอแต่ละระบบ |
+| แนวคิดการออกแบบ | [`web/brand.html`](https://nidss.github.io/wtc/web/brand.html) | Big Idea ตาม KV ใหม่ (slogan 3 ภาษา, ภาพ KV, โลโก้), สี, ฟอนต์, องค์ประกอบกราฟิก, Responsive, ตัวอย่างหน้าจอแต่ละระบบ |
 
 **บัญชีเจ้าหน้าที่สำหรับสาธิต:** `admin` / `wtc2027`
 - รหัสนี้เขียนไว้ในโค้ดฝั่งเบราว์เซอร์ จึงไม่ปลอดภัย ใช้สาธิตเท่านั้น
@@ -39,7 +39,7 @@
 | ไฟล์ | รายละเอียด |
 |---|---|
 | `web/presentation/wtc2027-presentation-th.pptx` | PowerPoint แนวคิดการออกแบบ 18 สไลด์ (มี `-preview.pdf` คู่กัน) |
-| `web/brand-infographic/wtc2027-design-concept-th.jpg` | Brand Infographic ภาพยาวของหน้า brand.html |
+| `web/brand-infographic/wtc2027-design-concept-th.jpg` | Brand Infographic ภาพยาวของหน้า brand.html (ยังเป็นแนวคิดเดิมก่อน KV ใหม่) |
 | `web/motion/wtc2027-motion-{th,en,zh}.mp4` | วิดีโอ motion graphic 30 วินาที 3 ภาษา (ใช้ใบมันและโลโก้ชุดใหม่) |
 
 ### ภาพหลักของงาน (Key Visual)
