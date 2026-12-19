@@ -235,7 +235,7 @@ document.body.classList.add(LANG);
 if (params.has("render")) document.body.classList.add("render");
 document.querySelectorAll("[data-k]").forEach((el) => (el.innerHTML = S[el.dataset.k]));
 document.querySelectorAll("#ui a[data-l]").forEach((a) => a.classList.toggle("on", a.dataset.l === LANG));
-document.getElementById("dl-mp4").href = `wtc2027-motion-${LANG}.mp4?v=2`;
+document.getElementById("dl-mp4").href = `wtc2027-motion-${LANG}.mp4?v=3`;
 
 // ===== สร้างเนื้อหาฉาก 4, 5 =====
 const dayLabel = (d) => (LANG === "zh" ? `第 ${d} 天` : `${S.day} ${d}`);
