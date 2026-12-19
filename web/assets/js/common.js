@@ -174,7 +174,7 @@ function onLang(fn) { langListeners.push(fn); }
 /* ---------------- กราฟิกใบมันสำปะหลัง ---------------- */
 // โลโก้เล็ก (สัญลักษณ์ดอกใบมันสีทองจากโลโก้งาน) ใช้ในหัวหน้าระบบหลังบ้าน/เช็กอิน
 function leafLogo(size = 42) {
-  return `<img class="leaf-logo" src="assets/img/logo-emblem.webp" alt="" aria-hidden="true" height="${size}" style="height:${size}px;width:auto">`;
+  return `<img class="leaf-logo" src="assets/img/logo-emblem.png" alt="" aria-hidden="true" height="${size}" style="height:${size}px;width:auto">`;
 }
 
 /* ใบมันใน hero = ภาพใบมันแบบโปร่ง (hero-leaf-line.webp ต้นฉบับ 1254x1254 ตำแหน่งเดียวกับใบ KV hero-leaf-kv.webp พิกัด SVG ตรงกับพิกเซลของภาพ)
