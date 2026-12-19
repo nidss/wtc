@@ -48,7 +48,7 @@
 
 | ไฟล์ใน `web/assets/img/` | ใช้ที่ |
 |---|---|
-| `logo-wtc.png` | โลโก้งาน (ไฟล์ต้นฉบับ PNG ไม่บีบอัด): header, footer, hero, หน้า motion |
+| `logo-wtc.webp` | โลโก้งาน (ไฟล์ต้นฉบับจากทีมหลัก ใช้ตามเดิมไม่บีบอัดซ้ำ): header, footer, hero, หน้า motion |
 | `logo-emblem.png` | สัญลักษณ์ดอกใบมันสีทอง: หัวหน้าหลังบ้าน / เช็กอิน / จอ matching, favicon |
 | `hero-leaf-line.webp` | ใบมันแบบโปร่ง: hero, หน้าแนวคิดการออกแบบ, หน้า motion, ปก E-Catalog |
 | `hero-leaf-kv.webp` | ใบมันแบบทึบจาก KV (สำรองไว้ ยังไม่ได้ใช้) |

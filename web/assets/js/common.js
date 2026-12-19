@@ -373,7 +373,7 @@ function renderHeader(active, solid) {
   el.className = "site-header" + (solid ? " solid" : "");
   el.innerHTML = `<div class="container nav">
     <a class="brand brand-wordmark" href="index.html" aria-label="World Tapioca Conference 2027 home">
-      <img src="assets/img/logo-wtc.png" alt="World Tapioca Conference 2027" width="1920" height="777"></a>
+      <img src="assets/img/logo-wtc.webp" alt="World Tapioca Conference 2027" width="2000" height="784"></a>
     <ul class="nav-links">
       <li><a href="${home}#about" data-i18n="nav.about">เกี่ยวกับงาน</a></li>
       <li><a href="${home}#exhibition" data-i18n="nav.exhibition">นิทรรศการ</a></li>
@@ -405,7 +405,7 @@ function renderFooter() {
   el.innerHTML = `<div class="container">
     <div class="foot-grid">
       <div>
-        <a class="brand brand-wordmark foot-wordmark" href="index.html" aria-label="World Tapioca Conference 2027 home"><img src="assets/img/logo-wtc.png" alt="World Tapioca Conference 2027" width="1920" height="777"></a>
+        <a class="brand brand-wordmark foot-wordmark" href="index.html" aria-label="World Tapioca Conference 2027 home"><img src="assets/img/logo-wtc.webp" alt="World Tapioca Conference 2027" width="2000" height="784"></a>
         <p style="margin-top:16px" data-i18n="foot.about">การประชุมสัมมนามันสำปะหลังโลก ครั้งที่ 8 จัดโดยกรมการค้าต่างประเทศ กระทรวงพาณิชย์ ร่วมกับภาครัฐ ภาคเอกชน และภาคเกษตรกร</p>
       </div>
       <div>
