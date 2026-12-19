@@ -1256,3 +1256,36 @@ div.ec-zoom.on { display: flex; }
   div.ec-zoom { padding: 56px 8px; }
   .ec-zoom-nav { top: auto !important; bottom: 8px; transform: none !important; }
 }
+
+/* ---------- มือถือ: ให้เห็นปุ่มลงทะเบียนเร็วขึ้น ---------- */
+/* กันหน้าเลื่อนแนวนอน: เนื้อหาที่เลื่อนเข้าจากขวา (data-rv="right") ล้นจอก่อนแสดง
+   ทำให้ viewport กว้างเกินจอ และองค์ประกอบ fixed ด้านล่าง (ปุ่มลอยมุมขวาล่าง) หลุดขอบจอ */
+html, body { overflow-x: clip; }
+
+/* 1) แสดงปุ่ม "ลงทะเบียน" บน header ตอนเมนูพับ (เห็นทุกหน้า ตลอดการเลื่อน) */
+@media (max-width: 1200px) {
+  .site-header .nav-cta { display: inline-flex; margin-left: auto; white-space: nowrap; }
+  .site-header .menu-toggle { margin-left: 0; }
+}
+@media (max-width: 520px) {
+  .site-header .nav { gap: 8px; }
+  .site-header .nav-cta { margin-left: auto; padding: 7px 12px; font-size: .8rem; }
+  .site-header .lang-switch button { padding: 5px 6px; font-size: .72rem; }
+  .brand-wordmark img, .site-header.scrolled .brand-wordmark img, .site-header.solid .brand-wordmark img { height: 34px; }
+}
+
+/* 2) hero บนมือถือแบบกระชับ: ย่อใบมันและโลโก้ ลดระยะห่าง ให้ปุ่มลงทะเบียนขึ้นมาในจอแรก */
+@media (max-width: 900px) {
+  .hero { padding: 80px 0 40px; min-height: auto; }
+  .hero-grid { gap: 0; }
+  .hero-art { max-width: 190px; }
+  .hero-logos { margin-bottom: 10px; gap: 12px; }
+  .hero-logos img { height: 32px; }
+  .hero-logo { margin-bottom: 10px; }
+  .hero-logo img { width: min(100%, 250px); }
+  .hero-rule { display: none; }
+  .hero-slogan { font-size: .78rem; margin-bottom: 6px; }
+  .hero-sub { font-size: .82rem; line-height: 1.5; }
+  .hero-date { font-size: 1.25rem; margin-bottom: 16px; }
+  .countdown { margin-top: 24px; }
+}

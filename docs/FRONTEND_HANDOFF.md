@@ -400,6 +400,8 @@ npx json-server docs/data/samples/registrations.json --port 4000
   - โหลดจาก Google Fonts (ดูแท็ก `<link>` ใน `web/index.html`)
   - รายละเอียดและเหตุผลอยู่ที่ `web/brand.html`
 - **Breakpoint:** มากกว่า 1080 px (Desktop), 641–1080 px (Tablet), ไม่เกิน 640 px (Mobile)
+- **ปุ่มลงทะเบียนบนมือถือ:** เมื่อเมนูพับ (ไม่เกิน 1200 px) ปุ่ม "ลงทะเบียน" ยังแสดงบน header เสมอ และ hero ที่ไม่เกิน 900 px ใช้แบบกระชับ (ใบมัน 190 px, โลโก้ 250 px) ให้ปุ่มลงทะเบียนใน hero ขึ้นมาในจอแรก (ท้ายไฟล์ `style.css`)
+- **กันหน้าเลื่อนแนวนอน:** `html, body { overflow-x: clip }` เพราะเนื้อหาที่เลื่อนเข้าจากขวา (`data-rv="right"`) ล้นจอก่อนแสดง ใช้ `clip` แทน `hidden` เพื่อไม่ให้ `position: sticky` เสีย
 - **รูปภาพ:** เป็น WebP อยู่ใน `web/assets/img/`
   - โลโก้: `logo-moc.png`, `logo-dft.png`, `logo-wtc.webp` (โลโก้งาน), `logo-emblem.webp` (สัญลักษณ์ดอกใบมัน), `kv.webp` (KV จากทีมหลัก), `hero-leaf-line.webp` (ใบมันใน hero แบบโปร่ง), `hero-leaf-kv.webp` (ใบมันแบบทึบจาก KV สำรองไว้)
   - ภาพหน้าจอตัวอย่างระบบ: `img/systems/`
