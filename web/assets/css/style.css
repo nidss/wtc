@@ -225,6 +225,12 @@ html[lang="th"] .hero-date, html[lang="zh"] .hero-date { font-family: var(--font
 @keyframes spin { to { transform: rotate(360deg); } }
 .leaf-halo { transform-box: fill-box; transform-origin: center; animation: haloBreath 6s ease-in-out infinite; }
 @keyframes haloBreath { 50% { opacity: .7; transform: scale(.94); } }
+/* การ์ดสินค้าลอยรอบใบ (ปิดอยู่ ดู SHOW_LEAF_CARDS ใน common.js) */
+.pcard { transform-box: fill-box; transform-origin: center; opacity: 0; animation: cardIn .7s cubic-bezier(.2,.8,.2,1.2) forwards, cardFloat 6s ease-in-out infinite; animation-delay: calc(.6s + var(--i) * .09s), var(--d); }
+.pcard image { transition: transform .3s ease; transform-box: fill-box; transform-origin: center; }
+.pcard:hover image { transform: scale(1.12); }
+@keyframes cardIn { from { opacity: 0; scale: .6; } to { opacity: 1; scale: 1; } }
+@keyframes cardFloat { 50% { translate: 0 -16px; } }
 @keyframes draw { to { stroke-dashoffset: 0; } }
 .float { animation: float 7s ease-in-out infinite; }
 @keyframes float { 50% { transform: translateY(-12px); } }
@@ -890,6 +896,7 @@ table.data tr:hover td { background: #f8f9fe; }
   .swirl, .float, .spark { animation: none; stroke-dashoffset: 0; }
   .vein-pulse, .ring-pulse, .via, .core-ring { animation: none; display: none; }
   .leaf-core, .leaf-halo { animation: none; }
+  .pcard { animation: none; opacity: 1; }
   html { scroll-behavior: auto; }
 }
 

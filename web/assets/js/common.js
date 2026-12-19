@@ -192,6 +192,31 @@ const LEAF_RING = "M123,808 A542,66 -16 0 0 1165,510";
 /* ก้านใบ: แสงวิ่งจากโคนก้านขึ้นสู่กลางใบ */
 const LEAF_STEM = "M440,1225 C560,1000 615,900 620,733";
 
+/* การ์ดรูปสินค้าลอยรอบใบมัน (ปิดไว้ชั่วคราว: ใบ KV มีรูปสินค้าในแฉกใบอยู่แล้ว)
+   เปิดกลับได้โดยตั้ง SHOW_LEAF_CARDS = true
+   [ไฟล์, ชื่อ, มุม (องศา จากกลางใบ), รัศมี, ขนาด] ค่ารัศมี/ขนาดเป็นหน่วยของใบเดิม คูณ LEAF_CARD_SCALE ให้เข้ากับภาพ KV */
+const SHOW_LEAF_CARDS = false;
+const LEAF_CARD_SCALE = 2;
+const LEAF_CARDS = [
+  ["chips", "Tapioca Chips", -101, 218, 88], ["pellets", "Tapioca Pellets", -50, 222, 88],
+  ["native-starch", "Native Starch", -2, 218, 88], ["modified-starch", "Modified Starch", 64, 212, 86],
+  ["pulp", "Tapioca Pulp", 152, 214, 86], ["sago", "Sago", -160, 220, 86],
+  ["bubble-tea", "Food & Beverage", -128, 330, 74], ["animal-feed", "Animal Feed", -76, 338, 74],
+  ["paper", "Paper", -27, 335, 74], ["textile", "Textile", 25, 330, 74],
+  ["bioethanol", "Bio-energy / Ethanol", 92, 318, 74], ["bioplastic", "Bioplastics / Packaging", 130, 330, 74],
+  ["cosmetics", "Pharma / Cosmetics", 166, 290, 74],
+];
+function leafCards() {
+  if (!SHOW_LEAF_CARDS) return "";
+  const [cx, cy] = LEAF_CORE, k = LEAF_CARD_SCALE;
+  return LEAF_CARDS.map(([f, name, deg, r, w], i) => {
+    const a = (deg * Math.PI) / 180, x = cx + Math.cos(a) * r * k, y = cy + Math.sin(a) * r * k, s = w * k;
+    return `<g class="pcard ${r > 300 ? "outer" : "inner"}" style="--d:${(i * 0.53) % 4}s;--i:${i}">
+      <image href="assets/img/products/${f}.webp" x="${(x - s / 2).toFixed(1)}" y="${(y - s / 2).toFixed(1)}" width="${s}" height="${s}" preserveAspectRatio="xMidYMid meet" filter="url(#cardShadow)"><title>${name}</title></image>
+    </g>`;
+  }).join("");
+}
+
 function heroLeaf() {
   const [cx, cy] = LEAF_CORE;
   const veins = LEAF_VEINS.map(([x, y, dur, delay, col]) => {
@@ -213,6 +238,9 @@ function heroLeaf() {
       </filter>
       <filter id="leafShadow" x="-20%" y="-20%" width="140%" height="140%">
         <feDropShadow dx="0" dy="0" stdDeviation="22" flood-color="#3fb8ff" flood-opacity=".45"/>
+      </filter>
+      <filter id="cardShadow" x="-30%" y="-30%" width="160%" height="160%">
+        <feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#020818" flood-opacity=".55"/>
       </filter>
       <radialGradient id="halo"><stop offset="0" stop-color="#2a8cf0" stop-opacity=".45"/><stop offset="1" stop-color="#2a63e6" stop-opacity="0"/></radialGradient>
       <radialGradient id="coreG"><stop offset="0" stop-color="#fffbe8"/><stop offset=".25" stop-color="#ffe7a6" stop-opacity=".85"/><stop offset=".6" stop-color="#7fdcff" stop-opacity=".35"/><stop offset="1" stop-color="#7fdcff" stop-opacity="0"/></radialGradient>
@@ -236,6 +264,7 @@ function heroLeaf() {
       </g>
     </g>
     ${sparks}
+    <g class="pcards">${leafCards()}</g>
   </svg>`;
 }
 /* ---------------- ไอคอนเส้น: ชุด Lucide (https://lucide.dev/icons/ · ISC License) ---------------- */
