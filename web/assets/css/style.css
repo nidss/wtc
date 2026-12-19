@@ -138,7 +138,7 @@ p { margin: 0 0 1em; }
   background:
     linear-gradient(90deg, rgba(1, 22, 88, 0) 0%, rgba(1, 22, 88, 0) 50%, rgba(1, 22, 88, .3) 100%),
     linear-gradient(180deg, #001358 calc(100% - 56.25vw), rgba(0, 19, 88, 0) calc(100% - 56.25vw + 180px)),
-    url("../img/hero-bg-kv.webp") center bottom / 100% auto no-repeat,
+    url("../img/hero-bg-kv.webp?v=2") center bottom / 100% auto no-repeat,
     #001358;
   padding: 150px 0 110px;
   min-height: 100vh; display: flex; align-items: center;
@@ -963,7 +963,7 @@ table.data tr:hover td { background: #f8f9fe; }
   .hero {
     background:
       linear-gradient(180deg, rgba(4, 22, 96, 0) 0%, rgba(4, 22, 96, .15) 40%, rgba(4, 22, 96, .8) 62%, rgba(4, 22, 96, .9) 100%),
-      url("../img/hero-bg-kv.webp") 30% bottom / cover no-repeat,
+      url("../img/hero-bg-kv.webp?v=2") 30% bottom / cover no-repeat,
       #031a63;
   }
 }
