@@ -177,7 +177,7 @@ function leafLogo(size = 42) {
   return `<img class="leaf-logo" src="assets/img/logo-emblem.webp" alt="" aria-hidden="true" height="${size}" style="height:${size}px;width:auto">`;
 }
 
-/* ใบมันใน hero = ภาพ KV จากทีมหลัก (hero-leaf-kv.webp 1254x1254 พิกัด SVG ตรงกับพิกเซลของภาพ)
+/* ใบมันใน hero = ภาพใบมันแบบโปร่ง (hero-leaf-line.webp ต้นฉบับ 1254x1254 ตำแหน่งเดียวกับใบ KV hero-leaf-kv.webp พิกัด SVG ตรงกับพิกเซลของภาพ)
    เอฟเฟกต์ที่ซ้อนบนภาพ: แกนกลางเรืองแสงเต้นเป็นจังหวะ, แสงวิ่งจากกลางใบออกไปปลายแฉกตามเส้นกลางใบ,
    ประกายทองวิ่งไปตามวงแหวนทองด้านหน้าใบ และจุดแสงระยิบรอบใบ */
 const LEAF_CORE = [620, 733];
@@ -253,7 +253,7 @@ function heroLeaf() {
     </defs>
     <circle class="leaf-halo" cx="${cx}" cy="${cy - 90}" r="640" fill="url(#halo)"/>
     <g class="float">
-      <image href="assets/img/hero-leaf-kv.webp" x="0" y="0" width="1254" height="1254" filter="url(#leafShadow)"/>
+      <image href="assets/img/hero-leaf-line.webp" x="0" y="0" width="1254" height="1254" filter="url(#leafShadow)"/>
       <g class="circuit" aria-hidden="true">
         ${veins}
         <path class="vein-pulse" d="${LEAF_STEM}" pathLength="100" stroke="url(#pulseGold)" style="animation-duration:2.8s;animation-delay:.3s"/>
