@@ -172,7 +172,8 @@
   - เก็บไฟล์ไว้ในโปรเจกต์ที่ `web/assets/js/vendor/page-flip.browser.js` (ไม่โหลดจาก CDN) ใช้ผ่าน global `St.PageFlip`
   - ทำให้หน้ากระดาษโค้งพับตามจุดที่ลากเมาส์ / นิ้ว มีเงา ปกหน้า-ปกหลังพลิกแบบแผ่นแข็ง หน้าในพลิกแบบกระดาษอ่อน
 - **ไลบรารีไม่ได้อ่าน PDF โดยตรง:** แปลง PDF เป็นภาพทีละหน้าก่อน (`assets/catalog/p01.webp` … กว้าง 1240px) แล้วให้ StPageFlip แสดงภาพเหล่านั้นแบบ HTML (`loadFromHTML`)
-  - เปลี่ยนเล่มใหม่: วาง PDF ทับ `assets/catalog/WTC-2027-E-Catalog.pdf` แปลงภาพใหม่ เช่น `pdftoppm -r 150 -png <pdf> p` แล้วแปลงเป็น WebP และแก้ `CATALOG` (จำนวนหน้า, สถิติบนการ์ดหน้าแรก) ใน `assets/js/ecatalog.js`
+  - เปลี่ยนเล่มใหม่: วาง PDF ทับ `assets/catalog/WTC-2027-E-Catalog.pdf` แปลงภาพใหม่ เช่น `pdftoppm -r 150 -png <pdf> p` แล้วแปลงเป็น WebP และแก้ `CATALOG` (จำนวนหน้า, สถิติบนการ์ดหน้าแรก) ใน `assets/js/ecatalog.js` และเพิ่มเลข `?v=` ใน `src()` ของ ecatalog.js เพื่อให้เบราว์เซอร์โหลดภาพใหม่
+  - หน้าปก (หน้า 1) ในเล่มปัจจุบันแก้ภาพใบไม้มุมขวาล่างเป็นใบมันใหม่ (`hero-leaf-line.webp`) ทั้งใน `p01.webp` และใน PDF หน้า 1 จึงเป็นภาพ (เลือกข้อความไม่ได้) ถ้าทีมออกแบบส่ง PDF ฉบับแก้ปกมา ให้แทนทั้งไฟล์ได้เลย
   - ถ้าระบบจริงต้องการให้อัปโหลด PDF แล้วแสดงทันที ให้ backend แปลงเป็นภาพตอนอัปโหลด หรือใช้ [PDF.js](https://mozilla.github.io/pdf.js/) render หน้าเป็นภาพฝั่ง browser ก่อนส่งให้ StPageFlip
 - **การตั้งค่าที่ใช้** (`mount()` ใน `ecatalog.js`): `size: "fixed"` คำนวณขนาดหน้าเองให้พอดีความสูงจอ, `showCover: true`, `usePortrait` เปิดเฉพาะจอแคบกว่า 900px (ทีละหน้า), `disableFlipByClick: true`, `showPageCorners: true`, `flippingTime: 750` และสร้างเล่มใหม่เมื่อขนาดจอเปลี่ยนมาก
 - **ส่วนที่ปรับเพิ่มจากค่าเดิมของไลบรารี:**

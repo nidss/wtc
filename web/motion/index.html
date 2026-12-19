@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Motion Graphics · World Tapioca Conference 2027</title>
-<link rel="icon" href="../assets/img/favicon.ico">
+<link rel="icon" href="../assets/img/favicon.ico?v=2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@300;400;500;600;700&family=Anton&family=Noto+Sans+SC:wght@400;500;700&family=Oswald:wght@400;500;600&display=swap" rel="stylesheet">
@@ -30,13 +30,13 @@
 
   /* ฉาก 1 */
   #leaf { position: absolute; width: 640px; height: 640px; left: 640px; top: 150px; }
-  #leaf img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 0 40px rgba(220,184,102,.35)); }
+  #leaf img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 0 40px rgba(63,184,255,.45)); }
   #ribs { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
   #ribs path { fill: none; stroke-width: 6; stroke-linecap: round; stroke-dasharray: 16 184; }
   #ring { position: absolute; left: 50%; top: 50%; width: 760px; height: 760px; margin: -380px 0 0 -380px; }
   #s1-word { position: absolute; left: 0; right: 0; top: 760px; display: flex; flex-direction: column; align-items: center; }
-  #s1-word img { width: 820px; }
-  #s1-slogan { margin-top: 22px; font-family: "Oswald", sans-serif; font-size: 34px; letter-spacing: .3em; color: var(--gold-2); }
+  #s1-word img { width: 560px; }
+  #s1-slogan { margin-top: 18px; font-family: "Oswald", sans-serif; font-size: 32px; letter-spacing: .14em; white-space: nowrap; color: var(--gold-2); }
 
   /* ฉาก 2 */
   #s2 .big8 { font-family: "Anton", sans-serif; font-size: 360px; line-height: 1; }
@@ -71,9 +71,9 @@
   #s5 svg.flow { position: absolute; left: -40px; right: -40px; top: 50%; height: 40px; margin-top: -20px; width: calc(100% + 80px); overflow: visible; }
 
   /* ฉาก 6 */
-  #s6 .word { width: 900px; }
+  #s6 .word { width: 720px; }
   .th #s5 .zone .lbl, .th #s4 .day-h, .zh #s5 .zone .lbl, .zh #s4 .day-h { font-family: inherit; letter-spacing: .04em; font-weight: 600; }
-  #s6 .slogan { font-family: "Oswald", sans-serif; font-size: 34px; letter-spacing: .3em; color: var(--gold-2); margin-top: 24px; }
+  #s6 .slogan { font-family: "Oswald", sans-serif; font-size: 34px; letter-spacing: .14em; color: var(--gold-2); margin-top: 24px; }
   #s6 .when { display: flex; gap: 40px; margin-top: 54px; font-size: 40px; font-weight: 500; }
   #s6 .when span { padding: 14px 34px; border-radius: 999px; border: 1px solid rgba(220,184,102,.55); background: rgba(220,184,102,.08); }
   #s6 .cta { margin-top: 54px; font-size: 44px; font-weight: 600; padding: 22px 60px; border-radius: 999px; color: var(--navy);
@@ -107,12 +107,12 @@
   <div class="layer" id="s1">
     <div id="leaf">
       <svg id="ring" viewBox="-380 -380 760 760"></svg>
-      <img src="../assets/img/hero-leaf-th.webp" alt="">
-      <svg id="ribs" viewBox="0 0 1125 1125"></svg>
+      <img src="../assets/img/hero-leaf-line.webp?v=2" alt="">
+      <svg id="ribs" viewBox="0 0 1254 1254"></svg>
     </div>
     <div id="s1-word">
-      <img src="../assets/img/wordmark.svg" alt="World Tapioca Conference 2027">
-      <div id="s1-slogan">TAPIOCA BEYOND · INNOVATE FOR THE WORLD</div>
+      <img src="../assets/img/logo-wtc.webp" alt="World Tapioca Conference 2027">
+      <div id="s1-slogan">THAI TAPIOCA INNOVATION: DRIVE VALUE, PLANT THE FUTURE</div>
     </div>
   </div>
 
@@ -157,8 +157,8 @@
 
   <!-- ฉาก 6: วันเวลา + เชิญลงทะเบียน -->
   <div class="layer center" id="s6">
-    <img class="word" src="../assets/img/wordmark.svg" alt="World Tapioca Conference 2027">
-    <div class="slogan">TAPIOCA BEYOND · INNOVATE FOR THE WORLD</div>
+    <img class="word" src="../assets/img/logo-wtc.webp" alt="World Tapioca Conference 2027">
+    <div class="slogan">THAI TAPIOCA INNOVATION: DRIVE VALUE, PLANT THE FUTURE</div>
     <div class="when"><span data-k="date"></span><span data-k="venue"></span></div>
     <div class="cta" data-k="cta"></div>
     <div class="url">nidss.github.io/wtc</div>
@@ -262,9 +262,15 @@ ring.innerHTML = `<circle r="350" stroke="rgba(220,184,102,.35)" stroke-width="2
   <circle id="ring2" r="372" stroke="url(#rg)" stroke-width="3" fill="none" pathLength="100" stroke-dasharray="0 100"/>
   <defs><linearGradient id="rg"><stop offset="0" stop-color="#f3dc9a"/><stop offset="1" stop-color="#6fe3ff"/></linearGradient></defs>`;
 const ring2 = document.getElementById("ring2");
-// เส้นแสงวิ่งตามเส้นกลางใบ (ชุดเดียวกับ hero บนเว็บ) [path, ระยะเวลา, หน่วงเริ่ม, สี]
-const RIBS = [["M528,689 C530,680 534,651 537,634 C540,617 542,602 545,586 C548,570 552,552 556,536 C560,520 564,503 568,487 C572,471 578,454 583,438 C588,422 593,405 599,389 C605,373 612,357 618,341 C624,325 630,310 636,294 C642,278 649,262 656,247 C663,232 658,234 676,201 C694,168 747,75 761,50", 3.0, 0.0, "c"], ["M528,689 C530,680 534,651 537,634 C540,617 542,602 545,586 C548,570 552,552 556,536 C560,520 564,503 568,487 C572,471 578,454 583,438 C588,422 593,405 599,389 C605,373 612,357 618,341 C624,325 630,310 636,294 C642,278 649,262 656,247 C663,232 658,234 676,201 C694,168 747,75 761,50", 3.0, 1.5, "c"], ["M528,689 C536,685 558,672 573,664 C588,656 602,651 616,644 C630,637 645,631 659,624 C673,617 686,610 700,602 C714,594 728,587 742,579 C756,571 770,561 783,552 C796,543 808,533 820,523 C832,513 845,503 858,493 C871,483 859,482 896,464 C933,446 1048,398 1078,385", 3.2, 0.5, "c"], ["M528,689 C536,685 558,672 573,664 C588,656 602,651 616,644 C630,637 645,631 659,624 C673,617 686,610 700,602 C714,594 728,587 742,579 C756,571 770,561 783,552 C796,543 808,533 820,523 C832,513 845,503 858,493 C871,483 859,482 896,464 C933,446 1048,398 1078,385", 3.2, 2.1, "c"], ["M528,689 C534,691 553,698 565,702 C577,706 588,710 599,715 C610,720 622,724 634,729 C646,734 656,738 668,742 C680,746 692,750 704,754 C716,758 728,762 740,766 C752,770 764,773 776,776 C788,779 800,783 812,786 C824,789 836,792 848,796 C860,800 859,794 881,810 C903,826 964,877 980,890", 3.1, 1.0, "g"], ["M528,689 C534,691 553,698 565,702 C577,706 588,710 599,715 C610,720 622,724 634,729 C646,734 656,738 668,742 C680,746 692,750 704,754 C716,758 728,762 740,766 C752,770 764,773 776,776 C788,779 800,783 812,786 C824,789 836,792 848,796 C860,800 859,794 881,810 C903,826 964,877 980,890", 3.1, 2.55, "c"], ["M528,689 C524,693 511,707 503,715 C495,723 487,730 479,738 C471,746 462,754 454,762 C446,770 438,776 430,784 C422,792 413,800 405,808 C397,816 389,824 381,832 C373,840 366,848 358,856 C350,864 343,874 336,882 C329,890 331,882 316,906 C301,930 258,1007 246,1027", 3.3, 1.5, "c"], ["M528,689 C524,693 511,707 503,715 C495,723 487,730 479,738 C471,746 462,754 454,762 C446,770 438,776 430,784 C422,792 413,800 405,808 C397,816 389,824 381,832 C373,840 366,848 358,856 C350,864 343,874 336,882 C329,890 331,882 316,906 C301,930 258,1007 246,1027", 3.3, 3.15, "c"], ["M528,689 C515,688 469,683 450,681 C431,679 426,678 414,677 C402,676 389,675 377,675 C365,675 352,675 340,675 C328,675 316,676 304,677 C292,678 278,679 265,681 C252,683 240,686 228,688 C216,690 203,693 191,696 C179,699 181,697 155,707 C129,717 55,750 35,758", 3.0, 2.0, "c"], ["M528,689 C515,688 469,683 450,681 C431,679 426,678 414,677 C402,676 389,675 377,675 C365,675 352,675 340,675 C328,675 316,676 304,677 C292,678 278,679 265,681 C252,683 240,686 228,688 C216,690 203,693 191,696 C179,699 181,697 155,707 C129,717 55,750 35,758", 3.0, 3.5, "c"], ["M528,689 C523,684 508,668 498,658 C488,648 480,639 471,630 C462,621 454,612 445,602 C436,592 428,582 419,572 C410,562 402,553 393,543 C384,533 376,523 367,513 C358,503 350,494 341,484 C332,474 323,464 314,455 C305,446 296,437 286,428 C276,419 279,417 256,401 C233,385 168,342 150,330", 3.4, 2.5, "g"], ["M528,689 C523,684 508,668 498,658 C488,648 480,639 471,630 C462,621 454,612 445,602 C436,592 428,582 419,572 C410,562 402,553 393,543 C384,533 376,523 367,513 C358,503 350,494 341,484 C332,474 323,464 314,455 C305,446 296,437 286,428 C276,419 279,417 256,401 C233,385 168,342 150,330", 3.4, 4.2, "c"], ["M382,1070 C385,1066 394,1053 401,1045 C408,1037 416,1028 423,1020 C430,1012 436,1003 442,995 C448,987 455,978 461,970 C467,962 473,953 478,945 C483,937 488,928 492,920 C496,912 501,903 505,895 C509,887 513,878 516,870 C519,862 522,853 524,845 C526,837 530,828 531,820 C532,812 532,803 532,795 C532,787 534,778 533,770 C532,762 528,753 526,745 C524,737 521,729 521,720 C521,711 527,694 528,689", 2.6, 0.8, "g"]];
-document.getElementById("ribs").innerHTML = `<defs><radialGradient id="cfg" gradientUnits="userSpaceOnUse" cx="528" cy="689" r="175"><stop offset=".25" stop-color="#000"/><stop offset=".75" stop-color="#fff"/></radialGradient><mask id="cfade" maskUnits="userSpaceOnUse" x="0" y="0" width="1125" height="1125"><rect width="1125" height="1125" fill="url(#cfg)"/></mask><filter id="rglow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>` +
+// เส้นแสงวิ่งตามเส้นกลางใบ (ชุดเดียวกับ hero บนเว็บ: พิกัดตามภาพ hero-leaf-line.webp 1254x1254 กลางใบ 620,733)
+// [path, ระยะเวลา, หน่วงเริ่ม, สี]
+const RIB_TIPS = [[617, 40, 3.0, 0.0, "c"], [168, 230, 3.2, 0.6, "c"], [1080, 218, 3.2, 1.2, "c"], [100, 640, 3.0, 1.8, "g"],
+  [1155, 655, 3.0, 2.4, "c"], [285, 1010, 3.1, 0.9, "c"], [950, 1010, 3.1, 1.5, "g"]];
+const RIBS = [
+  ...RIB_TIPS.flatMap(([x, y, dur, dl, c]) => [[`M620,733 L${x},${y}`, dur, dl, c], [`M620,733 L${x},${y}`, dur, dl + dur / 2, "c"]]),
+  ["M440,1225 C560,1000 615,900 620,733", 2.6, 0.8, "g"], // ก้านใบ: วิ่งจากโคนก้านเข้าสู่กลางใบ
+];
+document.getElementById("ribs").innerHTML = `<defs><radialGradient id="cfg" gradientUnits="userSpaceOnUse" cx="620" cy="733" r="190"><stop offset=".25" stop-color="#000"/><stop offset=".75" stop-color="#fff"/></radialGradient><mask id="cfade" maskUnits="userSpaceOnUse" x="0" y="0" width="1254" height="1254"><rect width="1254" height="1254" fill="url(#cfg)"/></mask><filter id="rglow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>` +
   RIBS.map(([d, , , c]) => `<path d="${d}" pathLength="100" stroke="${c === "g" ? "#fff0b8" : "#c8f4ff"}" filter="url(#rglow)" mask="url(#cfade)"/>`).join("");
 const ribEls = document.querySelectorAll("#ribs path");
 
@@ -318,7 +324,7 @@ function render(t) {
     const w = eo(p(t, 2, 3.2));
     $("#s1-word").style.opacity = w;
     $("#s1-word").style.transform = `translateY(${(1 - w) * 50 - eo(p(t, 1.8, 3)) * 60}px)`;
-    const sl = eo(p(t, 3, 4)); $("#s1-slogan").style.opacity = sl; $("#s1-slogan").style.letterSpacing = (.6 - sl * .3) + "em"; }
+    const sl = eo(p(t, 3, 4)); $("#s1-slogan").style.opacity = sl; $("#s1-slogan").style.letterSpacing = (.3 - sl * .16) + "em"; }
 
   // ฉาก 2
   { const [a, b] = SC.s2, o = win(t, a, b);

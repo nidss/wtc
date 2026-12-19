@@ -8,7 +8,7 @@
 const ECatalog = (() => {
   const CATALOG = {
     dir: "assets/catalog/",
-    pdf: "assets/catalog/WTC-2027-E-Catalog.pdf",
+    pdf: "assets/catalog/WTC-2027-E-Catalog.pdf?v=2",
     pages: 13,
     stats: { companies: 9, countries: 7 },
   };
@@ -18,7 +18,7 @@ const ECatalog = (() => {
     pages: { th: "หน้า", en: "Pages", zh: "页" },
     page: { th: "หน้า", en: "Page", zh: "第" },
   };
-  const src = (n) => `${CATALOG.dir}p${String(n).padStart(2, "0")}.webp`;
+  const src = (n) => `${CATALOG.dir}p${String(n).padStart(2, "0")}.webp?v=2`; // ?v= เปลี่ยนเมื่ออัปเดตภาพหน้า (กันเบราว์เซอร์ใช้ภาพเก่า)
   const frame = (n) => `<article class="ec-page" data-n="${n}"><img src="${src(n)}" alt="E-Catalog ${n}" ${n > 3 ? 'loading="lazy"' : ""} decoding="async"></article>`;
 
   function build() {
