@@ -403,7 +403,7 @@ npx json-server docs/data/samples/registrations.json --port 4000
 - **ปุ่มลงทะเบียนบนมือถือ:** เมื่อเมนูพับ (ไม่เกิน 1200 px) ปุ่ม "ลงทะเบียน" ยังแสดงบน header เสมอ และ hero ที่ไม่เกิน 900 px ใช้แบบกระชับ (ใบมัน 190 px, โลโก้ 250 px) ให้ปุ่มลงทะเบียนใน hero ขึ้นมาในจอแรก (ท้ายไฟล์ `style.css`)
 - **กันหน้าเลื่อนแนวนอน:** `html, body { overflow-x: clip }` เพราะเนื้อหาที่เลื่อนเข้าจากขวา (`data-rv="right"`) ล้นจอก่อนแสดง ใช้ `clip` แทน `hidden` เพื่อไม่ให้ `position: sticky` เสีย
 - **รูปภาพ:** เป็น WebP อยู่ใน `web/assets/img/`
-  - โลโก้: `logo-moc.png`, `logo-dft.png`, `logo-wtc.webp` (โลโก้งาน), `logo-emblem.webp` (สัญลักษณ์ดอกใบมัน), `kv.webp` (KV จากทีมหลัก), `hero-leaf-line.webp` (ใบมันใน hero แบบโปร่ง), `hero-leaf-kv.webp` (ใบมันแบบทึบจาก KV สำรองไว้)
+  - โลโก้: `logo-moc.png`, `logo-dft.png`, `logo-wtc.webp` (โลโก้งาน), `logo-emblem.webp` (สัญลักษณ์ดอกใบมัน), `kv.webp` (KV จากทีมหลัก), `hero-leaf-line.webp` (ใบมันใน hero แบบโปร่ง), `hero-leaf-kv.webp` (ใบมันแบบทึบจาก KV สำรองไว้), `hero-bg-kv.webp` (พื้นหลัง hero 16:9 วางชิดล่างกว้างเต็มจอ ส่วนบนที่เกินภาพเติมสี `#001358`; `hero-bg.webp` ตัวเดิมใช้ในหน้า motion)
   - ภาพหน้าจอตัวอย่างระบบ: `img/systems/`
   - favicon: `favicon.ico` (16/32/48/64), `favicon-64.png`, `favicon-180.png` (apple-touch-icon) สร้างจาก `logo-emblem.webp` บนพื้น `#001A6C` ขนาดเล็กทำเส้นหนาขึ้นเพื่อให้มองออก
 - **ภาพหลัก (KV) และใบมันใน hero:**
