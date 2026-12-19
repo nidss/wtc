@@ -54,7 +54,7 @@
 | `hero-leaf-kv.webp` | ใบมันแบบทึบจาก KV (สำรองไว้ ยังไม่ได้ใช้) |
 | `hero-bg-line.webp` | พื้นหลัง hero: แผนที่เอเชียลายเส้น + เมืองกรุงเทพฯ + เส้นแสงทอง (2:1 ไฟล์ต้นฉบับ ไม่บีบอัดซ้ำ) |
 | `hero-bg.webp` | พื้นหลังแผนที่แบบจุด (ตัวก่อน) ใช้ในหน้า motion |
-| `favicon.ico`, `favicon-64.png`, `favicon-180.png` | ไอคอนแท็บและไอคอนหน้าจอ iPhone: สัญลักษณ์ทองบนพื้น `#001A6C` |
+| `favicon.ico`, `favicon-64.png`, `favicon-180.png` | ไอคอนแท็บและไอคอนหน้าจอ iPhone: ดอกใบมันสีทองจากโลโก้ใหม่บนพื้นน้ำเงินไล่เฉด |
 
 Slogan ใน hero แสดง 3 ภาษาพร้อมกันตาม KV และไม่เปลี่ยนตามปุ่มเลือกภาษา:
 - THAI TAPIOCA INNOVATION: DRIVE VALUE, PLANT THE FUTURE
