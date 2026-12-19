@@ -172,126 +172,72 @@ function setLang(l) {
 function onLang(fn) { langListeners.push(fn); }
 
 /* ---------------- กราฟิกใบมันสำปะหลัง ---------------- */
-// สร้าง path ของแฉกใบ (ฐานอยู่ที่จุด 0,0 ปลายชี้ขึ้น)
-function lobePath(len, w) {
-  return `M0,0 C${w},${-len * 0.28} ${w * 0.9},${-len * 0.8} 0,${-len} C${-w * 0.9},${-len * 0.8} ${-w},${-len * 0.28} 0,0 Z`;
-}
-
-// โลโก้เล็กใน header
-let leafSeq = 0;
+// โลโก้เล็ก (สัญลักษณ์ดอกใบมันสีทองจากโลโก้งาน) ใช้ในหัวหน้าระบบหลังบ้าน/เช็กอิน
 function leafLogo(size = 42) {
-  const gid = `lg-gold-${++leafSeq}`; // id ไม่ซ้ำกัน ป้องกัน gradient หายเมื่อมีโลโก้หลายจุด
-  const lobes = [-62, -31, 0, 31, 62]
-    .map((a, i) => {
-      const len = [30, 38, 44, 38, 30][i];
-      return `<path d="${lobePath(len, 9)}" transform="rotate(${a})" fill="url(#${gid})" opacity="${0.75 + (i === 2 ? 0.25 : 0)}"/>`;
-    })
-    .join("");
-  return `<svg viewBox="-50 -52 100 100" width="${size}" height="${size}" aria-hidden="true">
-    <defs><linearGradient id="${gid}" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#f8e9b6"/><stop offset=".5" stop-color="#dcb866"/><stop offset="1" stop-color="#a8802f"/>
-    </linearGradient></defs>
-    <g transform="translate(0,22)">${lobes}<path d="M0,0 L0,22" stroke="#dcb866" stroke-width="3" stroke-linecap="round"/></g>
-  </svg>`;
+  return `<img class="leaf-logo" src="assets/img/logo-emblem.webp" alt="" aria-hidden="true" height="${size}" style="height:${size}px;width:auto">`;
 }
 
-// ภาพใบมันสำหรับ hero (ไฟล์ภาพ) พร้อมเอฟเฟกต์แสงลอย และเส้นแสงเหมือนลมพัดผ่าน
-/* ใบไม้ใน hero + เอฟเฟกต์เทคโนโลยี:
-   เส้นวงจร (circuit) แตกออกจากลูกโลกไปตามแฉกใบ มีแสงวิ่งไปตามเส้นวนซ้ำ */
-const LEAF_TRACES = [
-  /* [path, ระยะเวลา (วินาที), หน่วงเริ่ม, สี, แสดงจุดปลาย] เส้นกลางใบแต่ละแฉก วิ่งจากกลางใบออกไปปลายใบ
-     พิกัดตาม hero-leaf-th.webp (วางที่ x=-290 y=-345 ขนาด 580) จุดกลางใบ (-17.8, 10.2) */
-  ["M-17.8,10.2 C-17.0,5.5 -14.6,-9.3 -13.1,-18.1 C-11.6,-27.0 -10.6,-34.5 -9.0,-42.9 C-7.4,-51.3 -5.4,-60.2 -3.4,-68.7 C-1.4,-77.2 0.5,-85.5 2.8,-93.9 C5.1,-102.3 7.9,-110.8 10.6,-119.2 C13.3,-127.6 15.8,-136.1 18.8,-144.4 C21.8,-152.7 25.4,-161.0 28.6,-169.2 C31.8,-177.4 34.6,-185.3 37.9,-193.4 C41.2,-201.5 44.8,-209.7 48.2,-217.7 C51.6,-225.7 49.5,-224.5 58.5,-241.4 C67.5,-258.3 95.0,-306.2 102.3,-319.2", 3.0, 0.0, "c", true],
-  ["M-17.8,10.2 C-17.0,5.5 -14.6,-9.3 -13.1,-18.1 C-11.6,-27.0 -10.6,-34.5 -9.0,-42.9 C-7.4,-51.3 -5.4,-60.2 -3.4,-68.7 C-1.4,-77.2 0.5,-85.5 2.8,-93.9 C5.1,-102.3 7.9,-110.8 10.6,-119.2 C13.3,-127.6 15.8,-136.1 18.8,-144.4 C21.8,-152.7 25.4,-161.0 28.6,-169.2 C31.8,-177.4 34.6,-185.3 37.9,-193.4 C41.2,-201.5 44.8,-209.7 48.2,-217.7 C51.6,-225.7 49.5,-224.5 58.5,-241.4 C67.5,-258.3 95.0,-306.2 102.3,-319.2", 3.0, 1.5, "c", false],
-  ["M-17.8,10.2 C-13.9,8.0 -2.2,1.2 5.4,-2.7 C13.0,-6.6 20.2,-9.6 27.6,-13.0 C35.0,-16.4 42.6,-19.7 49.8,-23.3 C57.0,-26.9 63.8,-30.7 70.9,-34.6 C78.0,-38.5 85.4,-42.2 92.5,-46.5 C99.6,-50.8 107.0,-55.6 113.7,-60.4 C120.4,-65.2 126.4,-70.3 132.8,-75.4 C139.2,-80.5 145.8,-85.7 152.3,-90.8 C158.8,-95.9 153.0,-96.5 171.9,-105.8 C190.8,-115.1 250.2,-139.7 265.8,-146.5", 3.2, 0.5, "c", true],
-  ["M-17.8,10.2 C-13.9,8.0 -2.2,1.2 5.4,-2.7 C13.0,-6.6 20.2,-9.6 27.6,-13.0 C35.0,-16.4 42.6,-19.7 49.8,-23.3 C57.0,-26.9 63.8,-30.7 70.9,-34.6 C78.0,-38.5 85.4,-42.2 92.5,-46.5 C99.6,-50.8 107.0,-55.6 113.7,-60.4 C120.4,-65.2 126.4,-70.3 132.8,-75.4 C139.2,-80.5 145.8,-85.7 152.3,-90.8 C158.8,-95.9 153.0,-96.5 171.9,-105.8 C190.8,-115.1 250.2,-139.7 265.8,-146.5", 3.2, 2.1, "c", false],
-  ["M-17.8,10.2 C-14.6,11.3 -4.8,14.7 1.3,16.9 C7.4,19.1 12.9,21.3 18.8,23.6 C24.7,25.9 31.0,28.5 36.9,30.8 C42.8,33.1 48.4,35.4 54.4,37.5 C60.4,39.6 66.8,41.6 73.0,43.7 C79.2,45.8 85.3,48.0 91.5,49.9 C97.7,51.8 103.9,53.4 110.1,55.1 C116.3,56.8 122.4,58.5 128.6,60.2 C134.8,61.9 141.3,63.3 147.2,65.4 C153.1,67.5 152.9,64.5 164.2,72.6 C175.5,80.7 206.7,106.9 215.2,113.8", 3.1, 1.0, "g", true],
-  ["M-17.8,10.2 C-14.6,11.3 -4.8,14.7 1.3,16.9 C7.4,19.1 12.9,21.3 18.8,23.6 C24.7,25.9 31.0,28.5 36.9,30.8 C42.8,33.1 48.4,35.4 54.4,37.5 C60.4,39.6 66.8,41.6 73.0,43.7 C79.2,45.8 85.3,48.0 91.5,49.9 C97.7,51.8 103.9,53.4 110.1,55.1 C116.3,56.8 122.4,58.5 128.6,60.2 C134.8,61.9 141.3,63.3 147.2,65.4 C153.1,67.5 152.9,64.5 164.2,72.6 C175.5,80.7 206.7,106.9 215.2,113.8", 3.1, 2.55, "c", false],
-  ["M-17.8,10.2 C-19.9,12.4 -26.5,19.4 -30.7,23.6 C-34.9,27.8 -38.8,31.4 -43.0,35.5 C-47.2,39.5 -51.7,43.9 -55.9,47.9 C-60.1,51.9 -64.1,55.2 -68.3,59.2 C-72.5,63.2 -77.0,67.5 -81.2,71.6 C-85.4,75.7 -89.6,79.8 -93.6,83.9 C-97.6,88.0 -101.5,92.0 -105.4,96.3 C-109.3,100.6 -113.2,105.4 -116.8,109.7 C-120.4,114.0 -119.4,109.6 -127.1,122.1 C-134.8,134.6 -157.2,174.1 -163.2,184.5", 3.3, 1.5, "c", true],
-  ["M-17.8,10.2 C-19.9,12.4 -26.5,19.4 -30.7,23.6 C-34.9,27.8 -38.8,31.4 -43.0,35.5 C-47.2,39.5 -51.7,43.9 -55.9,47.9 C-60.1,51.9 -64.1,55.2 -68.3,59.2 C-72.5,63.2 -77.0,67.5 -81.2,71.6 C-85.4,75.7 -89.6,79.8 -93.6,83.9 C-97.6,88.0 -101.5,92.0 -105.4,96.3 C-109.3,100.6 -113.2,105.4 -116.8,109.7 C-120.4,114.0 -119.4,109.6 -127.1,122.1 C-134.8,134.6 -157.2,174.1 -163.2,184.5", 3.3, 3.15, "c", false],
-  ["M-17.8,10.2 C-24.5,9.5 -48.2,7.1 -58.0,6.1 C-67.8,5.1 -70.3,4.5 -76.6,4.0 C-82.9,3.5 -89.2,3.2 -95.6,3.0 C-101.9,2.8 -108.4,2.8 -114.7,3.0 C-121.0,3.2 -126.9,3.5 -133.3,4.0 C-139.8,4.5 -146.9,5.1 -153.4,6.1 C-159.9,7.0 -166.2,8.4 -172.5,9.7 C-178.8,11.0 -185.2,12.2 -191.5,13.8 C-197.8,15.4 -196.7,14.2 -210.1,19.5 C-223.5,24.8 -261.7,41.4 -272.0,45.8", 3.0, 2.0, "c", true],
-  ["M-17.8,10.2 C-24.5,9.5 -48.2,7.1 -58.0,6.1 C-67.8,5.1 -70.3,4.5 -76.6,4.0 C-82.9,3.5 -89.2,3.2 -95.6,3.0 C-101.9,2.8 -108.4,2.8 -114.7,3.0 C-121.0,3.2 -126.9,3.5 -133.3,4.0 C-139.8,4.5 -146.9,5.1 -153.4,6.1 C-159.9,7.0 -166.2,8.4 -172.5,9.7 C-178.8,11.0 -185.2,12.2 -191.5,13.8 C-197.8,15.4 -196.7,14.2 -210.1,19.5 C-223.5,24.8 -261.7,41.4 -272.0,45.8", 3.0, 3.5, "c", false],
-  ["M-17.8,10.2 C-20.4,7.5 -28.4,-0.7 -33.3,-5.8 C-38.2,-10.9 -42.7,-15.4 -47.2,-20.2 C-51.8,-25.0 -56.1,-29.6 -60.6,-34.6 C-65.1,-39.6 -69.5,-45.0 -74.0,-50.1 C-78.5,-55.2 -82.9,-60.0 -87.4,-65.1 C-91.9,-70.2 -96.3,-75.4 -100.8,-80.5 C-105.3,-85.6 -109.7,-90.5 -114.2,-95.5 C-118.8,-100.5 -123.4,-105.6 -128.1,-110.4 C-132.8,-115.2 -137.6,-119.6 -142.6,-124.3 C-147.6,-128.9 -146.3,-129.9 -158.0,-138.3 C-169.7,-146.7 -203.6,-168.8 -212.7,-174.9", 3.4, 2.5, "g", true],
-  ["M-17.8,10.2 C-20.4,7.5 -28.4,-0.7 -33.3,-5.8 C-38.2,-10.9 -42.7,-15.4 -47.2,-20.2 C-51.8,-25.0 -56.1,-29.6 -60.6,-34.6 C-65.1,-39.6 -69.5,-45.0 -74.0,-50.1 C-78.5,-55.2 -82.9,-60.0 -87.4,-65.1 C-91.9,-70.2 -96.3,-75.4 -100.8,-80.5 C-105.3,-85.6 -109.7,-90.5 -114.2,-95.5 C-118.8,-100.5 -123.4,-105.6 -128.1,-110.4 C-132.8,-115.2 -137.6,-119.6 -142.6,-124.3 C-147.6,-128.9 -146.3,-129.9 -158.0,-138.3 C-169.7,-146.7 -203.6,-168.8 -212.7,-174.9", 3.4, 4.2, "c", false],
-  /* ก้านใบ: วิ่งจากโคนก้านเข้าสู่กลางใบ */
-  ["M-93.1,206.6 C-91.5,204.5 -86.8,198.1 -83.3,193.8 C-79.8,189.5 -75.4,185.2 -71.9,180.9 C-68.4,176.6 -65.4,172.3 -62.1,168.0 C-58.8,163.7 -55.4,159.4 -52.3,155.1 C-49.2,150.8 -46.3,146.5 -43.6,142.2 C-40.9,137.9 -38.6,133.6 -36.3,129.3 C-34.0,125.0 -31.7,120.7 -29.6,116.4 C-27.6,112.1 -25.6,107.8 -24.0,103.5 C-22.4,99.2 -21.1,94.9 -19.8,90.6 C-18.5,86.3 -16.9,82.1 -16.2,77.8 C-15.5,73.5 -15.9,69.2 -15.7,64.9 C-15.5,60.6 -14.7,56.3 -15.2,52.0 C-15.7,47.7 -17.8,43.4 -18.8,39.1 C-19.8,34.8 -21.6,31.0 -21.4,26.2 C-21.2,21.4 -18.4,12.9 -17.8,10.2", 2.6, 0.8, "g", false],
+/* ใบมันใน hero = ภาพ KV จากทีมหลัก (hero-leaf-kv.webp 1254x1254 พิกัด SVG ตรงกับพิกเซลของภาพ)
+   เอฟเฟกต์ที่ซ้อนบนภาพ: แกนกลางเรืองแสงเต้นเป็นจังหวะ, แสงวิ่งจากกลางใบออกไปปลายแฉกตามเส้นกลางใบ,
+   ประกายทองวิ่งไปตามวงแหวนทองด้านหน้าใบ และจุดแสงระยิบรอบใบ */
+const LEAF_CORE = [620, 733];
+/* [ปลายแฉก x, y, ระยะเวลา (วินาที), หน่วงเริ่ม, สี c=ฟ้า g=ทอง] */
+const LEAF_VEINS = [
+  [617, 40, 3.0, 0.0, "c"], [168, 230, 3.2, 0.6, "c"], [1080, 218, 3.2, 1.2, "c"],
+  [100, 640, 3.0, 1.8, "g"], [1155, 655, 3.0, 2.4, "c"], [285, 1010, 3.1, 0.9, "c"], [950, 1010, 3.1, 1.5, "g"],
 ];
-/* การ์ดรูปสินค้าลอยรอบใบมัน: วงใน = สินค้าแปรรูป, วงนอก = อุตสาหกรรมปลายน้ำ
-   [ไฟล์, ชื่อ, มุม (องศา จากกลางใบ), รัศมี, ขนาด] วางในช่องว่างระหว่างแฉกใบ */
-const LEAF_CARDS = [
-  ["chips", "Tapioca Chips", -101, 218, 88], ["pellets", "Tapioca Pellets", -50, 222, 88],
-  ["native-starch", "Native Starch", -2, 218, 88], ["modified-starch", "Modified Starch", 64, 212, 86],
-  ["pulp", "Tapioca Pulp", 152, 214, 86], ["sago", "Sago", -160, 220, 86],
-  ["bubble-tea", "Food & Beverage", -128, 330, 74], ["animal-feed", "Animal Feed", -76, 338, 74],
-  ["paper", "Paper", -27, 335, 74], ["textile", "Textile", 25, 330, 74],
-  ["bioethanol", "Bio-energy / Ethanol", 92, 318, 74], ["bioplastic", "Bioplastics / Packaging", 130, 330, 74],
-  ["cosmetics", "Pharma / Cosmetics", 166, 290, 74],
-];
-function leafCards() {
-  const cx = -17.8, cy = 10.2;
-  return LEAF_CARDS.map(([f, name, deg, r, w], i) => {
-    const a = (deg * Math.PI) / 180, x = cx + Math.cos(a) * r, y = cy + Math.sin(a) * r;
-    return `<g class="pcard ${r > 300 ? "outer" : "inner"}" style="--d:${(i * 0.53) % 4}s;--i:${i}">
-      <image href="assets/img/products/${f}.webp" x="${(x - w / 2).toFixed(1)}" y="${(y - w / 2).toFixed(1)}" width="${w}" height="${w}" preserveAspectRatio="xMidYMid meet" filter="url(#cardShadow)"><title>${name}</title></image>
-    </g>`;
-  }).join("");
-}
+/* วงแหวนทองในภาพ (หาค่าจากการ fit วงรีกับพิกเซลสีทอง): กลาง (644,659) แกน 542 x 66 เอียง -16 องศา
+   ใช้เฉพาะครึ่งล่างที่อยู่หน้าใบ */
+const LEAF_RING = "M123,808 A542,66 -16 0 0 1165,510";
+/* ก้านใบ: แสงวิ่งจากโคนก้านขึ้นสู่กลางใบ */
+const LEAF_STEM = "M440,1225 C560,1000 615,900 620,733";
 
 function heroLeaf() {
-  const sparks = Array.from({ length: 16 }, (_, i) => {
-    const x = Math.round(Math.cos(i * 1.7) * (120 + (i * 13) % 140));
-    const y = Math.round(-150 + Math.sin(i * 2.3) * 140);
-    const r = 1.5 + (i % 3);
-    return `<circle class="spark" cx="${x}" cy="${y}" r="${r}" fill="#bfe9ff" style="animation-delay:${(i * 0.37).toFixed(2)}s"/>`;
-  }).join("");
-  const traces = LEAF_TRACES.map(([d, dur, delay, col, via]) => {
-    /* จุดปลายเส้น = คู่พิกัดสุดท้ายของ path ใช้วางจุดเชื่อม (via) ที่ปลายใบ */
-    const nums = d.match(/-?\d+(?:\.\d+)?/g).map(Number);
-    const [x, y] = nums.slice(-2);
+  const [cx, cy] = LEAF_CORE;
+  const veins = LEAF_VEINS.map(([x, y, dur, delay, col]) => {
+    const d = `M${cx},${cy} L${x},${y}`; // เส้นกลางใบในภาพเป็นเส้นตรงจากกลางใบถึงปลายแฉก
     const stroke = col === "g" ? "url(#pulseGold)" : "url(#pulseCyan)";
-    return `${via ? `<path class="trace" d="${d}"/>` : ""}
-      <path class="trace-pulse" d="${d}" pathLength="100" stroke="${stroke}" style="animation-duration:${dur}s;animation-delay:${delay}s"/>
-      ${via ? `<circle class="via" cx="${x}" cy="${y}" r="3.5" style="animation-delay:${(delay + dur * 0.6).toFixed(2)}s;animation-duration:${dur}s"/>` : ""}`;
+    return `<path class="vein-pulse" d="${d}" pathLength="100" stroke="${stroke}" style="animation-duration:${dur}s;animation-delay:${delay}s"/>
+      <circle class="via" cx="${x}" cy="${y}" r="7" style="animation-delay:${(delay + dur * 0.62).toFixed(2)}s;animation-duration:${dur}s"/>`;
   }).join("");
-  return `<svg viewBox="-330 -360 660 660" role="img" aria-label="Cassava leaf - World Tapioca Conference 2027">
+  /* จุดแสงระยิบ: กระจายเป็นวงรอบกลางใบ (ค่าคงที่ ไม่สุ่ม เพื่อให้ภาพเหมือนเดิมทุกครั้ง) */
+  const sparks = Array.from({ length: 22 }, (_, i) => {
+    const a = i * 2.4, r = 260 + ((i * 97) % 320);
+    const x = Math.round(640 + Math.cos(a) * r), y = Math.round(600 + Math.sin(a) * r * 0.9);
+    return `<circle class="spark" cx="${x}" cy="${y}" r="${3 + (i % 3) * 1.5}" fill="${i % 5 === 0 ? "#ffe6a3" : "#bfe9ff"}" style="animation-delay:${(i * 0.37).toFixed(2)}s"/>`;
+  }).join("");
+  return `<svg viewBox="-40 -40 1334 1334" role="img" aria-label="Cassava leaf - World Tapioca Conference 2027">
     <defs>
       <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
-        <feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+        <feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
       </filter>
       <filter id="leafShadow" x="-20%" y="-20%" width="140%" height="140%">
-        <feDropShadow dx="0" dy="0" stdDeviation="14" flood-color="#5fd3ff" flood-opacity=".35"/>
+        <feDropShadow dx="0" dy="0" stdDeviation="22" flood-color="#3fb8ff" flood-opacity=".45"/>
       </filter>
-      <filter id="cardShadow" x="-30%" y="-30%" width="160%" height="160%">
-        <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#020818" flood-opacity=".55"/>
-      </filter>
-      <radialGradient id="coreFadeG" gradientUnits="userSpaceOnUse" cx="-17.8" cy="10.2" r="90">
-        <stop offset=".25" stop-color="#000"/><stop offset=".75" stop-color="#fff"/>
-      </radialGradient>
-      <mask id="coreFade" maskUnits="userSpaceOnUse" x="-400" y="-400" width="800" height="800"><rect x="-400" y="-400" width="800" height="800" fill="url(#coreFadeG)"/></mask>
-      <radialGradient id="halo"><stop offset="0" stop-color="#2a63e6" stop-opacity=".4"/><stop offset="1" stop-color="#2a63e6" stop-opacity="0"/></radialGradient>
-      <linearGradient id="pulseCyan" gradientUnits="userSpaceOnUse" x1="-300" y1="-300" x2="300" y2="300">
+      <radialGradient id="halo"><stop offset="0" stop-color="#2a8cf0" stop-opacity=".45"/><stop offset="1" stop-color="#2a63e6" stop-opacity="0"/></radialGradient>
+      <radialGradient id="coreG"><stop offset="0" stop-color="#fffbe8"/><stop offset=".25" stop-color="#ffe7a6" stop-opacity=".85"/><stop offset=".6" stop-color="#7fdcff" stop-opacity=".35"/><stop offset="1" stop-color="#7fdcff" stop-opacity="0"/></radialGradient>
+      <linearGradient id="pulseCyan" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1254" y2="1254">
         <stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#7fe3ff"/>
       </linearGradient>
-      <linearGradient id="pulseGold" gradientUnits="userSpaceOnUse" x1="-300" y1="-300" x2="300" y2="300">
-        <stop offset="0" stop-color="#fff3c4"/><stop offset="1" stop-color="#f1d98f"/>
+      <linearGradient id="pulseGold" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1254" y2="1254">
+        <stop offset="0" stop-color="#fff3c4"/><stop offset="1" stop-color="#f1c96a"/>
       </linearGradient>
     </defs>
-    <circle cx="-18" cy="0" r="300" fill="url(#halo)"/>
-    <g class="orbits" aria-hidden="true">
-      <circle cx="-17.8" cy="10.2" r="218"/><circle cx="-17.8" cy="10.2" r="330"/>
-    </g>
+    <circle class="leaf-halo" cx="${cx}" cy="${cy - 90}" r="640" fill="url(#halo)"/>
     <g class="float">
-      <image href="assets/img/hero-leaf-th.webp" x="-290" y="-345" width="580" height="580" filter="url(#leafShadow)"/>
-      <g class="circuit" aria-hidden="true" mask="url(#coreFade)">
-        ${traces}
-        <circle class="core-ring" cx="-17.8" cy="10.2" r="30"/>
+      <image href="assets/img/hero-leaf-kv.webp" x="0" y="0" width="1254" height="1254" filter="url(#leafShadow)"/>
+      <g class="circuit" aria-hidden="true">
+        ${veins}
+        <path class="vein-pulse" d="${LEAF_STEM}" pathLength="100" stroke="url(#pulseGold)" style="animation-duration:2.8s;animation-delay:.3s"/>
+        <path class="ring-pulse" d="${LEAF_RING}" pathLength="100"/>
+        <path class="ring-pulse" d="${LEAF_RING}" pathLength="100" style="animation-delay:2.6s"/>
+        <circle class="leaf-core" cx="${cx}" cy="${cy}" r="120" fill="url(#coreG)"/>
+        <circle class="core-ring" cx="${cx}" cy="${cy}" r="70"/>
       </g>
     </g>
     ${sparks}
-    <g class="pcards">${leafCards()}</g>
   </svg>`;
 }
-
 /* ---------------- ไอคอนเส้น: ชุด Lucide (https://lucide.dev/icons/ · ISC License) ---------------- */
 const LUCIDE = {
   "wine": '<path d="M8 22h8"/><path d="M7 10h10"/><path d="M12 15v7"/><path d="M12 15a5 5 0 0 0 5-5c0-2-.5-4-2-8H9c-1.5 4-2 6-2 8a5 5 0 0 0 5 5"/>',
@@ -398,7 +344,7 @@ function renderHeader(active, solid) {
   el.className = "site-header" + (solid ? " solid" : "");
   el.innerHTML = `<div class="container nav">
     <a class="brand brand-wordmark" href="index.html" aria-label="World Tapioca Conference 2027 home">
-      <img src="assets/img/wordmark.svg" alt="World Tapioca Conference 2027" width="647" height="194"></a>
+      <img src="assets/img/logo-wtc.webp" alt="World Tapioca Conference 2027" width="1200" height="474"></a>
     <ul class="nav-links">
       <li><a href="${home}#about" data-i18n="nav.about">เกี่ยวกับงาน</a></li>
       <li><a href="${home}#exhibition" data-i18n="nav.exhibition">นิทรรศการ</a></li>
@@ -430,7 +376,7 @@ function renderFooter() {
   el.innerHTML = `<div class="container">
     <div class="foot-grid">
       <div>
-        <a class="brand brand-wordmark foot-wordmark" href="index.html" aria-label="World Tapioca Conference 2027 home"><img src="assets/img/wordmark.svg" alt="World Tapioca Conference 2027" width="647" height="194"></a>
+        <a class="brand brand-wordmark foot-wordmark" href="index.html" aria-label="World Tapioca Conference 2027 home"><img src="assets/img/logo-wtc.webp" alt="World Tapioca Conference 2027" width="1200" height="474"></a>
         <p style="margin-top:16px" data-i18n="foot.about">การประชุมสัมมนามันสำปะหลังโลก ครั้งที่ 8 จัดโดยกรมการค้าต่างประเทศ กระทรวงพาณิชย์ ร่วมกับภาครัฐ ภาคเอกชน และภาคเกษตรกร</p>
       </div>
       <div>

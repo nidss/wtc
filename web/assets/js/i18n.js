@@ -14,7 +14,7 @@ window.I18N = {
     "foot.addr": "563 Nonthaburi Road, Bang Kraso, Mueang Nonthaburi, Nonthaburi 11000, Thailand",
     "foot.tel": "Tel.", "foot.fax": "Fax", "foot.rights": "All rights reserved", "foot.proto": "Prototype website for presentation purposes",
 
-    "hero.sub": "Thai tapioca, driven by innovation, creating value for the world",
+    "hero.sub": "Thai tapioca innovation: driving value, building the foundation for a sustainable future",
     "hero.date": "14 - 16 March 2027",
     "btn.register": "Register Now", "btn.bn": "Business Networking",
     "cd.days": "Days", "cd.hours": "Hours", "cd.mins": "Minutes", "cd.secs": "Seconds",
@@ -135,7 +135,7 @@ window.I18N = {
     "foot.addr": "泰国暖武里府 暖武里县 邦卡梭区 暖武里路 563 号 11000",
     "foot.tel": "电话", "foot.fax": "传真", "foot.rights": "版权所有", "foot.proto": "演示用原型网站",
 
-    "hero.sub": "泰国木薯 以创新驱动 为世界创造价值",
+    "hero.sub": "泰国木薯创新：驱动价值增长，播种可持续未来",
     "hero.date": "2027 年 3 月 14 日 - 16 日",
     "btn.register": "立即注册", "btn.bn": "商务对接",
     "cd.days": "天", "cd.hours": "小时", "cd.mins": "分钟", "cd.secs": "秒",

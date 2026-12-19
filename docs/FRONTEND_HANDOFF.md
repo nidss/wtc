@@ -400,7 +400,7 @@ npx json-server docs/data/samples/registrations.json --port 4000
   - รายละเอียดและเหตุผลอยู่ที่ `web/brand.html`
 - **Breakpoint:** มากกว่า 1080 px (Desktop), 641–1080 px (Tablet), ไม่เกิน 640 px (Mobile)
 - **รูปภาพ:** เป็น WebP อยู่ใน `web/assets/img/`
-  - โลโก้: `logo-moc.png`, `logo-dft.png`, `wordmark.svg`
+  - โลโก้: `logo-moc.png`, `logo-dft.png`, `logo-wtc.webp` (โลโก้งาน), `logo-emblem.webp` (สัญลักษณ์ดอกใบมัน), `kv.webp` (KV จากทีมหลัก), `hero-leaf-kv.webp` (ใบมันใน hero)
   - ภาพหน้าจอตัวอย่างระบบ: `img/systems/`
 - **คำแปลของ UI:** อยู่ใน `web/assets/js/i18n.js` โครงสร้าง `{ en: { key: text }, zh: { key: text } }`
   - ภาษาไทยอยู่ในตัว HTML เอง (`data-i18n="key"`)

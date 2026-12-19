@@ -94,13 +94,13 @@ p { margin: 0 0 1em; }
 .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: #fff; }
 .brand svg { width: 42px; height: 42px; }
 /* โลโก้ตัวอักษรบน navbar */
-.brand-wordmark img { height: 44px; width: auto; display: block; transition: height .3s; }
-.site-header.scrolled .brand-wordmark img, .site-header.solid .brand-wordmark img { height: 38px; }
-@media (max-width: 520px) { .brand-wordmark img, .site-header.scrolled .brand-wordmark img, .site-header.solid .brand-wordmark img { height: 32px; } }
+.brand-wordmark img { height: 52px; width: auto; display: block; transition: height .3s; }
+.site-header.scrolled .brand-wordmark img, .site-header.solid .brand-wordmark img { height: 46px; }
+@media (max-width: 520px) { .brand-wordmark img, .site-header.scrolled .brand-wordmark img, .site-header.solid .brand-wordmark img { height: 38px; } }
 /* โลโก้ที่ footer */
 .site-footer .foot-wordmark { display: inline-flex; }
-.site-footer .foot-wordmark img { height: 56px; }
-@media (max-width: 520px) { .site-footer .foot-wordmark img { height: 46px; } }
+.site-footer .foot-wordmark img { height: 72px; }
+@media (max-width: 520px) { .site-footer .foot-wordmark img { height: 58px; } }
 .brand-text { font-family: var(--font-display); letter-spacing: .08em; line-height: 1.05; }
 .brand-text b { display: block; font-size: 1.15rem; }
 .brand-text small { font-size: .7rem; color: var(--gold-300); letter-spacing: .14em; }
@@ -160,12 +160,15 @@ p { margin: 0 0 1em; }
   color: var(--gold-200); border: 1px solid var(--line); padding: 6px 16px; border-radius: 999px; margin-bottom: 18px;
 }
 .hero-wtc { font-family: var(--font-display); letter-spacing: .4em; font-size: 1.4rem; margin-bottom: 6px; }
+/* โลโก้งานใน hero (h1 เป็นภาพโลโก้ ข้อความอยู่ใน alt) */
+.hero-logo { margin: 0 0 26px; line-height: 0; }
+.hero-logo img { width: min(100%, 540px); height: auto; display: inline-block; filter: drop-shadow(0 6px 24px rgba(0, 0, 0, .35)); }
 .hero-title {
   font-family: "Anton", var(--font-display); font-weight: 400; text-transform: uppercase;
   font-size: clamp(2.4rem, 5vw, 4.4rem); line-height: 1.04; margin: 0 0 28px; letter-spacing: .02em;
 }
 .hero-rule { height: 2px; background: linear-gradient(90deg, transparent, #fff 30%, #fff); margin: 0 0 24px auto; width: 60%; opacity: .55; }
-.hero-slogan { font-family: var(--font-display); color: var(--cyan-400); letter-spacing: .14em; font-size: clamp(.95rem, 1.35vw, 1.2rem); margin: 0 0 10px; }
+.hero-slogan { font-family: var(--font-display); color: var(--cyan-400); letter-spacing: .06em; font-size: clamp(.95rem, 1.35vw, 1.2rem); margin: 0 0 10px; }
 .hero-sub { color: #c8d4ff; font-family: var(--font-th); font-size: 1rem; line-height: 1.7; margin: 0 0 18px; }
 /* วันที่จัดงาน: ตัวอักษรขาว ไม่มีกรอบ (เว้นสีทองไว้ให้ปุ่มลงทะเบียนเด่นที่สุด) */
 .hero-date {
@@ -202,26 +205,26 @@ html[lang="th"] .hero-date, html[lang="zh"] .hero-date { font-family: var(--font
 
 /* เอฟเฟกต์ใบมัน */
 .swirl { stroke-dasharray: 1400; stroke-dashoffset: 1400; animation: draw 3.2s ease forwards .4s; }
-/* เอฟเฟกต์วงจรบนใบไม้ (ดู heroLeaf() ใน common.js) */
-.circuit .trace { fill: none; stroke: #7fdcff; stroke-width: 1; opacity: .22; stroke-linecap: round; stroke-linejoin: round; }
-.circuit .trace-pulse {
-  fill: none; stroke-width: 3; stroke-linecap: round; filter: url(#glow);
-  stroke-dasharray: 16 184; stroke-dashoffset: 16;
-  animation: tracePulse 3.4s linear infinite;
+/* เอฟเฟกต์บนใบมัน KV (ดู heroLeaf() ใน common.js) */
+.circuit .vein-pulse {
+  fill: none; stroke-width: 7; stroke-linecap: round; filter: url(#glow); mix-blend-mode: screen;
+  stroke-dasharray: 12 188; stroke-dashoffset: 12;
+  animation: tracePulse 3.2s cubic-bezier(.45,.05,.55,.95) infinite;
 }
-@keyframes tracePulse { 0% { stroke-dashoffset: 16; } 70%, 100% { stroke-dashoffset: -100; } }
-.circuit .via { fill: #061440; stroke: #7fdcff; stroke-width: 1.4; animation: viaBlink 3.4s ease-in-out infinite; }
-@keyframes viaBlink { 0%, 100% { fill: #061440; filter: none; } 8% { fill: #e6fbff; filter: url(#glow); } 25% { fill: #061440; filter: none; } }
-.circuit .core-ring { fill: none; stroke: #9fe9ff; stroke-width: 1.2; stroke-dasharray: 4 10; opacity: .55; transform-box: fill-box; transform-origin: center; animation: spin 24s linear infinite; }
+@keyframes tracePulse { 0% { stroke-dashoffset: 12; opacity: 0; } 8% { opacity: 1; } 62% { opacity: 1; } 72%, 100% { stroke-dashoffset: -100; opacity: 0; } }
+.circuit .via { fill: #e6fbff; opacity: 0; filter: url(#glow); animation: viaBlink 3.2s ease-in-out infinite; }
+@keyframes viaBlink { 0%, 100% { opacity: 0; } 6% { opacity: 1; } 22% { opacity: 0; } }
+.circuit .ring-pulse {
+  fill: none; stroke: #fff1c2; stroke-width: 6; stroke-linecap: round; filter: url(#glow); mix-blend-mode: screen;
+  stroke-dasharray: 10 190; stroke-dashoffset: 10; animation: ringPulse 5.2s ease-in-out infinite;
+}
+@keyframes ringPulse { 0% { stroke-dashoffset: 10; opacity: 0; } 10% { opacity: 1; } 85% { opacity: 1; } 100% { stroke-dashoffset: -100; opacity: 0; } }
+.circuit .leaf-core { mix-blend-mode: screen; transform-box: fill-box; transform-origin: center; animation: corePulse 3.2s ease-in-out infinite; }
+@keyframes corePulse { 0%, 100% { opacity: .55; transform: scale(.85); } 50% { opacity: 1; transform: scale(1.08); } }
+.circuit .core-ring { fill: none; stroke: #ffe7a6; stroke-width: 2; stroke-dasharray: 6 16; opacity: .6; transform-box: fill-box; transform-origin: center; animation: spin 24s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
-/* การ์ดสินค้าลอยรอบใบ (ดู LEAF_CARDS ใน common.js) */
-.orbits circle { fill: none; stroke: #7fdcff; stroke-width: 1; stroke-dasharray: 2 9; opacity: .28; transform-box: view-box; transform-origin: -17.8px 10.2px; animation: spin 90s linear infinite; }
-.orbits circle + circle { opacity: .16; animation-direction: reverse; animation-duration: 140s; }
-.pcard { transform-box: fill-box; transform-origin: center; opacity: 0; animation: cardIn .7s cubic-bezier(.2,.8,.2,1.2) forwards, cardFloat 6s ease-in-out infinite; animation-delay: calc(.6s + var(--i) * .09s), var(--d); }
-.pcard image { transition: transform .3s ease; transform-box: fill-box; transform-origin: center; }
-.pcard:hover image { transform: scale(1.12); }
-@keyframes cardIn { from { opacity: 0; scale: .6; } to { opacity: 1; scale: 1; } }
-@keyframes cardFloat { 50% { translate: 0 -8px; } }
+.leaf-halo { transform-box: fill-box; transform-origin: center; animation: haloBreath 6s ease-in-out infinite; }
+@keyframes haloBreath { 50% { opacity: .7; transform: scale(.94); } }
 @keyframes draw { to { stroke-dashoffset: 0; } }
 .float { animation: float 7s ease-in-out infinite; }
 @keyframes float { 50% { transform: translateY(-12px); } }
@@ -885,10 +888,8 @@ table.data tr:hover td { background: #f8f9fe; }
   .reveal { opacity: 1; transform: none; transition: none; }
   [data-rv]:not([data-rv-stagger]), [data-rv-stagger] > * { opacity: 1; transform: none; filter: none; transition: none; }
   .swirl, .float, .spark { animation: none; stroke-dashoffset: 0; }
-  .trace-pulse, .core-ring { animation: none; display: none; }
-  .pcard { animation: none; opacity: 1; }
-  .orbits circle { animation: none; }
-  .via { animation: none; }
+  .vein-pulse, .ring-pulse, .via, .core-ring { animation: none; display: none; }
+  .leaf-core, .leaf-halo { animation: none; }
   html { scroll-behavior: auto; }
 }
 
