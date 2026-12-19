@@ -19,7 +19,7 @@
 
 | หน้า | ลิงก์ | รายละเอียด |
 |---|---|---|
-| หน้าแรก | [`web/index.html`](https://nidss.github.io/wtc/web/) | Hero, นับถอยหลัง, ไฮไลต์กิจกรรม, กำหนดการ, นิทรรศการ 3 โซน, ข่าว, หน่วยงานร่วม |
+| หน้าแรก | [`web/index.html`](https://nidss.github.io/wtc/web/) | Hero (โลโก้งาน, ใบมันจาก KV พร้อมแสงวิ่งตามเส้นใบ, slogan 3 ภาษาตาม KV), นับถอยหลัง, ไฮไลต์กิจกรรม, กำหนดการ, นิทรรศการ 3 โซน, ข่าว, หน่วยงานร่วม |
 | ลงทะเบียน | [`web/register.html`](https://nidss.github.io/wtc/web/register.html) | ฟอร์ม 4 ขั้น (เมนูขั้นตอนด้านบน), เลือกห้องย่อย, วิทยากรแนบไฟล์นำเสนอ, ผู้ติดตาม, อาหาร (เฉพาะ VIP), บันทึกร่างอัตโนมัติ, PDPA, E-Ticket + QR Code, ลิงก์แก้ไขข้อมูล |
 | บัตรเข้างาน | [`web/ticket.html`](https://nidss.github.io/wtc/web/ticket.html) | เปิด E-Ticket + QR Code ด้วยเบอร์โทรและอีเมลที่ลงทะเบียน, พิมพ์ / บันทึกบัตร, ลิงก์แก้ไขข้อมูล |
 | Business Networking | [`web/networking.html`](https://nidss.github.io/wtc/web/networking.html) | รายชื่อคู่ค้าแบบตาราง แยกกลุ่มผู้ส่งออกไทย / ผู้นำเข้า, ค้นหา/กรอง, จัดกลุ่มและดัชนีตามตัวอักษร, สร้างโปรไฟล์ + อัปโหลดเอกสาร, ขอนัดหมายเจรจา |
@@ -40,7 +40,24 @@
 |---|---|
 | `web/presentation/wtc2027-presentation-th.pptx` | PowerPoint แนวคิดการออกแบบ 18 สไลด์ (มี `-preview.pdf` คู่กัน) |
 | `web/brand-infographic/wtc2027-design-concept-th.jpg` | Brand Infographic ภาพยาวของหน้า brand.html |
-| `web/motion/wtc2027-motion-{th,en,zh}.mp4` | วิดีโอ motion graphic 30 วินาที 3 ภาษา |
+| `web/motion/wtc2027-motion-{th,en,zh}.mp4` | วิดีโอ motion graphic 30 วินาที 3 ภาษา (ใช้ใบมันและโลโก้ชุดใหม่) |
+
+### ภาพหลักของงาน (Key Visual)
+
+ใช้ตาม KV ที่ทีมหลักส่งมา (`web/assets/img/kv.webp`)
+
+| ไฟล์ใน `web/assets/img/` | ใช้ที่ |
+|---|---|
+| `logo-wtc.webp` | โลโก้งาน: header, footer, hero, หน้า motion |
+| `logo-emblem.webp` | สัญลักษณ์ดอกใบมันสีทอง: หัวหน้าหลังบ้าน / เช็กอิน / จอ matching, favicon |
+| `hero-leaf-line.webp` | ใบมันแบบโปร่ง: hero, หน้าแนวคิดการออกแบบ, หน้า motion, ปก E-Catalog |
+| `hero-leaf-kv.webp` | ใบมันแบบทึบจาก KV (สำรองไว้ ยังไม่ได้ใช้) |
+| `favicon.ico`, `favicon-64.png`, `favicon-180.png` | ไอคอนแท็บและไอคอนหน้าจอ iPhone: สัญลักษณ์ทองบนพื้น `#001A6C` |
+
+Slogan ใน hero แสดง 3 ภาษาพร้อมกันตาม KV และไม่เปลี่ยนตามปุ่มเลือกภาษา:
+- THAI TAPIOCA INNOVATION: DRIVE VALUE, PLANT THE FUTURE
+- นวัตกรรมมันสำปะหลังไทย ขับเคลื่อนมูลค่า วางรากฐานสู่อนาคตที่ยั่งยืน
+- 泰国木薯创新:驱动价值增长,播种可持续未来
 
 ---
 
