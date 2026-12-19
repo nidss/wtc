@@ -253,7 +253,7 @@ function heroLeaf() {
     </defs>
     <circle class="leaf-halo" cx="${cx}" cy="${cy - 90}" r="640" fill="url(#halo)"/>
     <g class="float">
-      <image href="assets/img/hero-leaf-line.webp?v=2" x="0" y="0" width="1254" height="1254" filter="url(#leafShadow)"/>
+      <image href="assets/img/hero-leaf-line.webp?v=3" x="0" y="0" width="1254" height="1254" filter="url(#leafShadow)"/>
       <g class="circuit" aria-hidden="true">
         ${veins}
         <path class="vein-pulse" d="${LEAF_STEM}" pathLength="100" stroke="url(#pulseGold)" style="animation-duration:2.8s;animation-delay:.3s"/>
