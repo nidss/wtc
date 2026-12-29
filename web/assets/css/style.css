@@ -350,6 +350,8 @@ html[lang="th"] .hero-date, html[lang="zh"] .hero-date { font-family: var(--font
 .tl-time { font-family: var(--font-display); font-size: 1.15rem; color: var(--navy-700); letter-spacing: .04em; }
 .tl-item h4 { margin: 0 0 4px; font-size: 1.05rem; color: var(--navy-900); }
 .tl-item p { margin: 0; font-size: .92rem; color: var(--muted); }
+.tl-room { display: flex; align-items: center; gap: 6px; margin: 2px 0 6px; font-size: .88rem; font-weight: 600; color: var(--gold-700); }
+.tl-room .lc { width: 15px; height: 15px; flex: none; }
 .tl-tag {
   font-size: .75rem; padding: 4px 10px; border-radius: 999px; background: #eef2ff; color: var(--navy-700);
   font-family: var(--font-th); white-space: nowrap;

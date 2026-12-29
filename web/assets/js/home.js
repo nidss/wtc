@@ -38,7 +38,7 @@ function renderAgenda() {
       ${d.items.map((it) => `
         <div class="tl-item">
           <div class="tl-time">${it.time === "All day" ? tr({ th: "ตลอดวัน", en: "All day", zh: "全天" }) : it.time}</div>
-          <div><h4>${tr(it.t)}${d.vip && it.tag === "event" ? ` <span class="tl-invite">${tr(INVITE_LBL)}</span>` : ""}</h4>${/breakout/i.test((it.t && it.t.en) || "")
+          <div><h4>${tr(it.t)}${d.vip && it.tag === "event" ? ` <span class="tl-invite">${tr(INVITE_LBL)}</span>` : ""}</h4>${it.room ? `<div class="tl-room">${lc("map-pin")} ${esc(tr(it.room))}</div>` : ""}${/breakout/i.test((it.t && it.t.en) || "")
             ? `<div class="tl-rooms">${BREAKOUTS.map((r) => `<span><i>${r.id}</i>${esc(tr(r.t))}</span>`).join("")}</div>`
             : tr(it.d) ? `<p>${tr(it.d)}</p>` : ""}</div>
           <span class="tl-tag ${it.tag === "event" || it.tag === "bn" ? "gold" : ""}">${tr(AGENDA_TAGS[it.tag])}</span>
