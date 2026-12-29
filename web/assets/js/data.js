@@ -296,9 +296,9 @@ const CMS_DEFAULT = { agenda: JSON.parse(JSON.stringify(AGENDA)) };
 
 const PUBLIC_ACTS = ACTIVITIES.filter((a) => !a.vip);
 const PUBLIC_AGENDA = AGENDA.filter((d) => !d.vip).map((d) => ({ ...d, items: d.items.filter((it) => !it.vip) }));
-/* หน้าแรก: แสดงวันที่ 1 (งานเลี้ยงต้อนรับ) ด้วย โดยติดป้าย "เฉพาะผู้ได้รับเชิญ" ส่วน Gala Dinner ยังไม่แสดง */
-const HOME_ACTS = ACTIVITIES.filter((a) => !a.vip || a.day === 1);
-const HOME_AGENDA = AGENDA.map((d) => ({ ...d, items: d.items.filter((it) => !it.vip) }));
+/* หน้าแรก: แสดงกิจกรรมเฉพาะผู้ได้รับเชิญด้วย (Welcome Reception, Gala Dinner) โดยติดป้าย "เฉพาะผู้ได้รับเชิญ" */
+const HOME_ACTS = ACTIVITIES;
+const HOME_AGENDA = AGENDA;
 
 const AGENDA_TAGS = {
   reg: { th: "ลงทะเบียน", en: "Registration", zh: "签到" },

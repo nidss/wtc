@@ -5,7 +5,7 @@ let activeDay = HOME_AGENDA[0].day;
 let activeBooth = null;
 
 /* การ์ดกว้าง 2 ช่อง (พิธีเปิด + ศึกษาดูงาน) ให้ 6 กิจกรรมเต็มกริด 4 คอลัมน์พอดี 2 แถว */
-const ACT_WIDE = ["fieldtrip"];
+const ACT_WIDE = [];
 const INVITE_LBL = { th: "เฉพาะผู้ได้รับเชิญ", en: "By invitation", zh: "仅限受邀嘉宾" };
 
 function renderActs() {
@@ -38,7 +38,7 @@ function renderAgenda() {
       ${d.items.map((it) => `
         <div class="tl-item">
           <div class="tl-time">${it.time === "All day" ? tr({ th: "ตลอดวัน", en: "All day", zh: "全天" }) : it.time}</div>
-          <div><h4>${tr(it.t)}${d.vip && it.tag === "event" ? ` <span class="tl-invite">${tr(INVITE_LBL)}</span>` : ""}</h4>${it.room ? `<div class="tl-room">${lc("map-pin")} ${esc(tr(it.room))}</div>` : ""}${/breakout/i.test((it.t && it.t.en) || "")
+          <div><h4>${tr(it.t)}${(it.vip || d.vip) && it.tag === "event" ? ` <span class="tl-invite">${tr(INVITE_LBL)}</span>` : ""}</h4>${it.room ? `<div class="tl-room">${lc("map-pin")} ${esc(tr(it.room))}</div>` : ""}${/breakout/i.test((it.t && it.t.en) || "")
             ? `<div class="tl-rooms">${BREAKOUTS.map((r) => `<span><i>${r.id}</i>${esc(tr(r.t))}</span>`).join("")}</div>`
             : tr(it.d) ? `<p>${tr(it.d)}</p>` : ""}</div>
           <span class="tl-tag ${it.tag === "event" || it.tag === "bn" ? "gold" : ""}">${tr(AGENDA_TAGS[it.tag])}</span>
