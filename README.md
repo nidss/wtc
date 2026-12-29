@@ -103,6 +103,7 @@ python3 -m http.server 8080
 ├── docs/
 │   ├── FRONTEND_HANDOFF.md     # คู่มือส่งต่อทีม frontend (ข้อมูล, กติกา, API, ตัวอย่างโค้ด)
 │   ├── REGISTRATION_FLOW.md    # flowchart ขั้นตอนลงทะเบียน (Mermaid)
+│   ├── WTC2027-User-Manual.docx # คู่มือผู้ใช้ระบบลงทะเบียนและระบบหลังบ้าน (Word)
 │   ├── types.ts                # TypeScript types ของทุก entity
 │   └── data/                   # ข้อมูลตั้งต้นเป็น JSON + samples/ ตัวอย่างข้อมูลแต่ละ entity
 └── tools/
@@ -130,6 +131,8 @@ python3 -m http.server 8080
 ## สำหรับทีมพัฒนาต่อ
 
 Flowchart ขั้นตอนลงทะเบียนดูที่ [docs/REGISTRATION_FLOW.md](docs/REGISTRATION_FLOW.md)
+
+คู่มือผู้ใช้ (ผู้เข้าร่วมงานและเจ้าหน้าที่) ดูที่ [docs/WTC2027-User-Manual.docx](docs/WTC2027-User-Manual.docx)
 
 อ่าน [docs/FRONTEND_HANDOFF.md](docs/FRONTEND_HANDOFF.md) มีเนื้อหาดังนี้
 - แผนผังข้อมูล: localStorage ในต้นแบบ เทียบกับตารางในระบบจริง
